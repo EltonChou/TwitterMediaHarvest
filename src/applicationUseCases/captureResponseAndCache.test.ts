@@ -1,6 +1,19 @@
 import { ResponseType } from '#libs/webExtMessage'
 import { MockTweetResponseCache } from '#mocks/caches/tweetResponseCache'
 import { CaptureResponseAndCache } from './captureResponseAndCache'
+import fs from 'node:fs'
+import path from 'node:path'
+
+const readTestData = (responseName: ResponseType) =>
+  fs
+    .readFileSync(
+      path.resolve(
+        __dirname,
+        '../libs/XApi/parsers/v2/test-data',
+        `${responseName}.json`
+      )
+    )
+    .toString()
 
 describe('CaptureResponseAndCache', () => {
   const mockCache = new MockTweetResponseCache()
@@ -473,6 +486,114 @@ describe('CaptureResponseAndCache', () => {
     })
 
     expect(mockSaveAll).toHaveBeenCalled()
+  })
+
+  it.each([
+    { type: ResponseType.UserOriginalsTimeline, mediaTweetCount: 6 },
+    { type: ResponseType.SearchByRawQuery, mediaTweetCount: 19 },
+    { type: ResponseType.UserRepliesTimeline, mediaTweetCount: 5 },
+    { type: ResponseType.UserRepostsTimeline, mediaTweetCount: 33 },
+    { type: ResponseType.UserVideoTimeline, mediaTweetCount: 19 },
+    // MediaGrid items lack created_at_ms: the parser rejects them on purpose.
+    { type: ResponseType.UserPhotoTimeline, mediaTweetCount: 0 },
+    { type: ResponseType.LikesQuery, mediaTweetCount: 20 },
+    { type: ResponseType.BookmarkTimeline, mediaTweetCount: 15 },
+    { type: ResponseType.TweetNotificationsQuery, mediaTweetCount: 17 },
+    { type: ResponseType.ListTimeline, mediaTweetCount: 7 },
+    { type: ResponseType.HomeTimeline, mediaTweetCount: 34 },
+    { type: ResponseType.TweetResultByRestId, mediaTweetCount: 1 },
+  ])(
+    'should cache media tweets from new-format $type response',
+    async ({ type, mediaTweetCount }) => {
+      mockSaveAll.mockResolvedValue(undefined)
+      const error = await useCase.process({ type, body: readTestData(type) })
+
+      expect(error).toBeUndefined()
+      expect(mockSaveAll).toHaveBeenCalledTimes(1)
+      expect(mockSaveAll.mock.calls[0]).toHaveLength(mediaTweetCount)
+    }
+  )
+
+  it('should still cache media tweets from legacy-format home timeline', async () => {
+    const { instructions } = JSON.parse(
+      fs
+        .readFileSync(
+          path.resolve(
+            __dirname,
+            '../libs/XApi/parsers/v1/test-data/UserMedia.json'
+          )
+        )
+        .toString()
+    )
+    mockSaveAll.mockResolvedValue(undefined)
+
+    const error = await useCase.process({
+      type: ResponseType.HomeTimeline,
+      body: JSON.stringify({
+        data: { home: { home_timeline_urt: { instructions } } },
+      }),
+    })
+
+    expect(error).toBeUndefined()
+    expect(mockSaveAll).toHaveBeenCalledTimes(1)
+    expect(mockSaveAll.mock.calls[0].length).toBeGreaterThan(0)
+  })
+
+  it.each([
+    ResponseType.UserOriginalsTimeline,
+    ResponseType.UserRepliesTimeline,
+    ResponseType.UserRepostsTimeline,
+    ResponseType.UserVideoTimeline,
+  ])('should cache media tweets from legacy-format %s response', async type => {
+    const { instructions } = JSON.parse(
+      fs
+        .readFileSync(
+          path.resolve(
+            __dirname,
+            '../libs/XApi/parsers/v1/test-data/UserMedia.json'
+          )
+        )
+        .toString()
+    )
+    mockSaveAll.mockResolvedValue(undefined)
+
+    const error = await useCase.process({
+      type,
+      body: JSON.stringify({
+        data: {
+          user: {
+            result: {
+              __typename: 'User',
+              timeline: { timeline: { instructions } },
+            },
+          },
+        },
+      }),
+    })
+
+    expect(error).toBeUndefined()
+    expect(mockSaveAll).toHaveBeenCalledTimes(1)
+    expect(mockSaveAll.mock.calls[0].length).toBeGreaterThan(0)
+  })
+
+  it('should cache media tweets from legacy-format UserPhotoTimeline response', async () => {
+    mockSaveAll.mockResolvedValue(undefined)
+
+    const error = await useCase.process({
+      type: ResponseType.UserPhotoTimeline,
+      body: fs
+        .readFileSync(
+          path.resolve(
+            __dirname,
+            '../libs/XApi/parsers/v1/test-data/UserPhotoTimeline.json'
+          )
+        )
+        .toString(),
+    })
+
+    expect(error).toBeUndefined()
+    expect(mockSaveAll).toHaveBeenCalledTimes(1)
+    expect(mockSaveAll.mock.calls[0]).toHaveLength(2)
   })
 
   it('should handle notification device-follow response', async () => {

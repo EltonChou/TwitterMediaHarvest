@@ -5,15 +5,22 @@
  */
 import type { ICache } from '#domain/repositories/cache'
 import type { AsyncUseCase } from '#domain/useCases/base'
-import { TweetWithContent } from '#domain/valueObjects/tweetWithContent'
-import { isMediaTweet } from '#libs/XApi/parsers/refinements'
+import type { Tweet } from '#domain/valueObjects/tweet'
+import { isMediaTweet } from '#libs/XApi/parsers/v1/refinements'
 import {
   eagerParseTweet,
   parseTweet,
   retrieveTweetFromTweetResult,
   retrieveTweetsFromDeviceFollow,
   retrieveTweetsFromInstruction,
-} from '#libs/XApi/parsers/tweet'
+} from '#libs/XApi/parsers/v1/tweet'
+import { isMediaTweet as isMediaTweetV2 } from '#libs/XApi/parsers/v2/refinements'
+import {
+  parseTweet as parseTweetV2,
+  retrieveTweetFromTweetResult as retrieveTweetFromTweetResultV2,
+  retrieveTweetsFromInstruction as retrieveTweetsFromInstructionV2,
+  withRetweetedTweet,
+} from '#libs/XApi/parsers/v2/tweet'
 import { topicLogger } from '#libs/loggers'
 import { ResponseType } from '#libs/webExtMessage'
 import { isErrorResult, toErrorResult, toSuccessResult } from '#utils/result'
@@ -25,7 +32,7 @@ export interface CaptureResponseAndCacheCommand {
 }
 
 export interface InfraProvider {
-  tweetResponseCache: ICache<TweetWithContent>
+  tweetResponseCache: ICache<Tweet>
 }
 
 const logger = topicLogger('usecase')
@@ -36,7 +43,7 @@ export class CaptureResponseAndCache implements AsyncUseCase<
 > {
   constructor(readonly infra: InfraProvider) {}
 
-  protected cacheTweets(tweet: TweetWithContent | TweetWithContent[]) {
+  protected cacheTweets(tweet: Tweet | Tweet[]) {
     const isMultiple = Array.isArray(tweet)
 
     if (__DEV__) logger.debug(`Cache ${isMultiple ? tweet.length : 1} tweet(s)`)
@@ -160,6 +167,38 @@ export class CaptureResponseAndCache implements AsyncUseCase<
     return this.cacheTweets(mediaTweets)
   }
 
+  protected async processV2TimelineResponse(
+    body: string,
+    { path, schema }: V2Timeline
+  ): Promise<UnsafeTask> {
+    const { value, error: schemaError } = validateBody(body, schema)
+    if (schemaError) return schemaError
+
+    const timeline = path.reduce(
+      (node, key) => node[key] as Record<string, unknown>,
+      value
+    )
+    const instructions = timeline.instructions as XApi.V2.Instruction[]
+
+    return this.cacheTweets(
+      parseMediaTweetsV2(instructions.flatMap(retrieveTweetsFromInstructionV2))
+    )
+  }
+
+  protected async processRestTweetByIdV2Response(
+    body: string
+  ): Promise<UnsafeTask> {
+    const { value, error: schemaError } = validateBody(body, restBodyV2Schema)
+    if (schemaError) return schemaError
+
+    const result = retrieveTweetFromTweetResultV2(
+      value.data.tweet_result_by_rest_id
+    )
+    if (isErrorResult(result)) return
+
+    return this.cacheTweets(parseMediaTweetsV2([result.value]))
+  }
+
   protected async processNotificationDeviceFollowResponse(body: string) {
     const { value, error: schemaError } = validateBody(
       body,
@@ -184,8 +223,11 @@ export class CaptureResponseAndCache implements AsyncUseCase<
         error = await this.processTweetDetailResponse(body)
         break
 
+      // Same endpoint name serves both formats: try the new one first.
       case ResponseType.TweetResultByRestId:
-        error = await this.processRestTweetByIdResponse(body)
+        error = await this.processRestTweetByIdV2Response(body)
+        if (error instanceof Joi.ValidationError)
+          error = await this.processRestTweetByIdResponse(body)
         break
 
       case ResponseType.UserTweets:
@@ -199,7 +241,20 @@ export class CaptureResponseAndCache implements AsyncUseCase<
 
       case ResponseType.HomeTimeline:
       case ResponseType.HomeLatestTimeline:
-        error = await this.processHomeTimelineResponse(body)
+        error = await this.processV2TimelineResponse(body, homeTimelineV2)
+        if (error instanceof Joi.ValidationError)
+          error = await this.processHomeTimelineResponse(body)
+        break
+
+      // X may serve these profile endpoints in the legacy `data.user` shape.
+      case ResponseType.UserOriginalsTimeline:
+      case ResponseType.UserRepliesTimeline:
+      case ResponseType.UserRepostsTimeline:
+      case ResponseType.UserVideoTimeline:
+      case ResponseType.UserPhotoTimeline:
+        error = await this.processV2TimelineResponse(body, v2Timelines[type]!)
+        if (error instanceof Joi.ValidationError)
+          error = await this.processUserTimelineResponse(body)
         break
 
       case ResponseType.CommunitiesExploreTimeline:
@@ -222,24 +277,30 @@ export class CaptureResponseAndCache implements AsyncUseCase<
         error = await this.processNotificationDeviceFollowResponse(body)
         break
 
-      default:
-        if (__DEV__) logger.debug(`Not implemented for ${type}`)
-    }
-
-    if (error) {
-      if (error instanceof Joi.ValidationError) {
-        /* eslint-disable no-console */
-        console.group(`Invalid response body has been captured.`)
-        console.warn(`Response type: ${type}`)
-        console.warn(body)
-        console.groupEnd()
-        /* eslint-enable no-console */
-      } else {
-        logger.error(error)
+      default: {
+        const timeline = v2Timelines[type]
+        if (timeline)
+          error = await this.processV2TimelineResponse(body, timeline)
+        else if (__DEV__) logger.debug(`Not implemented for ${type}`)
       }
     }
 
+    if (error) this.handleError(error, type, body)
+
     return error
+  }
+
+  private handleError(error: Error, type: ResponseType, body: string) {
+    if (error instanceof Joi.ValidationError) {
+      /* eslint-disable no-console */
+      console.group(`Invalid response body has been captured.`)
+      console.warn(`Response type: ${type}`)
+      console.warn(body)
+      console.groupEnd()
+      /* eslint-enable no-console */
+    } else {
+      logger.error(error)
+    }
   }
 }
 
@@ -379,6 +440,97 @@ const searchTimelineBodySchema: Joi.ObjectSchema<XApi.SearchTimelineBody> =
       .unknown(true),
   }).unknown(true)
 
+type V2Timeline = {
+  path: string[]
+  schema: Joi.ObjectSchema<Record<string, unknown>>
+}
+
+/**
+ * New-format timeline whose `instructions` is at `path`.
+ * Every level of `path` must exist; extra keys are allowed.
+ */
+const v2Timeline = (...path: string[]): V2Timeline => ({
+  path,
+  schema: path.reduceRight<Joi.ObjectSchema>(
+    (inner, key) => Joi.object({ [key]: inner.required() }).unknown(true),
+    Joi.object({ instructions: Joi.array().required() }).unknown(true)
+  ),
+})
+
+const profileTimeline = (timelineKey: string) =>
+  v2Timeline(
+    'data',
+    'user_result_by_screen_name',
+    'result',
+    timelineKey,
+    'timeline'
+  )
+
+const v2Timelines: Partial<Record<ResponseType, V2Timeline>> = {
+  [ResponseType.UserOriginalsTimeline]: profileTimeline(
+    'profile_user_originals_timeline'
+  ),
+  [ResponseType.UserRepliesTimeline]: profileTimeline(
+    'profile_user_replies_timeline'
+  ),
+  [ResponseType.UserRepostsTimeline]: profileTimeline(
+    'profile_user_reposts_timeline'
+  ),
+  [ResponseType.UserVideoTimeline]: profileTimeline(
+    'profile_user_video_timeline'
+  ),
+  [ResponseType.UserPhotoTimeline]: profileTimeline(
+    'profile_user_photo_timeline'
+  ),
+  [ResponseType.SearchByRawQuery]: v2Timeline(
+    'data',
+    'search_by_raw_query',
+    'search_timeline',
+    'timeline'
+  ),
+  [ResponseType.LikesQuery]: v2Timeline(
+    'data',
+    'user_result_by_rest_id',
+    'result',
+    'favorites_by_time_timeline_v2',
+    'timeline'
+  ),
+  [ResponseType.BookmarkTimeline]: v2Timeline(
+    'data',
+    'bookmark_timeline_v2',
+    'timeline'
+  ),
+  [ResponseType.TweetNotificationsQuery]: v2Timeline(
+    'data',
+    'viewer_v2',
+    'user_results',
+    'result',
+    'tweet_notification_timeline',
+    'timeline'
+  ),
+  [ResponseType.ListTimeline]: v2Timeline(
+    'data',
+    'list_by_rest_id_v2',
+    'tweets_timeline',
+    'timeline'
+  ),
+}
+
+const homeTimelineV2 = v2Timeline('data', 'home_timeline', 'home_timeline_urt')
+
+const restBodyV2Schema: Joi.ObjectSchema<XApi.V2.TweetResultByRestIdBody> =
+  Joi.object({
+    data: Joi.object({
+      tweet_result_by_rest_id: Joi.object({
+        result: Joi.object().required().unknown(true),
+      })
+        .required()
+        .unknown(true),
+    })
+      .required()
+      .unknown(true),
+  }).unknown(true)
+
 const deviceFollowBodySchema: Joi.ObjectSchema<XApi.NotificationDeviceFollowBody> =
   Joi.object({
     globalObjects: Joi.object({
@@ -409,4 +561,11 @@ function retriveMediaTweetsFromInstructions(instructions: XApi.Instruction[]) {
     .filter(isMediaTweet)
     .map(eagerParseTweet)
     .flat()
+}
+
+function parseMediaTweetsV2(tweets: XApi.V2.Tweet[]) {
+  return tweets
+    .flatMap(withRetweetedTweet)
+    .filter(isMediaTweetV2)
+    .map(parseTweetV2)
 }

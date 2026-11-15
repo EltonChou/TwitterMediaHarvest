@@ -5,9 +5,14 @@
  */
 import makeHarvester from '../core'
 import { articleHasMedia } from '../utils/article'
-import { isInTweetStatus, isStreamLoaded } from '../utils/checker'
+import {
+  isAnonymousMode,
+  isInTweetStatus,
+  isStreamLoaded,
+} from '../utils/checker'
 import { revealNsfw } from '../utils/helper'
 import observeElement from './observer'
+import type { IHarvestObserver, ObserverOptions } from './types'
 import { $, $$ } from 'select-dom'
 
 const enum Query {
@@ -21,7 +26,18 @@ const enum Query {
 }
 
 export default class TwitterMediaObserver implements IHarvestObserver {
-  constructor(readonly autoRevealNsfw = false) {}
+  constructor(readonly options: ObserverOptions = { autoRevealNsfw: false }) {}
+
+  observeAll() {
+    this.observeHead()
+    this.observeModal()
+    this.observeStream()
+    this.observeHead()
+  }
+
+  observe() {
+    this.observeRoot()
+  }
 
   observeRoot() {
     const options: MutationObserverInit = {
@@ -30,16 +46,23 @@ export default class TwitterMediaObserver implements IHarvestObserver {
     }
 
     const rootMutationCallback: MutationCallback = (_, observer) => {
+      if (__DEV__) console.info('root mutation')
+
       this.initialize()
       if (isStreamLoaded()) {
-        this.observeHead()
-        this.observeModal()
-        this.observeStream()
-        this.observeHead()
+        this.observeAll()
         observer.disconnect()
       }
     }
-    observeElement('Root', Query.Root, rootMutationCallback, options)
+
+    const root = isAnonymousMode()
+      ? $('.contents [itemscope] [itemtype$="ProfilePage"]')
+      : $(Query.Root) // For anonymous mode
+    if (root) observeElement('Root', root, rootMutationCallback, options)
+    if (!root) {
+      this.initialize()
+      this.observeAll()
+    }
   }
 
   initialize() {
@@ -48,12 +71,12 @@ export default class TwitterMediaObserver implements IHarvestObserver {
 
     const articles = $$('article')
     for (const article of articles) {
-      if (this.autoRevealNsfw) revealNsfw(article)
+      if (this.options.autoRevealNsfw) revealNsfw(article)
       if (articleHasMedia(article)) makeHarvester(article)
     }
 
     const mediaBlocks = $$(Query.MediaBlock)
-    mediaBlocks.forEach(b => this.autoRevealNsfw && revealNsfw(b))
+    mediaBlocks.forEach(b => this.options.autoRevealNsfw && revealNsfw(b))
   }
 
   observeStream() {
@@ -64,18 +87,21 @@ export default class TwitterMediaObserver implements IHarvestObserver {
 
           const mediaBlocks = $$('li', addedNode)
           mediaBlocks.forEach(
-            mediaBlock => this.autoRevealNsfw && revealNsfw(mediaBlock)
+            mediaBlock => this.options.autoRevealNsfw && revealNsfw(mediaBlock)
           )
 
           const article = $('article', addedNode)
           if (!article) return
-          if (this.autoRevealNsfw) revealNsfw(article)
+          if (this.options.autoRevealNsfw) revealNsfw(article)
           if (articleHasMedia(article)) makeHarvester(article)
         }
       }
     }
 
-    observeElement('Stream', Query.Stream, mutaionCb)
+    const streamContainer = isAnonymousMode()
+      ? $('article')?.closest('ul')
+      : $(Query.Stream)
+    if (streamContainer) observeElement('Stream', streamContainer, mutaionCb)
   }
 
   observeTimeline() {

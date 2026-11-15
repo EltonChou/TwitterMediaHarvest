@@ -1,9 +1,9 @@
 /**
  * @jest-environment jsdom
  */
-import { makeHarvestButton } from './Harvester'
+import { isSuccessResult } from '#utils/result'
+import { bleachButton, makeHarvestButton } from './Harvester'
 import { screen } from '@testing-library/dom'
-import * as IOE from 'fp-ts/lib/IOEither'
 import { pipe } from 'fp-ts/lib/function'
 import fs from 'fs/promises'
 import sysPath from 'path'
@@ -113,18 +113,33 @@ describe.each([
       .spyOn(runtime, 'sendMessage')
       .mockResolvedValue({ status: 'ok', payload: { isExist: true } })
 
-    const result = pipe(
-      getArticle(),
-      makeHarvestButton,
-      IOE.match(
-        () => 'bad',
-        () => 'ok'
-      )
-    )()
+    const result = pipe(getArticle(), makeHarvestButton)()
 
-    expect(result).toBe('ok')
+    expect(isSuccessResult(result))
 
     const harvesterButton = screen.queryByTestId('harvester-button')
     expect(harvesterButton).toBeInTheDocument()
   })
+})
+
+it('should remove the identity and state of the sample button', () => {
+  document.body.innerHTML = `
+  <button id="base-ui-1" type="button" tabindex="0" class="btn"
+    data-engagement-action="share" data-slot="xds-menu-trigger"
+    aria-haspopup="menu" aria-expanded="true" aria-label="Share">
+    <span data-popup-open=""><svg aria-hidden="true"></svg></span>
+  </button>
+  `
+  const sample = document.querySelector<HTMLElement>('button')
+  if (!sample) throw new Error('HTML is wrongly set')
+
+  const button = bleachButton(sample)
+  const attributesOf = (ele: Element) =>
+    [ele, ...ele.querySelectorAll('*')].flatMap(e =>
+      [...e.attributes].map(a => a.name)
+    )
+
+  expect(attributesOf(button).sort()).toEqual(['class', 'tabindex', 'type'])
+  expect(button).toHaveAttribute('tabindex', '-1')
+  expect(sample).toHaveAttribute('id', 'base-ui-1')
 })

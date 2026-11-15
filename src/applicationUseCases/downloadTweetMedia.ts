@@ -33,7 +33,6 @@ import type { FilenameSetting } from '#domain/valueObjects/filenameSetting'
 import { Tweet } from '#domain/valueObjects/tweet'
 import type { TweetInfo } from '#domain/valueObjects/tweetInfo'
 import type { TweetMediaFile } from '#domain/valueObjects/tweetMediaFile'
-import { TweetWithContent } from '#domain/valueObjects/tweetWithContent'
 import { setDuration } from '#helpers/time'
 import { topicLogger } from '#libs/loggers'
 import type { DownloadSettings, FeatureSettings } from '#schema'
@@ -54,7 +53,7 @@ export type InfraProvider = {
   filenameSettingRepo: ISettingsVORepository<FilenameSetting>
   downloadSettingsRepo: ISettingsRepository<DownloadSettings>
   featureSettingsRepo: ISettingsRepository<FeatureSettings>
-  tweetCacheRepo: ICache<TweetWithContent> | ICache<Tweet>
+  tweetCacheRepo: ICache<Tweet>
   downloaderBuilder: DownloaderBuilderMap
   eventPublisher: DomainEventPublisher
   solutionProvider: () => FetchTweetSolution
@@ -114,10 +113,7 @@ export class DownloadTweetMedia implements AsyncUseCase<
     if (__DEV__)
       logger.debug(`Get tweet from injection cache (id: ${tweet.id})`)
 
-    const tweetVo =
-      tweet instanceof Tweet ? tweet : tweet.mapBy(props => props.tweet)
-
-    return this.processDownload(tweetInfo, tweetVo)
+    return this.processDownload(tweetInfo, tweet)
   }
 
   private async processDownload(tweetInfo: TweetInfo, tweet: Tweet) {
@@ -146,9 +142,11 @@ export class DownloadTweetMedia implements AsyncUseCase<
   private async createDownloadCommands(tweet: Tweet) {
     const filenameSetting = await this.infra.filenameSettingRepo.get()
     const { includeVideoThumbnail } = await this.infra.featureSettingsRepo.get()
+    const thumbnaildShouldBeIncluded = (mediaFile: TweetMediaFile) =>
+      includeVideoThumbnail || !mediaFile.isThumbnail
 
     return tweetToAvailableTweetMediaFiles(tweet)
-      .filter(mediaFile => includeVideoThumbnail || !mediaFile.isThumbnail)
+      .filter(thumbnaildShouldBeIncluded)
       .map(tweetMediaFileToDownloadTargetWithFilenameSettting(filenameSetting))
       .map(downloadTargetToDownloadCommand)
   }

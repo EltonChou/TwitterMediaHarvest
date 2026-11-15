@@ -63,6 +63,10 @@ $harvest-yellow: rgb(241, 185, 26)
   flex-direction: row
   margin-left: 3em
   +download-button-svg
+  &.x
+    margin-left: unset !important
+    // X's hover colors (`hover:text-brand`, `before:bg-brand/10`) read this variable.
+    --x-fg-brand: #{$harvest-yellow}
   &.status
     min-height: 1.875rem
     // padding-left: 0.85rem
@@ -73,7 +77,7 @@ $harvest-yellow: rgb(241, 185, 26)
     -webkit-box-flex: 1
     flex-grow: 0
     flex-basis: auto
-    margin-left: 12px
+    margin-left: 12px // it should be `unset` when be in anonymous mode
   &.photo
     // justify-content: flex-end
     // flex-grow: 0.4
@@ -92,6 +96,12 @@ $harvest-yellow: rgb(241, 185, 26)
       background: rgba(255, 255, 255, 0.2)
     .statusBG, .streamBG
       background: rgba(241, 185, 26, 0.2)
+
+// Narrow action bars (e.g. the media viewer thread) have no room for one more
+// full pill: the counts touch the next icon. A compact pill gives that room back.
+@container post-actions (max-width: 400px)
+  .harvester.x .x-engagement-pill
+    padding-inline: 4px
 
 .photoColor
   color: rgb(255, 255, 255) !important
