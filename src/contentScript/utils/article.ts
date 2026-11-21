@@ -45,14 +45,22 @@ export const isArticleInStream = (article: HTMLElement) => {
   )
 }
 
-export const isMediaViewerOpenFor = (article: HTMLElement): boolean => {
+// Assume that the observer has detected media viewer.
+const X_VIEWER_QUERY = '[data-harvest-observe-id="Media Viewer"]'
+/** The legacy frontend shows the media viewer and its thread in a modal. */
+const LEGACY_VIEWER_QUERY = '[aria-labelledby="modal-header"]'
+
+export const isMediaViewerOpenFor = (
+  article: HTMLElement,
+  viewerQuery = X_VIEWER_QUERY
+): boolean => {
   if (!article) return false
   const articleAnchor = $('a[href*="/status/"]', article)
   if (!articleAnchor) return false
 
   const href = articleAnchor.getAttribute('href')
   const viewerAnalyticsAnchor = $(
-    `[aria-label="Media Viewer"] a[href^="${href}/"]:not(article a)`
+    `${viewerQuery} a[href^="${href}/"]:not(article a)`
   )
 
   return Boolean(viewerAnalyticsAnchor)
@@ -60,13 +68,17 @@ export const isMediaViewerOpenFor = (article: HTMLElement): boolean => {
 
 /**
  * In X, a non-article element is the media viewer action bar container.
+ * In the legacy frontend, it is a div. In both, the viewer's focused tweet in
+ * its thread holds no media of its own.
  *
  * @param {HTMLElement} article
  */
 export const isArticlePhotoMode = (article: HTMLElement) =>
   isX()
     ? article.tagName !== 'ARTICLE' || isMediaViewerOpenFor(article)
-    : article instanceof HTMLDivElement
+    : article instanceof HTMLDivElement ||
+      (Boolean(article.closest(LEGACY_VIEWER_QUERY)) &&
+        isMediaViewerOpenFor(article, LEGACY_VIEWER_QUERY))
 
 /**
  * @param {HTMLElement} article
@@ -187,7 +199,7 @@ export const canArticleBeAppended = (article: HTMLElement) =>
     elementExists('.harvester', article)
   )
 
-export const parseTweetInfo = (article: HTMLElement) =>
+const parseTweetInfoUncached = (article: HTMLElement) =>
   pipe(
     E.Do,
     E.bind('links', () =>
@@ -223,6 +235,29 @@ export const parseTweetInfo = (article: HTMLElement) =>
     )
   )
 
+/**
+ * Guards against burst invocations. Only successes are cached, since an
+ * article may be parsed before it is hydrated. The page path is part of the
+ * key because the result depends on the current page (status vs. stream).
+ */
+const tweetInfoCache = new WeakMap<
+  HTMLElement,
+  { path: string; info: TweetInfo }
+>()
+
+export const parseTweetInfo = (
+  article: HTMLElement
+): E.Either<string, TweetInfo> => {
+  const path = location.pathname
+  const hit = tweetInfoCache.get(article)
+  if (hit?.path === path) return E.right(hit.info)
+
+  const result = parseTweetInfoUncached(article)
+  if (E.isRight(result))
+    tweetInfoCache.set(article, { path, info: result.right })
+  return result
+}
+
 const featureRegEx = Object.freeze({
   id: /(?:status\/)(\d+)/,
   screenName: /(\w+)\/(?:status\/)/,
@@ -235,7 +270,7 @@ const getLinksFromPhotoMode = (article: HTMLElement): HTMLElement[] =>
 
 const getLinksFromXArticle = (article: HTMLElement): HTMLElement[] => {
   if (isArticleInStatus(article))
-    return $$('a[aria-current="page"][href*="status"]', article)
+    return $$('a[aria-current="page"][href*="/status/"]', article)
 
   const parentLinks = article?.parentElement
     ? $$(':scope > a', article.parentElement)

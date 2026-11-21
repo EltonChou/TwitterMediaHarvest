@@ -5,11 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [4.5.9] - 2026-11-20
 
 ### Added
 
 - Cache tweets from the profile Photos timeline, so downloads from that page use the cached tweet data.
+
+### Fixed
+
+- Fix `Conflict Extensions` diagnostic stopping with an error when a test download cannot start. The extension is now shown as unknown and the scan completes.
+- Fix `Conflict Extensions` diagnostic running forever when the finished test download cannot be checked.
+- Show an error message in `Conflict Extensions` diagnostic when installed extensions cannot be listed, and a "permission was not granted" message when the permission request fails.
+- Fix Simplified Chinese "Diagnostic is running..." message using Traditional Chinese characters.
+- Fix download button sometimes not appearing on X's timelines when the page was detected as guest mode.
+- Fix download button missing on the opened tweet in the media viewer's thread on X's legacy frontend.
 
 ## [4.5.8] - 2026-11-08
 
@@ -394,6 +403,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Fixed download button color in reply-restricted tweet.
 - Fixed media checking in embed tweet.
 
+[4.5.9]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.8...v4.5.9
 [4.5.8]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.7...v4.5.8
 [4.5.7]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.6...v4.5.7
 [4.5.6]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.5...v4.5.6

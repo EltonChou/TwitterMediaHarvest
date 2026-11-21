@@ -213,7 +213,7 @@ it('can check element is own by embedded tweet or not', () => {
 
 it.each([
   `
-  <div aria-label="Media Viewer">
+  <div data-harvest-observe-id="Media Viewer">
     <div>
       <a href="/someone/status/1/analytics"></a>
     </div>
@@ -238,7 +238,7 @@ it.each([
   </div>
   `,
   `
-  <div aria-label="Media Viewer">
+  <div data-harvest-observe-id="Media Viewer">
     <div>
       <a href="/someone/status/1/analytics"></a>
     </div>
@@ -293,6 +293,49 @@ it('should treat the media viewer bar container as photo mode in X', () => {
   expect(isArticlePhotoMode(bar)).toBeTrue()
   expect(getLinksFromArticle(bar)).toEqual(['/someone/status/1/analytics'])
   mockIsX.mockReturnValue(false)
+})
+
+describe('media viewer thread in legacy frontend', () => {
+  beforeEach(() => {
+    document.body.innerHTML = `
+    <article id="background">
+      <a href="/someone/status/1"><time></time></a>
+    </article>
+    <div aria-labelledby="modal-header">
+      <div><a href="/someone/status/1/analytics"></a></div>
+      <div aria-expanded="true">
+        <article id="focused">
+          <a href="/someone/status/1"><time></time></a>
+          <a href="/someone/status/1/analytics"></a>
+        </article>
+        <article id="reply">
+          <a href="/fan/status/2"><time></time></a>
+        </article>
+      </div>
+    </div>
+    `
+  })
+
+  it.each([
+    { context: 'focused tweet', id: 'focused', expected: true },
+    { context: 'reply without media', id: 'reply', expected: false },
+    { context: 'background tweet', id: 'background', expected: false },
+  ])('should check $context is in photo mode', ({ id, expected }) => {
+    const article = document.getElementById(id)
+    if (!article) throw new Error('HTML is wrongly set')
+
+    expect(isArticlePhotoMode(article)).toBe(expected)
+    expect(articleHasMedia(article)).toBe(expected)
+  })
+
+  it('should parse tweet info of the focused tweet', () => {
+    const article = document.getElementById('focused')
+    if (!article) throw new Error('HTML is wrongly set')
+
+    expect(
+      pipe(article, getLinksFromArticle, parseLinks(getTweetIdFromLink))
+    ).toEqual(O.some('1'))
+  })
 })
 
 it.each([
@@ -417,5 +460,48 @@ describe('card detection in legacy frontend', () => {
       <a href="https://example.com" target="_blank"></a>
       `)
     ).toBeTrue()
+  })
+})
+
+describe('parseTweetInfo cache', () => {
+  const setArticle = (inner: string) => {
+    document.body.innerHTML = `<article>${inner}</article>`
+    return document.querySelector('article') as HTMLElement
+  }
+  const link = (href: string) =>
+    `<div data-testid="User-Name"><a href="${href}"></a></div>`
+
+  beforeEach(() => {
+    setIsX(false)
+    setPath('/alice')
+  })
+
+  it('returns the cached info on repeated calls', () => {
+    const article = setArticle(link('/alice/status/1'))
+    const first = parseTweetInfo(article)
+    const second = parseTweetInfo(article)
+
+    if (!E.isRight(first) || !E.isRight(second)) throw new Error('parse failed')
+    expect(second.right).toBe(first.right)
+  })
+
+  it('does not cache failures', () => {
+    const article = setArticle('')
+    expect(E.isLeft(parseTweetInfo(article))).toBeTrue()
+
+    article.innerHTML = link('/alice/status/1')
+    expect(E.isRight(parseTweetInfo(article))).toBeTrue()
+  })
+
+  it('re-parses after the page path changes', () => {
+    const article = setArticle(link('/alice/status/1'))
+    const first = parseTweetInfo(article)
+
+    article.innerHTML = link('/bob/status/2')
+    setPath('/bob')
+    const second = parseTweetInfo(article)
+
+    if (!E.isRight(first) || !E.isRight(second)) throw new Error('parse failed')
+    expect(second.right.tweetId).toBe('2')
   })
 })
