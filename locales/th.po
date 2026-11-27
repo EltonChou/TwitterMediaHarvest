@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: twitter-media-harvest (4.5.9)\n"
-"POT-Creation-Date: 2026-11-21 06:34+0800\n"
+"Project-Id-Version: twitter-media-harvest (4.5.10)\n"
+"POT-Creation-Date: 2026-11-28 00:41+0800\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Translators <>\n"
 "Language-Team: Thai\n"
@@ -87,7 +87,7 @@ msgstr "การสแกนเสร็จสิ้น"
 #: src/helpers/notificationConfig.ts:125
 msgctxt "notification:download"
 msgid "API Rate limit exceeded."
-msgstr "เกินขีดจำกัด API Rate limit แล้ว"
+msgstr "เกินขีดจำกัดอัตราการเรียกใช้ API แล้ว"
 
 #: src/helpers/notificationConfig.ts:72
 msgctxt "notification:download"
@@ -196,73 +196,73 @@ msgctxt "notification:tweetFetch"
 msgid "Your login session might be expired, please refresh the session."
 msgstr "เซสชันการเข้าสู่ระบบอาจหมดอายุ กรุณาเข้าสู่ระบบใหม่"
 
-#: src/pages/components/About.tsx:80
+#: src/pages/components/About.tsx:85
 msgctxt "options:about"
 msgid "Changelog"
 msgstr "บันทึกการเปลี่ยนแปลง"
 
-#: src/pages/components/About.tsx:133
+#: src/pages/components/About.tsx:138
 msgctxt "options:about"
 msgid "Clean Cache"
 msgstr "ล้างแคช"
 
-#: src/pages/components/About.tsx:68
+#: src/pages/components/About.tsx:73
 msgctxt "options:about"
 msgid "Official website"
 msgstr "เว็บไซต์ทางการ"
 
-#: src/pages/components/About.tsx:72
+#: src/pages/components/About.tsx:77
 msgctxt "options:about"
 msgid "Privacy policy"
 msgstr "นโยบายความเป็นส่วนตัว"
 
-#: src/pages/components/About.tsx:76
+#: src/pages/components/About.tsx:81
 msgctxt "options:about"
 msgid "Report issues"
 msgstr "รายงานปัญหา"
 
-#: src/pages/components/About.tsx:41
+#: src/pages/components/About.tsx:43
 msgctxt "options:about"
 msgid "Version"
 msgstr "เวอร์ชัน"
 
-#: src/pages/components/Diagnostics.tsx:54
+#: src/pages/components/Diagnostics.tsx:24
 msgctxt "options:diagnostics"
 msgid "Are you sure to start diagnostics?"
 msgstr "ต้องการเริ่มการวินิจฉัยหรือไม่?"
 
-#: src/pages/components/Diagnostics.tsx:108
+#: src/pages/components/Diagnostics.tsx:96
 msgctxt "options:diagnostics"
 msgid "Conflict Extensions"
 msgstr "ส่วนขยายที่ขัดแย้ง"
 
-#: src/pages/components/Diagnostics.tsx:75
+#: src/pages/components/Diagnostics.tsx:63
 msgctxt "options:diagnostics"
 msgid "Diagnostic"
 msgstr "วินิจฉัย"
 
-#: src/pages/components/Diagnostics.tsx:89
+#: src/pages/components/Diagnostics.tsx:77
 msgctxt "options:diagnostics"
 msgid "Disable"
 msgstr "ปิดใช้งาน"
 
-#: src/pages/components/Diagnostics.tsx:59
+#: src/pages/components/Diagnostics.tsx:26
 msgctxt "options:diagnostics"
 msgid ""
-"Other extensions will be temporarily disabled during diagnositc, please "
+"Other extensions will be temporarily disabled during diagnostic, please "
 "ensure your working sessions have been saved."
 msgstr ""
 "ส่วนขยายอื่นจะถูกปิดใช้งานชั่วคราวระหว่างการวินิจฉัย "
 "กรุณาบันทึกงานที่ค้างอยู่ก่อน"
 
-#: src/pages/components/Diagnostics.tsx:64
+#: src/pages/components/Diagnostics.tsx:31
 msgctxt "options:diagnostics"
 msgid ""
-"This diagnostic might take few minutes to done, depends on how many "
-"extensions you installed."
+"This diagnostic might take a few minutes to finish, depending on how many "
+"extensions you have installed."
 msgstr "การวินิจฉัยนี้อาจใช้เวลาสักครู่ ขึ้นอยู่กับจำนวนส่วนขยายที่ติดตั้ง"
 
-#: src/pages/components/Diagnostics.tsx:40
+#: src/pages/components/Diagnostics.tsx:48
 msgctxt "options:diagnostics"
 msgid ""
 "This diagnostic will check your installed extensions that might conflict "
@@ -298,74 +298,74 @@ msgstr "ใช้แป้นพิมพ์ลัดเพื่อเริ่
 msgctxt "options:features"
 msgid ""
 "When the tweet was flagged as sensitive content, this feature can show the "
-"blured content automatically."
+"blurred content automatically."
 msgstr ""
 "เมื่อทวีตถูกตั้งค่าเป็นเนื้อหาละเอียดอ่อน "
 "ฟีเจอร์นี้จะแสดงเนื้อหาที่ซ่อนอยู่โดยอัตโนมัติ"
 
-#: src/pages/components/FootBar.tsx:45
+#: src/pages/components/FootBar.tsx:58
 msgctxt "options:footBar:button"
 msgid "Buy me a coffee"
-msgstr "ซื้อกาแฟให้ฉัน"
+msgstr "เลี้ยงชาไทยสักแก้ว"
 
-#: src/pages/components/FootBar.tsx:34
+#: src/pages/components/FootBar.tsx:39
 msgctxt "options:footBar:button"
 msgid "Rate it"
 msgstr "ให้คะแนน"
 
-#: src/pages/components/FootBar.tsx:25
+#: src/pages/components/FootBar.tsx:26
 msgctxt "options:footBar:text"
 msgid "Do you like Media Harvest?"
 msgstr "คุณชอบ Media Harvest ไหม?"
 
-#: src/pages/components/FootBar.tsx:37
+#: src/pages/components/FootBar.tsx:42
 msgctxt "options:footBar:text"
 msgid "or"
 msgstr "หรือ"
 
-#: src/pages/components/GeneralOptions.tsx:227
+#: src/pages/components/GeneralOptions.tsx:230
 msgctxt "options:general"
 msgid "Ask where to save files."
 msgstr "ถามตำแหน่งบันทึกไฟล์"
 
-#: src/pages/components/GeneralOptions.tsx:277
+#: src/pages/components/GeneralOptions.tsx:280
 msgctxt "options:general"
 msgid "Create sub-directory"
 msgstr "สร้างโฟลเดอร์ย่อย"
 
-#: src/pages/components/GeneralOptions.tsx:279
+#: src/pages/components/GeneralOptions.tsx:282
 msgctxt "options:general"
 msgid ""
 "Create sub-directory under the default download directory. Sub-directory "
-"can be seperated with \"/\"."
+"can be separated with \"/\"."
 msgstr "สร้างโฟลเดอร์ย่อยภายใต้โฟลเดอร์ดาวน์โหลดเริ่มต้น คั่นด้วย \"/\""
 
-#: src/pages/components/GeneralOptions.tsx:244
+#: src/pages/components/GeneralOptions.tsx:247
 msgctxt "options:general"
 msgid "Filename pattern"
 msgstr "รูปแบบชื่อไฟล์"
 
-#: src/pages/components/GeneralOptions.tsx:317
+#: src/pages/components/GeneralOptions.tsx:321
 msgctxt "options:general"
 msgid "Group Files"
 msgstr "จัดกลุ่มไฟล์"
 
-#: src/pages/components/GeneralOptions.tsx:318
+#: src/pages/components/GeneralOptions.tsx:322
 msgctxt "options:general"
 msgid "Group files by the selected attribute."
 msgstr "จัดกลุ่มไฟล์ตามแอตทริบิวต์ที่เลือก"
 
-#: src/pages/hooks/useFilenameSettingsForm.ts:246
+#: src/pages/hooks/useFilenameSettingsForm.ts:261
 msgctxt "options:general"
 msgid "Invalid directory name. Cannot contain <>:\"\\|?*"
 msgstr "ชื่อโฟลเดอร์ไม่ถูกต้อง ห้ามใช้อักขระ <>:\"\\|?*"
 
-#: src/pages/hooks/useFilenameSettingsForm.ts:287
+#: src/pages/hooks/useFilenameSettingsForm.ts:304
 msgctxt "options:general"
 msgid "Invalid pattern. The pattern must include `Tweet ID` + `Serial` or `Hash`."
 msgstr "รูปแบบไม่ถูกต้อง ต้องมี `Tweet ID` + `Serial` หรือ `Hash`"
 
-#: src/pages/components/GeneralOptions.tsx:228
+#: src/pages/components/GeneralOptions.tsx:231
 msgctxt "options:general"
 msgid ""
 "Show the file chooser or not when download is triggered. Recommend to "
@@ -374,22 +374,22 @@ msgstr ""
 "แสดงหน้าต่างเลือกตำแหน่งบันทึกหรือไม่เมื่อเริ่มดาวน์โหลด\n"
 "แนะนำ: ปิดใช้งาน"
 
-#: src/pages/components/GeneralOptions.tsx:245
+#: src/pages/components/GeneralOptions.tsx:248
 msgctxt "options:general"
 msgid "You can choose what info to be included in the filename."
 msgstr "เลือกข้อมูลที่จะรวมในชื่อไฟล์"
 
-#: src/pages/components/GeneralOptions.tsx:401
+#: src/pages/components/GeneralOptions.tsx:405
 msgctxt "options:general:button"
 msgid "Reset"
 msgstr "รีเซ็ต"
 
-#: src/pages/components/GeneralOptions.tsx:409
+#: src/pages/components/GeneralOptions.tsx:413
 msgctxt "options:general:button"
 msgid "Save"
 msgstr "บันทึก"
 
-#: src/pages/components/GeneralOptions.tsx:326
+#: src/pages/components/GeneralOptions.tsx:330
 #: src/pages/components/GeneralOptions.tsx:55
 msgctxt "options:general:filenameToken"
 msgid "Account"
@@ -455,137 +455,137 @@ msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "วันเวลา_ทวีต"
 
-#: src/pages/components/History.tsx:535
+#: src/pages/components/History.tsx:558
 msgctxt "options:history"
 msgid "Are you sure you want to import this history file?"
 msgstr "ต้องการนำเข้าไฟล์ประวัตินี้หรือไม่?"
 
-#: src/pages/components/History.tsx:517
+#: src/pages/components/History.tsx:540
 msgctxt "options:history"
 msgid ""
 "Cannot access the selected file. Please grant permission to read the file "
 "and try again."
 msgstr "ไม่สามารถเข้าถึงไฟล์ที่เลือกได้ กรุณาอนุญาตการอ่านไฟล์แล้วลองอีกครั้ง"
 
-#: src/pages/components/History.tsx:349
-#: src/pages/components/History.tsx:354
+#: src/pages/components/History.tsx:372
+#: src/pages/components/History.tsx:377
 msgctxt "options:history"
 msgid "Export"
 msgstr "ส่งออก"
 
-#: src/pages/components/History.tsx:662
+#: src/pages/components/History.tsx:690
 msgctxt "options:history"
 msgid "Failed to export file."
 msgstr "ส่งออกไฟล์ไม่สำเร็จ"
 
-#: src/pages/components/History.tsx:548
+#: src/pages/components/History.tsx:571
 msgctxt "options:history"
 msgid "Failed to import file."
 msgstr "นำเข้าไฟล์ไม่สำเร็จ"
 
-#: src/pages/components/History.tsx:341
-#: src/pages/components/History.tsx:346
+#: src/pages/components/History.tsx:364
+#: src/pages/components/History.tsx:369
 msgctxt "options:history"
 msgid "Import"
 msgstr "นำเข้า"
 
-#: src/pages/components/History.tsx:545
+#: src/pages/components/History.tsx:568
 msgctxt "options:history"
 msgid "Invalid format."
 msgstr "รูปแบบไม่ถูกต้อง"
 
-#: src/pages/components/History.tsx:307
+#: src/pages/components/History.tsx:324
 msgctxt "options:history"
 msgid "Next page"
 msgstr "หน้าถัดไป"
 
-#: src/pages/components/History.tsx:297
+#: src/pages/components/History.tsx:308
 msgctxt "options:history"
 msgid "Previous page"
 msgstr "หน้าก่อนหน้า"
 
-#: src/pages/components/History.tsx:323
+#: src/pages/components/History.tsx:346
 msgctxt "options:history"
 msgid "Refresh"
 msgstr "รีเฟรช"
 
-#: src/pages/components/History.tsx:553
+#: src/pages/components/History.tsx:576
 msgctxt "options:history"
 msgid "The history file has been imported successfully."
 msgstr "นำเข้าไฟล์ประวัติสำเร็จแล้ว"
 
-#: src/pages/components/History.tsx:402
+#: src/pages/components/History.tsx:425
 msgctxt "options:history:input:placeholder"
 msgid "Username"
 msgstr "ชื่อผู้ใช้"
 
-#: src/pages/components/History.tsx:148
+#: src/pages/components/History.tsx:159
 msgctxt "options:history:mediaType"
 msgid "Image"
 msgstr "รูปภาพ"
 
-#: src/pages/components/History.tsx:154
-#: src/pages/components/History.tsx:157
+#: src/pages/components/History.tsx:165
+#: src/pages/components/History.tsx:168
 msgctxt "options:history:mediaType"
 msgid "Mixed"
 msgstr "รูปภาพ + วิดีโอ"
 
-#: src/pages/components/History.tsx:151
+#: src/pages/components/History.tsx:162
 msgctxt "options:history:mediaType"
 msgid "Video"
 msgstr "วิดีโอ"
 
-#: src/pages/components/History.tsx:417
+#: src/pages/components/History.tsx:440
 msgctxt "options:history:mediaType:option"
 msgid "All"
 msgstr "ทั้งหมด"
 
-#: src/pages/components/History.tsx:420
+#: src/pages/components/History.tsx:443
 msgctxt "options:history:mediaType:option"
 msgid "Image"
 msgstr "รูปภาพ"
 
-#: src/pages/components/History.tsx:426
+#: src/pages/components/History.tsx:449
 msgctxt "options:history:mediaType:option"
 msgid "Mixed"
 msgstr "รูปภาพ + วิดีโอ"
 
-#: src/pages/components/History.tsx:423
+#: src/pages/components/History.tsx:446
 msgctxt "options:history:mediaType:option"
 msgid "Video"
 msgstr "วิดีโอ"
 
-#: src/pages/components/History.tsx:409
+#: src/pages/components/History.tsx:432
 msgctxt "options:history:select"
 msgid "Select media type"
 msgstr "เลือกประเภทสื่อ"
 
-#: src/pages/components/History.tsx:221
+#: src/pages/components/History.tsx:232
 msgctxt "options:history:table:head"
 msgid "actions"
 msgstr "การกระทำ"
 
-#: src/pages/components/History.tsx:220
+#: src/pages/components/History.tsx:231
 msgctxt "options:history:table:head"
 msgid "download time"
 msgstr "เวลาดาวน์โหลด"
 
-#: src/pages/components/History.tsx:219
+#: src/pages/components/History.tsx:230
 msgctxt "options:history:table:head"
 msgid "post time"
 msgstr "เวลาโพสต์"
 
-#: src/pages/components/History.tsx:216
+#: src/pages/components/History.tsx:227
 msgctxt "options:history:table:head"
 msgid "thumbnail"
 msgstr "ภาพขนาดย่อ"
 
-#: src/pages/components/History.tsx:218
+#: src/pages/components/History.tsx:229
 msgctxt "options:history:table:head"
 msgid "type"
 msgstr "ประเภท"
 
-#: src/pages/components/History.tsx:217
+#: src/pages/components/History.tsx:228
 msgctxt "options:history:table:head"
 msgid "user"
 msgstr "ผู้ใช้"
@@ -595,24 +595,24 @@ msgctxt "options:integrations"
 msgid "Aria2-Explorer"
 msgstr "Aria2-Explorer"
 
-#: src/pages/components/IntegrationOptions.tsx:88
+#: src/pages/components/IntegrationOptions.tsx:92
 msgctxt "options:integrations"
 msgid "Dispatch download to Aria2"
 msgstr "ส่งการดาวน์โหลดไปยัง Aria2"
 
-#: src/pages/components/IntegrationOptions.tsx:76
+#: src/pages/components/IntegrationOptions.tsx:80
 msgctxt "options:integrations"
 msgid "Filename Detector"
 msgstr "ตัวตรวจจับชื่อไฟล์"
 
-#: src/pages/components/IntegrationOptions.tsx:77
+#: src/pages/components/IntegrationOptions.tsx:81
 msgctxt "options:integrations"
 msgid ""
 "The detector can notify user when the filename is modified by other "
 "extensions."
 msgstr "แจ้งเตือนเมื่อชื่อไฟล์ถูกแก้ไขโดยส่วนขยายอื่น"
 
-#: src/pages/components/IntegrationOptions.tsx:65
+#: src/pages/components/IntegrationOptions.tsx:69
 msgctxt "options:integrations"
 msgid "This integration is not compatible with {{platform}}"
 msgstr "การรวมนี้ไม่รองรับ {{platform}}"
@@ -663,22 +663,22 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "แสดง 18+ ออโต้"
 
-#: src/pages/app/Popup.tsx:216
+#: src/pages/app/Popup.tsx:204
 msgctxt "popup"
 msgid "Buy me a coffee!"
-msgstr "ซื้อกาแฟให้ฉัน!"
+msgstr "เลี้ยงชาไทยสักแก้ว!"
 
-#: src/pages/app/Popup.tsx:198
+#: src/pages/app/Popup.tsx:186
 msgctxt "popup"
 msgid "Changelog"
 msgstr "บันทึกการเปลี่ยนแปลง"
 
-#: src/pages/app/Popup.tsx:129
+#: src/pages/app/Popup.tsx:116
 msgctxt "popup"
 msgid "Rate it"
 msgstr "ให้คะแนน"
 
-#: src/pages/app/Popup.tsx:136
+#: src/pages/app/Popup.tsx:123
 msgctxt "popup"
 msgid "Report issues"
 msgstr "รายงานปัญหา"

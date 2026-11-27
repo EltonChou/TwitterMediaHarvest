@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Arabic translation, with the options page and popup laid out right-to-left.
+- Indonesian, Vietnamese and European Portuguese translations. Portugal previously fell back to English.
+
+### Changed
+
+- The "Buy me a coffee" button now offers a drink that fits your language, such as beer in German, matcha in Japanese and bubble tea in Chinese, with a matching icon.
+- Require Chrome or Edge 120 or later. Older versions will no longer receive updates.
+
+### Fixed
+
+- Fix download button spacing on the wrong side when X is set to a right-to-left language, such as Arabic or Hebrew.
+- Fix the invalid directory name message showing in Japanese for English users.
+- Fix mistranslations and leftover English in Traditional Chinese, Simplified Chinese, Japanese, German, Thai, Polish, Italian and Spanish.
+
+## [4.5.10] - 2026-11-25
+
+### Fixed
+
+- Fix download button missing in the media viewer when the opened tweet was not loaded yet.
+- Fix download button missing in the media viewer when its side thread is collapsed.
+- Fix download button appearing on live broadcast tweets, which cannot be downloaded.
+- Fix sensitive photos in the profile media grid not being revealed by auto-reveal, including photos loaded while scrolling.
+- Fix links in About page stretching across the page.
+
 ## [4.5.9] - 2026-11-20
 
 ### Added
@@ -19,6 +47,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Fix Simplified Chinese "Diagnostic is running..." message using Traditional Chinese characters.
 - Fix download button sometimes not appearing on X's timelines when the page was detected as guest mode.
 - Fix download button missing on the opened tweet in the media viewer's thread on X's legacy frontend.
+- Fix download button missing in the media viewer when X is set to a language other than English.
+- Fix tweets from profile timelines not being cached when X sends them in its older response format.
+- Fix missing space before the result in the "Scan completed." message of `Conflict Extensions` diagnostic in German, Spanish, French and Russian.
 
 ## [4.5.8] - 2026-11-08
 
@@ -403,6 +434,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Fixed download button color in reply-restricted tweet.
 - Fixed media checking in embed tweet.
 
+[4.5.10]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.9...v4.5.10
 [4.5.9]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.8...v4.5.9
 [4.5.8]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.7...v4.5.8
 [4.5.7]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.6...v4.5.7

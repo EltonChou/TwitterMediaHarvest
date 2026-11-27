@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: twitter-media-harvest (4.5.9)\n"
-"POT-Creation-Date: 2026-11-21 06:34+0800\n"
+"Project-Id-Version: twitter-media-harvest (4.5.10)\n"
+"POT-Creation-Date: 2026-11-28 00:41+0800\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Team\n"
 "Language-Team: Polish\n"
@@ -24,7 +24,7 @@ msgstr "Media Harvest: X (Twitter) — pobierarka mediów"
 #: src/pages/hooks/useExtensionConflictDiagnostic.ts:431
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "{{count}} conflicted extension(s) detected."
-msgstr "Wykryto {{count}} kolidujące rozszerzenie(a)."
+msgstr "Wykryto kolidujące rozszerzenia: {{count}}."
 
 #: src/pages/hooks/useExtensionConflictDiagnostic.ts:454
 msgctxt "hook:useExtensionConflictDiagnostic"
@@ -201,75 +201,75 @@ msgctxt "notification:tweetFetch"
 msgid "Your login session might be expired, please refresh the session."
 msgstr "Sesja logowania mogła wygasnąć — odśwież stronę."
 
-#: src/pages/components/About.tsx:80
+#: src/pages/components/About.tsx:85
 msgctxt "options:about"
 msgid "Changelog"
 msgstr "Dziennik zmian"
 
-#: src/pages/components/About.tsx:133
+#: src/pages/components/About.tsx:138
 msgctxt "options:about"
 msgid "Clean Cache"
 msgstr "Wyczyść pamięć podręczną"
 
-#: src/pages/components/About.tsx:68
+#: src/pages/components/About.tsx:73
 msgctxt "options:about"
 msgid "Official website"
 msgstr "Oficjalna strona"
 
-#: src/pages/components/About.tsx:72
+#: src/pages/components/About.tsx:77
 msgctxt "options:about"
 msgid "Privacy policy"
 msgstr "Polityka prywatności"
 
-#: src/pages/components/About.tsx:76
+#: src/pages/components/About.tsx:81
 msgctxt "options:about"
 msgid "Report issues"
 msgstr "Zgłoś błąd"
 
-#: src/pages/components/About.tsx:41
+#: src/pages/components/About.tsx:43
 msgctxt "options:about"
 msgid "Version"
 msgstr "Wersja"
 
-#: src/pages/components/Diagnostics.tsx:54
+#: src/pages/components/Diagnostics.tsx:24
 msgctxt "options:diagnostics"
 msgid "Are you sure to start diagnostics?"
 msgstr "Czy na pewno chcesz rozpocząć diagnostykę?"
 
-#: src/pages/components/Diagnostics.tsx:108
+#: src/pages/components/Diagnostics.tsx:96
 msgctxt "options:diagnostics"
 msgid "Conflict Extensions"
 msgstr "Kolidujące rozszerzenia"
 
-#: src/pages/components/Diagnostics.tsx:75
+#: src/pages/components/Diagnostics.tsx:63
 msgctxt "options:diagnostics"
 msgid "Diagnostic"
 msgstr "Diagnostyka"
 
-#: src/pages/components/Diagnostics.tsx:89
+#: src/pages/components/Diagnostics.tsx:77
 msgctxt "options:diagnostics"
 msgid "Disable"
 msgstr "Wyłącz"
 
-#: src/pages/components/Diagnostics.tsx:59
+#: src/pages/components/Diagnostics.tsx:26
 msgctxt "options:diagnostics"
 msgid ""
-"Other extensions will be temporarily disabled during diagnositc, please "
+"Other extensions will be temporarily disabled during diagnostic, please "
 "ensure your working sessions have been saved."
 msgstr ""
 "Podczas diagnostyki inne rozszerzenia zostaną tymczasowo wyłączone — zapisz "
 "niezapisaną pracę."
 
-#: src/pages/components/Diagnostics.tsx:64
+#: src/pages/components/Diagnostics.tsx:31
 msgctxt "options:diagnostics"
 msgid ""
-"This diagnostic might take few minutes to done, depends on how many "
-"extensions you installed."
+"This diagnostic might take a few minutes to finish, depending on how many "
+"extensions you have installed."
 msgstr ""
 "Diagnostyka może zająć kilka minut, w zależności od liczby zainstalowanych "
 "rozszerzeń."
 
-#: src/pages/components/Diagnostics.tsx:40
+#: src/pages/components/Diagnostics.tsx:48
 msgctxt "options:diagnostics"
 msgid ""
 "This diagnostic will check your installed extensions that might conflict "
@@ -307,78 +307,78 @@ msgstr "Użyj skrótu klawiszowego, aby uruchomić pobieranie."
 msgctxt "options:features"
 msgid ""
 "When the tweet was flagged as sensitive content, this feature can show the "
-"blured content automatically."
+"blurred content automatically."
 msgstr ""
 "Gdy tweet jest oznaczony jako treść wrażliwa, ta funkcja może automatycznie "
 "pokazać rozmytą zawartość."
 
-#: src/pages/components/FootBar.tsx:45
+#: src/pages/components/FootBar.tsx:58
 msgctxt "options:footBar:button"
 msgid "Buy me a coffee"
-msgstr "Postaw mi kawę"
+msgstr "Postaw mi kompot"
 
-#: src/pages/components/FootBar.tsx:34
+#: src/pages/components/FootBar.tsx:39
 msgctxt "options:footBar:button"
 msgid "Rate it"
 msgstr "Oceń"
 
-#: src/pages/components/FootBar.tsx:25
+#: src/pages/components/FootBar.tsx:26
 msgctxt "options:footBar:text"
 msgid "Do you like Media Harvest?"
 msgstr "Podoba Ci się Media Harvest?"
 
-#: src/pages/components/FootBar.tsx:37
+#: src/pages/components/FootBar.tsx:42
 msgctxt "options:footBar:text"
 msgid "or"
 msgstr "lub"
 
-#: src/pages/components/GeneralOptions.tsx:227
+#: src/pages/components/GeneralOptions.tsx:230
 msgctxt "options:general"
 msgid "Ask where to save files."
 msgstr "Pytaj, gdzie zapisać pliki."
 
-#: src/pages/components/GeneralOptions.tsx:277
+#: src/pages/components/GeneralOptions.tsx:280
 msgctxt "options:general"
 msgid "Create sub-directory"
 msgstr "Utwórz podkatalog"
 
-#: src/pages/components/GeneralOptions.tsx:279
+#: src/pages/components/GeneralOptions.tsx:282
 msgctxt "options:general"
 msgid ""
 "Create sub-directory under the default download directory. Sub-directory "
-"can be seperated with \"/\"."
+"can be separated with \"/\"."
 msgstr ""
 "Utwórz podkatalog w domyślnym katalogu pobierania. Podkatalogi są "
 "oddzielane znakiem \"/\"."
 
-#: src/pages/components/GeneralOptions.tsx:244
+#: src/pages/components/GeneralOptions.tsx:247
 msgctxt "options:general"
 msgid "Filename pattern"
 msgstr "Wzorzec nazwy pliku"
 
-#: src/pages/components/GeneralOptions.tsx:317
+#: src/pages/components/GeneralOptions.tsx:321
 msgctxt "options:general"
 msgid "Group Files"
 msgstr "Grupuj pliki"
 
-#: src/pages/components/GeneralOptions.tsx:318
+#: src/pages/components/GeneralOptions.tsx:322
 msgctxt "options:general"
 msgid "Group files by the selected attribute."
 msgstr "Grupuj pliki według wybranego atrybutu."
 
-#: src/pages/hooks/useFilenameSettingsForm.ts:246
+#: src/pages/hooks/useFilenameSettingsForm.ts:261
 msgctxt "options:general"
 msgid "Invalid directory name. Cannot contain <>:\"\\|?*"
 msgstr "Nieprawidłowa nazwa katalogu. Nie może zawierać <>:\"\\|?*"
 
-#: src/pages/hooks/useFilenameSettingsForm.ts:287
+#: src/pages/hooks/useFilenameSettingsForm.ts:304
 msgctxt "options:general"
 msgid "Invalid pattern. The pattern must include `Tweet ID` + `Serial` or `Hash`."
 msgstr ""
 "Nieprawidłowy wzorzec. Wzorzec musi zawierać `Tweet ID` + `Serial` lub "
 "`Hash`."
 
-#: src/pages/components/GeneralOptions.tsx:228
+#: src/pages/components/GeneralOptions.tsx:231
 msgctxt "options:general"
 msgid ""
 "Show the file chooser or not when download is triggered. Recommend to "
@@ -387,22 +387,22 @@ msgstr ""
 "Wyświetlaj lub nie okno wyboru pliku przy uruchomieniu pobierania. Zalecane "
 "jest wyłączenie tej opcji."
 
-#: src/pages/components/GeneralOptions.tsx:245
+#: src/pages/components/GeneralOptions.tsx:248
 msgctxt "options:general"
 msgid "You can choose what info to be included in the filename."
 msgstr "Możesz wybrać, jakie informacje zostaną uwzględnione w nazwie pliku."
 
-#: src/pages/components/GeneralOptions.tsx:401
+#: src/pages/components/GeneralOptions.tsx:405
 msgctxt "options:general:button"
 msgid "Reset"
 msgstr "Resetuj"
 
-#: src/pages/components/GeneralOptions.tsx:409
+#: src/pages/components/GeneralOptions.tsx:413
 msgctxt "options:general:button"
 msgid "Save"
 msgstr "Zapisz"
 
-#: src/pages/components/GeneralOptions.tsx:326
+#: src/pages/components/GeneralOptions.tsx:330
 #: src/pages/components/GeneralOptions.tsx:55
 msgctxt "options:general:filenameToken"
 msgid "Account"
@@ -468,12 +468,12 @@ msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "Tweet_DataGodzina"
 
-#: src/pages/components/History.tsx:535
+#: src/pages/components/History.tsx:558
 msgctxt "options:history"
 msgid "Are you sure you want to import this history file?"
 msgstr "Czy na pewno chcesz zaimportować ten plik historii?"
 
-#: src/pages/components/History.tsx:517
+#: src/pages/components/History.tsx:540
 msgctxt "options:history"
 msgid ""
 "Cannot access the selected file. Please grant permission to read the file "
@@ -482,125 +482,125 @@ msgstr ""
 "Nie można uzyskać dostępu do wybranego pliku. Przyznaj uprawnienia do "
 "odczytu pliku i spróbuj ponownie."
 
-#: src/pages/components/History.tsx:349
-#: src/pages/components/History.tsx:354
+#: src/pages/components/History.tsx:372
+#: src/pages/components/History.tsx:377
 msgctxt "options:history"
 msgid "Export"
 msgstr "Eksportuj"
 
-#: src/pages/components/History.tsx:662
+#: src/pages/components/History.tsx:690
 msgctxt "options:history"
 msgid "Failed to export file."
 msgstr "Nie udało się wyeksportować pliku."
 
-#: src/pages/components/History.tsx:548
+#: src/pages/components/History.tsx:571
 msgctxt "options:history"
 msgid "Failed to import file."
 msgstr "Nie udało się zaimportować pliku."
 
-#: src/pages/components/History.tsx:341
-#: src/pages/components/History.tsx:346
+#: src/pages/components/History.tsx:364
+#: src/pages/components/History.tsx:369
 msgctxt "options:history"
 msgid "Import"
 msgstr "Importuj"
 
-#: src/pages/components/History.tsx:545
+#: src/pages/components/History.tsx:568
 msgctxt "options:history"
 msgid "Invalid format."
 msgstr "Nieprawidłowy format."
 
-#: src/pages/components/History.tsx:307
+#: src/pages/components/History.tsx:324
 msgctxt "options:history"
 msgid "Next page"
 msgstr "Następna strona"
 
-#: src/pages/components/History.tsx:297
+#: src/pages/components/History.tsx:308
 msgctxt "options:history"
 msgid "Previous page"
 msgstr "Poprzednia strona"
 
-#: src/pages/components/History.tsx:323
+#: src/pages/components/History.tsx:346
 msgctxt "options:history"
 msgid "Refresh"
 msgstr "Odśwież"
 
-#: src/pages/components/History.tsx:553
+#: src/pages/components/History.tsx:576
 msgctxt "options:history"
 msgid "The history file has been imported successfully."
 msgstr "Plik historii został pomyślnie zaimportowany."
 
-#: src/pages/components/History.tsx:402
+#: src/pages/components/History.tsx:425
 msgctxt "options:history:input:placeholder"
 msgid "Username"
 msgstr "Nazwa użytkownika"
 
-#: src/pages/components/History.tsx:148
+#: src/pages/components/History.tsx:159
 msgctxt "options:history:mediaType"
 msgid "Image"
 msgstr "Obraz"
 
-#: src/pages/components/History.tsx:154
-#: src/pages/components/History.tsx:157
+#: src/pages/components/History.tsx:165
+#: src/pages/components/History.tsx:168
 msgctxt "options:history:mediaType"
 msgid "Mixed"
 msgstr "Mieszany"
 
-#: src/pages/components/History.tsx:151
+#: src/pages/components/History.tsx:162
 msgctxt "options:history:mediaType"
 msgid "Video"
 msgstr "Wideo"
 
-#: src/pages/components/History.tsx:417
+#: src/pages/components/History.tsx:440
 msgctxt "options:history:mediaType:option"
 msgid "All"
 msgstr "Wszystkie"
 
-#: src/pages/components/History.tsx:420
+#: src/pages/components/History.tsx:443
 msgctxt "options:history:mediaType:option"
 msgid "Image"
 msgstr "Obraz"
 
-#: src/pages/components/History.tsx:426
+#: src/pages/components/History.tsx:449
 msgctxt "options:history:mediaType:option"
 msgid "Mixed"
 msgstr "Mieszany"
 
-#: src/pages/components/History.tsx:423
+#: src/pages/components/History.tsx:446
 msgctxt "options:history:mediaType:option"
 msgid "Video"
 msgstr "Wideo"
 
-#: src/pages/components/History.tsx:409
+#: src/pages/components/History.tsx:432
 msgctxt "options:history:select"
 msgid "Select media type"
 msgstr "Wybierz typ mediów"
 
-#: src/pages/components/History.tsx:221
+#: src/pages/components/History.tsx:232
 msgctxt "options:history:table:head"
 msgid "actions"
 msgstr "Akcje"
 
-#: src/pages/components/History.tsx:220
+#: src/pages/components/History.tsx:231
 msgctxt "options:history:table:head"
 msgid "download time"
 msgstr "Czas pobrania"
 
-#: src/pages/components/History.tsx:219
+#: src/pages/components/History.tsx:230
 msgctxt "options:history:table:head"
 msgid "post time"
 msgstr "Czas publikacji"
 
-#: src/pages/components/History.tsx:216
+#: src/pages/components/History.tsx:227
 msgctxt "options:history:table:head"
 msgid "thumbnail"
 msgstr "Miniatura"
 
-#: src/pages/components/History.tsx:218
+#: src/pages/components/History.tsx:229
 msgctxt "options:history:table:head"
 msgid "type"
 msgstr "Typ"
 
-#: src/pages/components/History.tsx:217
+#: src/pages/components/History.tsx:228
 msgctxt "options:history:table:head"
 msgid "user"
 msgstr "Użytkownik"
@@ -610,17 +610,17 @@ msgctxt "options:integrations"
 msgid "Aria2-Explorer"
 msgstr "Aria2-Explorer"
 
-#: src/pages/components/IntegrationOptions.tsx:88
+#: src/pages/components/IntegrationOptions.tsx:92
 msgctxt "options:integrations"
 msgid "Dispatch download to Aria2"
 msgstr "Przekaż pobieranie do Aria2"
 
-#: src/pages/components/IntegrationOptions.tsx:76
+#: src/pages/components/IntegrationOptions.tsx:80
 msgctxt "options:integrations"
 msgid "Filename Detector"
 msgstr "Detektor nazwy pliku"
 
-#: src/pages/components/IntegrationOptions.tsx:77
+#: src/pages/components/IntegrationOptions.tsx:81
 msgctxt "options:integrations"
 msgid ""
 "The detector can notify user when the filename is modified by other "
@@ -629,7 +629,7 @@ msgstr ""
 "Detektor może powiadamiać użytkownika, gdy nazwa pliku jest zmieniana przez "
 "inne rozszerzenia."
 
-#: src/pages/components/IntegrationOptions.tsx:65
+#: src/pages/components/IntegrationOptions.tsx:69
 msgctxt "options:integrations"
 msgid "This integration is not compatible with {{platform}}"
 msgstr "Ta integracja nie jest zgodna z {{platform}}"
@@ -680,22 +680,22 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "Pokazuj wrażliwe"
 
-#: src/pages/app/Popup.tsx:216
+#: src/pages/app/Popup.tsx:204
 msgctxt "popup"
 msgid "Buy me a coffee!"
-msgstr "Postaw mi kawę!"
+msgstr "Postaw mi kompot!"
 
-#: src/pages/app/Popup.tsx:198
+#: src/pages/app/Popup.tsx:186
 msgctxt "popup"
 msgid "Changelog"
 msgstr "Dziennik zmian"
 
-#: src/pages/app/Popup.tsx:129
+#: src/pages/app/Popup.tsx:116
 msgctxt "popup"
 msgid "Rate it"
 msgstr "Oceń"
 
-#: src/pages/app/Popup.tsx:136
+#: src/pages/app/Popup.tsx:123
 msgctxt "popup"
 msgid "Report issues"
 msgstr "Zgłoś błąd"

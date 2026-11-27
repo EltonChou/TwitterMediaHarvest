@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: twitter-media-harvest (4.5.9)\n"
-"POT-Creation-Date: 2026-11-21 06:34+0800\n"
+"Project-Id-Version: twitter-media-harvest (4.5.10)\n"
+"POT-Creation-Date: 2026-11-28 00:41+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -199,75 +199,75 @@ msgctxt "notification:tweetFetch"
 msgid "Your login session might be expired, please refresh the session."
 msgstr "Ваша сессия могла истечь — обновите страницу."
 
-#: src/pages/components/About.tsx:80
+#: src/pages/components/About.tsx:85
 msgctxt "options:about"
 msgid "Changelog"
 msgstr "Журнал изменений"
 
-#: src/pages/components/About.tsx:133
+#: src/pages/components/About.tsx:138
 msgctxt "options:about"
 msgid "Clean Cache"
 msgstr "Очистить кэш"
 
-#: src/pages/components/About.tsx:68
+#: src/pages/components/About.tsx:73
 msgctxt "options:about"
 msgid "Official website"
 msgstr "Официальный сайт"
 
-#: src/pages/components/About.tsx:72
+#: src/pages/components/About.tsx:77
 msgctxt "options:about"
 msgid "Privacy policy"
 msgstr "Политика конфиденциальности"
 
-#: src/pages/components/About.tsx:76
+#: src/pages/components/About.tsx:81
 msgctxt "options:about"
 msgid "Report issues"
 msgstr "Сообщить об ошибке"
 
-#: src/pages/components/About.tsx:41
+#: src/pages/components/About.tsx:43
 msgctxt "options:about"
 msgid "Version"
 msgstr "Версия"
 
-#: src/pages/components/Diagnostics.tsx:54
+#: src/pages/components/Diagnostics.tsx:24
 msgctxt "options:diagnostics"
 msgid "Are you sure to start diagnostics?"
 msgstr "Вы уверены, что хотите начать диагностику?"
 
-#: src/pages/components/Diagnostics.tsx:108
+#: src/pages/components/Diagnostics.tsx:96
 msgctxt "options:diagnostics"
 msgid "Conflict Extensions"
 msgstr "Конфликтующие расширения"
 
-#: src/pages/components/Diagnostics.tsx:75
+#: src/pages/components/Diagnostics.tsx:63
 msgctxt "options:diagnostics"
 msgid "Diagnostic"
 msgstr "Диагностика"
 
-#: src/pages/components/Diagnostics.tsx:89
+#: src/pages/components/Diagnostics.tsx:77
 msgctxt "options:diagnostics"
 msgid "Disable"
 msgstr "Отключить"
 
-#: src/pages/components/Diagnostics.tsx:59
+#: src/pages/components/Diagnostics.tsx:26
 msgctxt "options:diagnostics"
 msgid ""
-"Other extensions will be temporarily disabled during diagnositc, please "
+"Other extensions will be temporarily disabled during diagnostic, please "
 "ensure your working sessions have been saved."
 msgstr ""
 "Во время диагностики другие расширения будут временно отключены; сохраните "
 "несохранённую работу."
 
-#: src/pages/components/Diagnostics.tsx:64
+#: src/pages/components/Diagnostics.tsx:31
 msgctxt "options:diagnostics"
 msgid ""
-"This diagnostic might take few minutes to done, depends on how many "
-"extensions you installed."
+"This diagnostic might take a few minutes to finish, depending on how many "
+"extensions you have installed."
 msgstr ""
 "Диагностика может занять несколько минут в зависимости от количества "
 "установленных расширений."
 
-#: src/pages/components/Diagnostics.tsx:40
+#: src/pages/components/Diagnostics.tsx:48
 msgctxt "options:diagnostics"
 msgid ""
 "This diagnostic will check your installed extensions that might conflict "
@@ -305,76 +305,76 @@ msgstr "Использовать горячую клавишу для запус
 msgctxt "options:features"
 msgid ""
 "When the tweet was flagged as sensitive content, this feature can show the "
-"blured content automatically."
+"blurred content automatically."
 msgstr ""
 "Если твит помечен как чувствительный, эта функция может автоматически "
 "показать размытое содержимое."
 
-#: src/pages/components/FootBar.tsx:45
+#: src/pages/components/FootBar.tsx:58
 msgctxt "options:footBar:button"
 msgid "Buy me a coffee"
-msgstr "Купить мне кофе"
+msgstr "Угостить чаем"
 
-#: src/pages/components/FootBar.tsx:34
+#: src/pages/components/FootBar.tsx:39
 msgctxt "options:footBar:button"
 msgid "Rate it"
 msgstr "Оценить"
 
-#: src/pages/components/FootBar.tsx:25
+#: src/pages/components/FootBar.tsx:26
 msgctxt "options:footBar:text"
 msgid "Do you like Media Harvest?"
 msgstr "Вам нравится Media Harvest?"
 
-#: src/pages/components/FootBar.tsx:37
+#: src/pages/components/FootBar.tsx:42
 msgctxt "options:footBar:text"
 msgid "or"
 msgstr "или"
 
-#: src/pages/components/GeneralOptions.tsx:227
+#: src/pages/components/GeneralOptions.tsx:230
 msgctxt "options:general"
 msgid "Ask where to save files."
 msgstr "Спрашивать, куда сохранять файлы."
 
-#: src/pages/components/GeneralOptions.tsx:277
+#: src/pages/components/GeneralOptions.tsx:280
 msgctxt "options:general"
 msgid "Create sub-directory"
 msgstr "Создать подпапку"
 
-#: src/pages/components/GeneralOptions.tsx:279
+#: src/pages/components/GeneralOptions.tsx:282
 msgctxt "options:general"
 msgid ""
 "Create sub-directory under the default download directory. Sub-directory "
-"can be seperated with \"/\"."
+"can be separated with \"/\"."
 msgstr ""
 "Создать подпапку в каталоге загрузок по умолчанию. Подпапки разделяются "
 "символом \"/\"."
 
-#: src/pages/components/GeneralOptions.tsx:244
+#: src/pages/components/GeneralOptions.tsx:247
 msgctxt "options:general"
 msgid "Filename pattern"
 msgstr "Шаблон имени файла"
 
-#: src/pages/components/GeneralOptions.tsx:317
+#: src/pages/components/GeneralOptions.tsx:321
 msgctxt "options:general"
 msgid "Group Files"
 msgstr "Группировать файлы"
 
-#: src/pages/components/GeneralOptions.tsx:318
+#: src/pages/components/GeneralOptions.tsx:322
 msgctxt "options:general"
 msgid "Group files by the selected attribute."
 msgstr "Группировать файлы по выбранному атрибуту."
 
-#: src/pages/hooks/useFilenameSettingsForm.ts:246
+#: src/pages/hooks/useFilenameSettingsForm.ts:261
 msgctxt "options:general"
 msgid "Invalid directory name. Cannot contain <>:\"\\|?*"
 msgstr "Неверное имя папки. Не может содержать <>:\"\\|?*"
 
-#: src/pages/hooks/useFilenameSettingsForm.ts:287
+#: src/pages/hooks/useFilenameSettingsForm.ts:304
 msgctxt "options:general"
 msgid "Invalid pattern. The pattern must include `Tweet ID` + `Serial` or `Hash`."
 msgstr "Неверный шаблон. Шаблон должен включать `Tweet ID` + `Serial` или `Hash`."
 
-#: src/pages/components/GeneralOptions.tsx:228
+#: src/pages/components/GeneralOptions.tsx:231
 msgctxt "options:general"
 msgid ""
 "Show the file chooser or not when download is triggered. Recommend to "
@@ -383,22 +383,22 @@ msgstr ""
 "Показывать диалог выбора файла при запуске загрузки. Рекомендуется "
 "отключить."
 
-#: src/pages/components/GeneralOptions.tsx:245
+#: src/pages/components/GeneralOptions.tsx:248
 msgctxt "options:general"
 msgid "You can choose what info to be included in the filename."
 msgstr "Выберите, какую информацию включать в имя файла."
 
-#: src/pages/components/GeneralOptions.tsx:401
+#: src/pages/components/GeneralOptions.tsx:405
 msgctxt "options:general:button"
 msgid "Reset"
 msgstr "Сброс"
 
-#: src/pages/components/GeneralOptions.tsx:409
+#: src/pages/components/GeneralOptions.tsx:413
 msgctxt "options:general:button"
 msgid "Save"
 msgstr "Сохранить"
 
-#: src/pages/components/GeneralOptions.tsx:326
+#: src/pages/components/GeneralOptions.tsx:330
 #: src/pages/components/GeneralOptions.tsx:55
 msgctxt "options:general:filenameToken"
 msgid "Account"
@@ -464,12 +464,12 @@ msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "Твит_ДатаВремя"
 
-#: src/pages/components/History.tsx:535
+#: src/pages/components/History.tsx:558
 msgctxt "options:history"
 msgid "Are you sure you want to import this history file?"
 msgstr "Вы уверены, что хотите импортировать этот файл истории?"
 
-#: src/pages/components/History.tsx:517
+#: src/pages/components/History.tsx:540
 msgctxt "options:history"
 msgid ""
 "Cannot access the selected file. Please grant permission to read the file "
@@ -478,125 +478,125 @@ msgstr ""
 "Не удаётся получить доступ к выбранному файлу. Разрешите чтение файла и "
 "повторите попытку."
 
-#: src/pages/components/History.tsx:349
-#: src/pages/components/History.tsx:354
+#: src/pages/components/History.tsx:372
+#: src/pages/components/History.tsx:377
 msgctxt "options:history"
 msgid "Export"
 msgstr "Экспорт"
 
-#: src/pages/components/History.tsx:662
+#: src/pages/components/History.tsx:690
 msgctxt "options:history"
 msgid "Failed to export file."
 msgstr "Не удалось экспортировать файл."
 
-#: src/pages/components/History.tsx:548
+#: src/pages/components/History.tsx:571
 msgctxt "options:history"
 msgid "Failed to import file."
 msgstr "Не удалось импортировать файл."
 
-#: src/pages/components/History.tsx:341
-#: src/pages/components/History.tsx:346
+#: src/pages/components/History.tsx:364
+#: src/pages/components/History.tsx:369
 msgctxt "options:history"
 msgid "Import"
 msgstr "Импорт"
 
-#: src/pages/components/History.tsx:545
+#: src/pages/components/History.tsx:568
 msgctxt "options:history"
 msgid "Invalid format."
 msgstr "Неверный формат."
 
-#: src/pages/components/History.tsx:307
+#: src/pages/components/History.tsx:324
 msgctxt "options:history"
 msgid "Next page"
 msgstr "Следующая страница"
 
-#: src/pages/components/History.tsx:297
+#: src/pages/components/History.tsx:308
 msgctxt "options:history"
 msgid "Previous page"
 msgstr "Предыдущая страница"
 
-#: src/pages/components/History.tsx:323
+#: src/pages/components/History.tsx:346
 msgctxt "options:history"
 msgid "Refresh"
 msgstr "Обновить"
 
-#: src/pages/components/History.tsx:553
+#: src/pages/components/History.tsx:576
 msgctxt "options:history"
 msgid "The history file has been imported successfully."
 msgstr "Файл истории успешно импортирован."
 
-#: src/pages/components/History.tsx:402
+#: src/pages/components/History.tsx:425
 msgctxt "options:history:input:placeholder"
 msgid "Username"
 msgstr "Имя пользователя"
 
-#: src/pages/components/History.tsx:148
+#: src/pages/components/History.tsx:159
 msgctxt "options:history:mediaType"
 msgid "Image"
 msgstr "Изображение"
 
-#: src/pages/components/History.tsx:154
-#: src/pages/components/History.tsx:157
+#: src/pages/components/History.tsx:165
+#: src/pages/components/History.tsx:168
 msgctxt "options:history:mediaType"
 msgid "Mixed"
 msgstr "Смешанный"
 
-#: src/pages/components/History.tsx:151
+#: src/pages/components/History.tsx:162
 msgctxt "options:history:mediaType"
 msgid "Video"
 msgstr "Видео"
 
-#: src/pages/components/History.tsx:417
+#: src/pages/components/History.tsx:440
 msgctxt "options:history:mediaType:option"
 msgid "All"
 msgstr "Все"
 
-#: src/pages/components/History.tsx:420
+#: src/pages/components/History.tsx:443
 msgctxt "options:history:mediaType:option"
 msgid "Image"
 msgstr "Изображение"
 
-#: src/pages/components/History.tsx:426
+#: src/pages/components/History.tsx:449
 msgctxt "options:history:mediaType:option"
 msgid "Mixed"
 msgstr "Смешанный"
 
-#: src/pages/components/History.tsx:423
+#: src/pages/components/History.tsx:446
 msgctxt "options:history:mediaType:option"
 msgid "Video"
 msgstr "Видео"
 
-#: src/pages/components/History.tsx:409
+#: src/pages/components/History.tsx:432
 msgctxt "options:history:select"
 msgid "Select media type"
 msgstr "Выберите тип медиа"
 
-#: src/pages/components/History.tsx:221
+#: src/pages/components/History.tsx:232
 msgctxt "options:history:table:head"
 msgid "actions"
 msgstr "Действия"
 
-#: src/pages/components/History.tsx:220
+#: src/pages/components/History.tsx:231
 msgctxt "options:history:table:head"
 msgid "download time"
 msgstr "Время загрузки"
 
-#: src/pages/components/History.tsx:219
+#: src/pages/components/History.tsx:230
 msgctxt "options:history:table:head"
 msgid "post time"
 msgstr "Время публикации"
 
-#: src/pages/components/History.tsx:216
+#: src/pages/components/History.tsx:227
 msgctxt "options:history:table:head"
 msgid "thumbnail"
 msgstr "Эскиз"
 
-#: src/pages/components/History.tsx:218
+#: src/pages/components/History.tsx:229
 msgctxt "options:history:table:head"
 msgid "type"
 msgstr "Тип"
 
-#: src/pages/components/History.tsx:217
+#: src/pages/components/History.tsx:228
 msgctxt "options:history:table:head"
 msgid "user"
 msgstr "Пользователь"
@@ -606,17 +606,17 @@ msgctxt "options:integrations"
 msgid "Aria2-Explorer"
 msgstr "Aria2-Explorer"
 
-#: src/pages/components/IntegrationOptions.tsx:88
+#: src/pages/components/IntegrationOptions.tsx:92
 msgctxt "options:integrations"
 msgid "Dispatch download to Aria2"
 msgstr "Передать загрузку в Aria2"
 
-#: src/pages/components/IntegrationOptions.tsx:76
+#: src/pages/components/IntegrationOptions.tsx:80
 msgctxt "options:integrations"
 msgid "Filename Detector"
 msgstr "Детектор имени файла"
 
-#: src/pages/components/IntegrationOptions.tsx:77
+#: src/pages/components/IntegrationOptions.tsx:81
 msgctxt "options:integrations"
 msgid ""
 "The detector can notify user when the filename is modified by other "
@@ -625,7 +625,7 @@ msgstr ""
 "Детектор может уведомлять пользователя, когда имя файла изменяется другими "
 "расширениями."
 
-#: src/pages/components/IntegrationOptions.tsx:65
+#: src/pages/components/IntegrationOptions.tsx:69
 msgctxt "options:integrations"
 msgid "This integration is not compatible with {{platform}}"
 msgstr "Эта интеграция несовместима с {{platform}}"
@@ -676,22 +676,22 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "Авто-показ 18+"
 
-#: src/pages/app/Popup.tsx:216
+#: src/pages/app/Popup.tsx:204
 msgctxt "popup"
 msgid "Buy me a coffee!"
-msgstr "Купи мне кофе!"
+msgstr "Угости меня чаем!"
 
-#: src/pages/app/Popup.tsx:198
+#: src/pages/app/Popup.tsx:186
 msgctxt "popup"
 msgid "Changelog"
 msgstr "Журнал изменений"
 
-#: src/pages/app/Popup.tsx:129
+#: src/pages/app/Popup.tsx:116
 msgctxt "popup"
 msgid "Rate it"
 msgstr "Оценить"
 
-#: src/pages/app/Popup.tsx:136
+#: src/pages/app/Popup.tsx:123
 msgctxt "popup"
 msgid "Report issues"
 msgstr "Сообщить об ошибке"

@@ -63,7 +63,22 @@ export const isMediaViewerOpenFor = (
     `${viewerQuery} a[href^="${href}/"]:not(article a)`
   )
 
-  return Boolean(viewerAnalyticsAnchor)
+  return (
+    Boolean(viewerAnalyticsAnchor) ||
+    (viewerQuery === X_VIEWER_QUERY && isViewerUrlFor(article, href))
+  )
+}
+
+/**
+ * The viewer's action bar unmounts when its media fails to load, but the URL
+ * still names the media. Articles behind the viewer live in `main`, not a portal.
+ */
+const isViewerUrlFor = (article: HTMLElement, href: string | null) => {
+  const status = href?.match(/\/\w+\/status\/\d+/)?.[0]
+  return (
+    Boolean(status && article.closest('[data-base-ui-portal]')) &&
+    new RegExp(`^${status}/(photo|video)/\\d+`).test(location.pathname)
+  )
 }
 
 /**
@@ -146,9 +161,14 @@ const aricleHasPhoto = (article: HTMLElement): boolean => {
  * ("From example.com"), unlike X's own relative links. That link renders with
  * the media; the overlay link on the video comes later. A tweet's own card
  * excludes other media of its own, but a quoted tweet can have its own card.
+ * A live broadcast (Periscope-hosted video) links to `/i/broadcasts/` instead.
  */
-const X_CARD_QUERY =
-  'div + a[target="_blank"][href^="http"]:not(article article *, [data-slot="embedded-tweet-frame"] *)'
+const X_CARD_QUERY = [
+  'div + a[target="_blank"][href^="http"]',
+  'a[href^="/i/broadcasts/"]',
+]
+  .map(q => `${q}:not(article article *, [data-slot="embedded-tweet-frame"] *)`)
+  .join(', ')
 
 /** In the legacy frontend, a quoted tweet is a link element, not an article. */
 const LEGACY_CARD_QUERY = '[data-testid="card.wrapper"]:not([role="link"] *)'

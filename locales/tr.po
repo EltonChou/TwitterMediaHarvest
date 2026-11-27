@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: twitter-media-harvest (4.5.9)\n"
-"POT-Creation-Date: 2026-11-21 06:34+0800\n"
+"Project-Id-Version: twitter-media-harvest (4.5.10)\n"
+"POT-Creation-Date: 2026-11-28 00:41+0800\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Translators <>\n"
 "Language-Team: Turkish\n"
@@ -197,73 +197,73 @@ msgctxt "notification:tweetFetch"
 msgid "Your login session might be expired, please refresh the session."
 msgstr "Oturumunuzun süresi dolmuş olabilir, lütfen oturumu yenileyin."
 
-#: src/pages/components/About.tsx:80
+#: src/pages/components/About.tsx:85
 msgctxt "options:about"
 msgid "Changelog"
 msgstr "Değişiklik Günlüğü"
 
-#: src/pages/components/About.tsx:133
+#: src/pages/components/About.tsx:138
 msgctxt "options:about"
 msgid "Clean Cache"
 msgstr "Önbelleği temizle"
 
-#: src/pages/components/About.tsx:68
+#: src/pages/components/About.tsx:73
 msgctxt "options:about"
 msgid "Official website"
 msgstr "Resmi web sitesi"
 
-#: src/pages/components/About.tsx:72
+#: src/pages/components/About.tsx:77
 msgctxt "options:about"
 msgid "Privacy policy"
 msgstr "Gizlilik politikası"
 
-#: src/pages/components/About.tsx:76
+#: src/pages/components/About.tsx:81
 msgctxt "options:about"
 msgid "Report issues"
 msgstr "Sorun bildir"
 
-#: src/pages/components/About.tsx:41
+#: src/pages/components/About.tsx:43
 msgctxt "options:about"
 msgid "Version"
 msgstr "Sürüm"
 
-#: src/pages/components/Diagnostics.tsx:54
+#: src/pages/components/Diagnostics.tsx:24
 msgctxt "options:diagnostics"
 msgid "Are you sure to start diagnostics?"
 msgstr "Tanılamayı başlatmak istediğinizden emin misiniz?"
 
-#: src/pages/components/Diagnostics.tsx:108
+#: src/pages/components/Diagnostics.tsx:96
 msgctxt "options:diagnostics"
 msgid "Conflict Extensions"
 msgstr "Çakışan Uzantılar"
 
-#: src/pages/components/Diagnostics.tsx:75
+#: src/pages/components/Diagnostics.tsx:63
 msgctxt "options:diagnostics"
 msgid "Diagnostic"
 msgstr "Tanılama"
 
-#: src/pages/components/Diagnostics.tsx:89
+#: src/pages/components/Diagnostics.tsx:77
 msgctxt "options:diagnostics"
 msgid "Disable"
 msgstr "Devre Dışı Bırak"
 
-#: src/pages/components/Diagnostics.tsx:59
+#: src/pages/components/Diagnostics.tsx:26
 msgctxt "options:diagnostics"
 msgid ""
-"Other extensions will be temporarily disabled during diagnositc, please "
+"Other extensions will be temporarily disabled during diagnostic, please "
 "ensure your working sessions have been saved."
 msgstr ""
 "Tanılama sırasında diğer uzantılar geçici olarak devre dışı bırakılacak, "
 "lütfen çalışma oturumlarınızı kaydettiğinizden emin olun."
 
-#: src/pages/components/Diagnostics.tsx:64
+#: src/pages/components/Diagnostics.tsx:31
 msgctxt "options:diagnostics"
 msgid ""
-"This diagnostic might take few minutes to done, depends on how many "
-"extensions you installed."
+"This diagnostic might take a few minutes to finish, depending on how many "
+"extensions you have installed."
 msgstr "Bu tanılama, yüklü uzantı sayısına bağlı olarak birkaç dakika sürebilir."
 
-#: src/pages/components/Diagnostics.tsx:40
+#: src/pages/components/Diagnostics.tsx:48
 msgctxt "options:diagnostics"
 msgid ""
 "This diagnostic will check your installed extensions that might conflict "
@@ -301,76 +301,76 @@ msgstr "İndirmeyi tetiklemek için klavye kısayolunu kullanın."
 msgctxt "options:features"
 msgid ""
 "When the tweet was flagged as sensitive content, this feature can show the "
-"blured content automatically."
+"blurred content automatically."
 msgstr ""
 "Tweet hassas içerik olarak işaretlendiğinde, bu özellik bulanık içeriği "
 "otomatik olarak gösterir."
 
-#: src/pages/components/FootBar.tsx:45
+#: src/pages/components/FootBar.tsx:58
 msgctxt "options:footBar:button"
 msgid "Buy me a coffee"
-msgstr "Bana bir kahve ısmarla"
+msgstr "Bana bir çay ısmarla"
 
-#: src/pages/components/FootBar.tsx:34
+#: src/pages/components/FootBar.tsx:39
 msgctxt "options:footBar:button"
 msgid "Rate it"
 msgstr "Derecelendir"
 
-#: src/pages/components/FootBar.tsx:25
+#: src/pages/components/FootBar.tsx:26
 msgctxt "options:footBar:text"
 msgid "Do you like Media Harvest?"
 msgstr "Media Harvest'i beğeniyor musunuz?"
 
-#: src/pages/components/FootBar.tsx:37
+#: src/pages/components/FootBar.tsx:42
 msgctxt "options:footBar:text"
 msgid "or"
 msgstr "veya"
 
-#: src/pages/components/GeneralOptions.tsx:227
+#: src/pages/components/GeneralOptions.tsx:230
 msgctxt "options:general"
 msgid "Ask where to save files."
 msgstr "Dosyaların kaydedileceği yeri sor."
 
-#: src/pages/components/GeneralOptions.tsx:277
+#: src/pages/components/GeneralOptions.tsx:280
 msgctxt "options:general"
 msgid "Create sub-directory"
 msgstr "Alt dizin oluştur"
 
-#: src/pages/components/GeneralOptions.tsx:279
+#: src/pages/components/GeneralOptions.tsx:282
 msgctxt "options:general"
 msgid ""
 "Create sub-directory under the default download directory. Sub-directory "
-"can be seperated with \"/\"."
+"can be separated with \"/\"."
 msgstr ""
 "Varsayılan indirme dizininin altında alt dizin oluştur. Alt dizinler \"/\" "
 "ile ayrılabilir."
 
-#: src/pages/components/GeneralOptions.tsx:244
+#: src/pages/components/GeneralOptions.tsx:247
 msgctxt "options:general"
 msgid "Filename pattern"
 msgstr "Dosya adı deseni"
 
-#: src/pages/components/GeneralOptions.tsx:317
+#: src/pages/components/GeneralOptions.tsx:321
 msgctxt "options:general"
 msgid "Group Files"
 msgstr "Dosyaları Grupla"
 
-#: src/pages/components/GeneralOptions.tsx:318
+#: src/pages/components/GeneralOptions.tsx:322
 msgctxt "options:general"
 msgid "Group files by the selected attribute."
 msgstr "Dosyaları seçilen özelliğe göre gruplandır."
 
-#: src/pages/hooks/useFilenameSettingsForm.ts:246
+#: src/pages/hooks/useFilenameSettingsForm.ts:261
 msgctxt "options:general"
 msgid "Invalid directory name. Cannot contain <>:\"\\|?*"
 msgstr "Geçersiz dizin adı. Şu karakterler kullanılamaz: <>:\"\\|?*"
 
-#: src/pages/hooks/useFilenameSettingsForm.ts:287
+#: src/pages/hooks/useFilenameSettingsForm.ts:304
 msgctxt "options:general"
 msgid "Invalid pattern. The pattern must include `Tweet ID` + `Serial` or `Hash`."
 msgstr "Geçersiz desen. Desen `Tweet ID` + `Seri No` veya `Hash` içermelidir."
 
-#: src/pages/components/GeneralOptions.tsx:228
+#: src/pages/components/GeneralOptions.tsx:231
 msgctxt "options:general"
 msgid ""
 "Show the file chooser or not when download is triggered. Recommend to "
@@ -379,22 +379,22 @@ msgstr ""
 "İndirme başlatıldığında dosya seçiciyi göster veya gizle. Bu seçeneği devre "
 "dışı bırakmanız önerilir."
 
-#: src/pages/components/GeneralOptions.tsx:245
+#: src/pages/components/GeneralOptions.tsx:248
 msgctxt "options:general"
 msgid "You can choose what info to be included in the filename."
 msgstr "Dosya adına dahil edilecek bilgileri seçebilirsiniz."
 
-#: src/pages/components/GeneralOptions.tsx:401
+#: src/pages/components/GeneralOptions.tsx:405
 msgctxt "options:general:button"
 msgid "Reset"
 msgstr "Sıfırla"
 
-#: src/pages/components/GeneralOptions.tsx:409
+#: src/pages/components/GeneralOptions.tsx:413
 msgctxt "options:general:button"
 msgid "Save"
 msgstr "Kaydet"
 
-#: src/pages/components/GeneralOptions.tsx:326
+#: src/pages/components/GeneralOptions.tsx:330
 #: src/pages/components/GeneralOptions.tsx:55
 msgctxt "options:general:filenameToken"
 msgid "Account"
@@ -460,12 +460,12 @@ msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "Tweet_TarihiSaati"
 
-#: src/pages/components/History.tsx:535
+#: src/pages/components/History.tsx:558
 msgctxt "options:history"
 msgid "Are you sure you want to import this history file?"
 msgstr "Bu geçmiş dosyasını içe aktarmak istediğinizden emin misiniz?"
 
-#: src/pages/components/History.tsx:517
+#: src/pages/components/History.tsx:540
 msgctxt "options:history"
 msgid ""
 "Cannot access the selected file. Please grant permission to read the file "
@@ -474,125 +474,125 @@ msgstr ""
 "Seçilen dosyaya erişilemiyor. Lütfen dosyayı okuma iznini verin ve tekrar "
 "deneyin."
 
-#: src/pages/components/History.tsx:349
-#: src/pages/components/History.tsx:354
+#: src/pages/components/History.tsx:372
+#: src/pages/components/History.tsx:377
 msgctxt "options:history"
 msgid "Export"
 msgstr "Dışa Aktar"
 
-#: src/pages/components/History.tsx:662
+#: src/pages/components/History.tsx:690
 msgctxt "options:history"
 msgid "Failed to export file."
 msgstr "Dosya dışa aktarılamadı."
 
-#: src/pages/components/History.tsx:548
+#: src/pages/components/History.tsx:571
 msgctxt "options:history"
 msgid "Failed to import file."
 msgstr "Dosya içe aktarılamadı."
 
-#: src/pages/components/History.tsx:341
-#: src/pages/components/History.tsx:346
+#: src/pages/components/History.tsx:364
+#: src/pages/components/History.tsx:369
 msgctxt "options:history"
 msgid "Import"
 msgstr "İçe Aktar"
 
-#: src/pages/components/History.tsx:545
+#: src/pages/components/History.tsx:568
 msgctxt "options:history"
 msgid "Invalid format."
 msgstr "Geçersiz biçim."
 
-#: src/pages/components/History.tsx:307
+#: src/pages/components/History.tsx:324
 msgctxt "options:history"
 msgid "Next page"
 msgstr "Sonraki sayfa"
 
-#: src/pages/components/History.tsx:297
+#: src/pages/components/History.tsx:308
 msgctxt "options:history"
 msgid "Previous page"
 msgstr "Önceki sayfa"
 
-#: src/pages/components/History.tsx:323
+#: src/pages/components/History.tsx:346
 msgctxt "options:history"
 msgid "Refresh"
 msgstr "Yenile"
 
-#: src/pages/components/History.tsx:553
+#: src/pages/components/History.tsx:576
 msgctxt "options:history"
 msgid "The history file has been imported successfully."
 msgstr "Geçmiş dosyası başarıyla içe aktarıldı."
 
-#: src/pages/components/History.tsx:402
+#: src/pages/components/History.tsx:425
 msgctxt "options:history:input:placeholder"
 msgid "Username"
 msgstr "Kullanıcı adı"
 
-#: src/pages/components/History.tsx:148
+#: src/pages/components/History.tsx:159
 msgctxt "options:history:mediaType"
 msgid "Image"
 msgstr "Resim"
 
-#: src/pages/components/History.tsx:154
-#: src/pages/components/History.tsx:157
+#: src/pages/components/History.tsx:165
+#: src/pages/components/History.tsx:168
 msgctxt "options:history:mediaType"
 msgid "Mixed"
 msgstr "Karma"
 
-#: src/pages/components/History.tsx:151
+#: src/pages/components/History.tsx:162
 msgctxt "options:history:mediaType"
 msgid "Video"
 msgstr "Video"
 
-#: src/pages/components/History.tsx:417
+#: src/pages/components/History.tsx:440
 msgctxt "options:history:mediaType:option"
 msgid "All"
 msgstr "Tümü"
 
-#: src/pages/components/History.tsx:420
+#: src/pages/components/History.tsx:443
 msgctxt "options:history:mediaType:option"
 msgid "Image"
 msgstr "Resim"
 
-#: src/pages/components/History.tsx:426
+#: src/pages/components/History.tsx:449
 msgctxt "options:history:mediaType:option"
 msgid "Mixed"
 msgstr "Karma"
 
-#: src/pages/components/History.tsx:423
+#: src/pages/components/History.tsx:446
 msgctxt "options:history:mediaType:option"
 msgid "Video"
 msgstr "Video"
 
-#: src/pages/components/History.tsx:409
+#: src/pages/components/History.tsx:432
 msgctxt "options:history:select"
 msgid "Select media type"
 msgstr "Medya türü seç"
 
-#: src/pages/components/History.tsx:221
+#: src/pages/components/History.tsx:232
 msgctxt "options:history:table:head"
 msgid "actions"
 msgstr "işlemler"
 
-#: src/pages/components/History.tsx:220
+#: src/pages/components/History.tsx:231
 msgctxt "options:history:table:head"
 msgid "download time"
 msgstr "indirme zamanı"
 
-#: src/pages/components/History.tsx:219
+#: src/pages/components/History.tsx:230
 msgctxt "options:history:table:head"
 msgid "post time"
 msgstr "gönderi zamanı"
 
-#: src/pages/components/History.tsx:216
+#: src/pages/components/History.tsx:227
 msgctxt "options:history:table:head"
 msgid "thumbnail"
 msgstr "küçük resim"
 
-#: src/pages/components/History.tsx:218
+#: src/pages/components/History.tsx:229
 msgctxt "options:history:table:head"
 msgid "type"
 msgstr "tür"
 
-#: src/pages/components/History.tsx:217
+#: src/pages/components/History.tsx:228
 msgctxt "options:history:table:head"
 msgid "user"
 msgstr "kullanıcı"
@@ -602,17 +602,17 @@ msgctxt "options:integrations"
 msgid "Aria2-Explorer"
 msgstr "Aria2-Explorer"
 
-#: src/pages/components/IntegrationOptions.tsx:88
+#: src/pages/components/IntegrationOptions.tsx:92
 msgctxt "options:integrations"
 msgid "Dispatch download to Aria2"
 msgstr "İndirmeyi Aria2'ye yönlendir"
 
-#: src/pages/components/IntegrationOptions.tsx:76
+#: src/pages/components/IntegrationOptions.tsx:80
 msgctxt "options:integrations"
 msgid "Filename Detector"
 msgstr "Dosya Adı Dedektörü"
 
-#: src/pages/components/IntegrationOptions.tsx:77
+#: src/pages/components/IntegrationOptions.tsx:81
 msgctxt "options:integrations"
 msgid ""
 "The detector can notify user when the filename is modified by other "
@@ -621,7 +621,7 @@ msgstr ""
 "Dedektör, dosya adı başka uzantılar tarafından değiştirildiğinde "
 "kullanıcıyı bilgilendirir."
 
-#: src/pages/components/IntegrationOptions.tsx:65
+#: src/pages/components/IntegrationOptions.tsx:69
 msgctxt "options:integrations"
 msgid "This integration is not compatible with {{platform}}"
 msgstr "Bu entegrasyon {{platform}} ile uyumlu değil"
@@ -672,22 +672,22 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "Oto. hassas göster"
 
-#: src/pages/app/Popup.tsx:216
+#: src/pages/app/Popup.tsx:204
 msgctxt "popup"
 msgid "Buy me a coffee!"
-msgstr "Bana bir kahve ısmarla!"
+msgstr "Bana bir çay ısmarla!"
 
-#: src/pages/app/Popup.tsx:198
+#: src/pages/app/Popup.tsx:186
 msgctxt "popup"
 msgid "Changelog"
 msgstr "Değişiklik Günlüğü"
 
-#: src/pages/app/Popup.tsx:129
+#: src/pages/app/Popup.tsx:116
 msgctxt "popup"
 msgid "Rate it"
 msgstr "Derecelendir"
 
-#: src/pages/app/Popup.tsx:136
+#: src/pages/app/Popup.tsx:123
 msgctxt "popup"
 msgid "Report issues"
 msgstr "Sorun bildir"

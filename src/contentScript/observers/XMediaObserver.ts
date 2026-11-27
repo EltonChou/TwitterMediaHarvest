@@ -6,7 +6,7 @@
 import makeHarvester from '../core'
 import { articleHasMedia, canArticleBeAppended } from '../utils/article'
 import { isAnonymousMode, isStreamLoaded } from '../utils/checker'
-import { revealNsfw } from '../utils/helper'
+import { revealGridTiles, revealNsfw } from '../utils/helper'
 import observeElement, { isElementObserved } from './observer'
 import type { IHarvestObserver, ObserverOptions } from './types'
 import { $, $$ } from 'select-dom'
@@ -17,18 +17,21 @@ const enum Query {
   ShareAction = '[data-engagement-action="share"]',
 }
 
+/** Stream item holding the media tab's grid (`role="list"` of tiles). */
+const GridItem = `${Query.Stream} > li`
+
 /**
  * The viewer's own action bar holds the only share button outside the thread
- * articles. A multi-image tweet adds another group (the carousel) without one.
+ * articles. It shows even when the thread is collapsed.
  */
-const getMediaViewerBarContainer = () => {
-  const mediaViewer = getMediaViewer()
-  if (!mediaViewer) return
+const getMediaViewerShare = () =>
+  $$(`[data-base-ui-portal] ${Query.ShareAction}`).find(
+    share => !share.closest('article')
+  )
 
-  return $$(Query.ShareAction, mediaViewer)
-    .find(share => !share.closest('article'))
-    ?.closest('[role="group"]')?.parentElement
-}
+/** A multi-image tweet adds another group (the carousel) without a share button. */
+const getMediaViewerBarContainer = () =>
+  getMediaViewerShare()?.closest('[role="group"]')?.parentElement
 
 /** Mutations caused by appending our own button. */
 const isOwnMutation = (mutations: MutationRecord[]) =>
@@ -40,11 +43,11 @@ const isOwnMutation = (mutations: MutationRecord[]) =>
       )
   )
 
-const getMediaViewer = () => {
-  const conversation = $('[data-base-ui-portal] [id^="urt:conversation"]')
-  if (!conversation) return
-  return conversation.closest<HTMLElement>('[role="presentation"]')
-}
+/** Failed media unmounts the viewer's action bar; its thread still shows. */
+const getMediaViewer = () =>
+  (
+    getMediaViewerShare() ?? $('[data-base-ui-portal] article')
+  )?.closest<HTMLElement>('[role="presentation"]')
 
 const isStreamObserved = () => {
   const streamEle = $(Query.Stream)
@@ -93,11 +96,17 @@ export default class XMediaObserver implements IHarvestObserver {
       }
 
       const articles = new Set<HTMLElement>()
+      const grids = new Set<HTMLElement>()
       for (const { target } of mutations) {
-        const article = target instanceof Element && target.closest('article')
+        if (!(target instanceof Element)) continue
+        const article = target.closest('article')
         if (article instanceof HTMLElement && canArticleBeAppended(article))
           articles.add(article)
+        // The media grid grows inside its stream item, which the stream observer can't see.
+        const grid = target.closest<HTMLElement>(GridItem)
+        if (grid) grids.add(grid)
       }
+      if (this.options.autoRevealNsfw) grids.forEach(revealGridTiles)
       for (const article of articles) {
         if (this.options.autoRevealNsfw) revealNsfw(article)
         if (articleHasMedia(article)) makeHarvester(article)
@@ -116,6 +125,8 @@ export default class XMediaObserver implements IHarvestObserver {
       if (this.options.autoRevealNsfw) revealNsfw(article)
       if (articleHasMedia(article)) makeHarvester(article)
     }
+
+    if (this.options.autoRevealNsfw) $$(GridItem).forEach(revealGridTiles)
   }
 
   observeStream() {
@@ -168,18 +179,30 @@ export default class XMediaObserver implements IHarvestObserver {
     // ponytail: rescans all articles, coalesced per frame; scope to the viewer if it shows in profiles.
     const observeViewer = () => {
       const viewer = getMediaViewer()
-      if (viewer)
-        observeElement(
-          'Media Viewer',
-          viewer,
-          mutations => {
-            if (!isOwnMutation(mutations)) this.scheduleInitialize()
-          },
-          { childList: true, subtree: true }
-        )
+      if (!viewer) return
+      const observer = observeElement(
+        'Media Viewer',
+        viewer,
+        mutations => {
+          if (!isOwnMutation(mutations)) this.scheduleInitialize()
+        },
+        { childList: true, subtree: true }
+      )
+      // Its thread is already in place: no mutation will announce it.
+      if (observer) this.scheduleInitialize()
     }
 
-    observeViewer()
-    observeElement('Body', document.body, observeViewer)
+    // The portal mounts before its thread loads, so watch it until the viewer shows.
+    const observePortals = () => {
+      observeViewer()
+      for (const portal of $$('body > [data-base-ui-portal]'))
+        observeElement('Portal', portal, observeViewer, {
+          childList: true,
+          subtree: true,
+        })
+    }
+
+    observePortals()
+    observeElement('Body', document.body, observePortals)
   }
 }

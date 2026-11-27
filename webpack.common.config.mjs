@@ -46,6 +46,10 @@ const config = {
           {
             loader: 'ts-loader',
             options: {
+              // isolatedModules forces preserveConstEnums; turn it off here so tsc inlines const enums in the bundle.
+              // Must stay a full-program build (no transpileOnly) for cross-file inlining.
+              // jsx: preserve hands JSX to babel so React Compiler can detect components.
+              compilerOptions: { isolatedModules: false, jsx: 'preserve' },
               getCustomTransformers: () => ({
                 before: [
                   i18nTransformer({
@@ -71,6 +75,8 @@ const config = {
  */
 export default (env, argv) => {
   const isProduction = isProductionMode(argv)
+  // babel.config picks dev/prod JSX runtime from this.
+  process.env.BABEL_ENV ??= isProduction ? 'production' : 'development'
   const isSelfSign = env['self-sign'] ?? false
   const BROWSER = env.target
   const BROWSER_DIR = isSelfSign ? BROWSER + '-signed' : BROWSER

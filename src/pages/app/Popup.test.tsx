@@ -3,8 +3,8 @@
  */
 import { MockFeatureSettingsRepository } from '#mocks/repositories/fetureSettings'
 import { MockUsageStatisticsRepository } from '#mocks/repositories/usageStatistics'
-import { CHANGE_CRITERIAS } from '#pages/hooks/useStatsStore'
-import Links from '#pages/links'
+import Links, { UtmContent, UtmSource, withUtm } from '#pages/links'
+import { CHANGE_CRITERIAS } from '#pages/stores/StatsStore'
 import Popup from './Popup'
 import { faker } from '@faker-js/faker'
 import { act, render, screen, waitFor } from '@testing-library/react'
@@ -45,7 +45,7 @@ describe('unit test for Popup app component', () => {
     // Check reaction link.
     expect(screen.getByTestId('reaction-rate')).toHaveAttribute(
       'href',
-      Links.store
+      withUtm(Links.store, UtmSource.Popup, UtmContent.RateButton)
     )
     expect(screen.getByTestId('reaction-report')).toHaveAttribute(
       'href',
@@ -73,7 +73,7 @@ describe('unit test for Popup app component', () => {
     })
     expect(tabs.create).toHaveBeenLastCalledWith({
       active: true,
-      url: Links.koFi,
+      url: withUtm(Links.koFi, UtmSource.Popup, UtmContent.SupportButton),
     })
     expect(screen.getByTestId('footer-info')).toHaveTextContent(
       new RegExp('coffee', 'i')
@@ -95,10 +95,15 @@ describe('unit test for Popup app component', () => {
 
     await act(async () => {
       storageChangeListeners.forEach(listener =>
-        listener(faker.helpers.arrayElement([...CHANGE_CRITERIAS.keys()]), {
-          newValue: 1,
-          oldValue: 0,
-        })
+        listener(
+          {
+            [faker.helpers.arrayElement([...CHANGE_CRITERIAS])]: {
+              newValue: 1,
+              oldValue: 0,
+            },
+          },
+          'local'
+        )
       )
     })
 

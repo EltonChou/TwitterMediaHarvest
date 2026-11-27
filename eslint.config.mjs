@@ -60,8 +60,16 @@ export default tseslint.config(
           allowSeparatedGroups: true,
         },
       ],
-      'react-hooks/rules-of-hooks': 'error',
-      'react-hooks/exhaustive-deps': 'warn',
+      ...reactHookPlugin.configs['recommended-latest'].rules,
+      // ponytail: syntactic only; misses React.useState and `[x, _]`.
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'VariableDeclarator[id.type="ArrayPattern"][id.elements.length=1][init.callee.name="useState"]',
+          message: 'useState without setter: use useRef or a constant.',
+        },
+      ],
       '@typescript-eslint/no-unused-vars': [
         'error',
         {
