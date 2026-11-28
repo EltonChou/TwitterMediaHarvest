@@ -494,8 +494,7 @@ describe('CaptureResponseAndCache', () => {
     { type: ResponseType.UserRepliesTimeline, mediaTweetCount: 5 },
     { type: ResponseType.UserRepostsTimeline, mediaTweetCount: 33 },
     { type: ResponseType.UserVideoTimeline, mediaTweetCount: 19 },
-    // MediaGrid items lack created_at_ms: the parser rejects them on purpose.
-    { type: ResponseType.UserPhotoTimeline, mediaTweetCount: 0 },
+    { type: ResponseType.UserPhotoTimeline, mediaTweetCount: 19 },
     { type: ResponseType.LikesQuery, mediaTweetCount: 20 },
     { type: ResponseType.BookmarkTimeline, mediaTweetCount: 15 },
     { type: ResponseType.TweetNotificationsQuery, mediaTweetCount: 17 },
@@ -575,6 +574,67 @@ describe('CaptureResponseAndCache', () => {
     expect(error).toBeUndefined()
     expect(mockSaveAll).toHaveBeenCalledTimes(1)
     expect(mockSaveAll.mock.calls[0].length).toBeGreaterThan(0)
+  })
+
+  it('should cache a full tweet in new-format UserPhotoTimeline once', async () => {
+    mockSaveAll.mockResolvedValue(undefined)
+    const tweet = {
+      __typename: 'Tweet',
+      rest_id: '2072275115983970427',
+      core: {
+        user_results: {
+          result: {
+            __typename: 'User',
+            rest_id: '1',
+            core: { name: 'name', screen_name: 'screen_name' },
+            privacy: { protected: true },
+          },
+        },
+      },
+      details: { created_at_ms: 0, full_text: 'text' },
+      media_entities2: [
+        { type: 'photo', media_url_https: 'https://pbs.twimg.com/a.jpg' },
+      ],
+    }
+    const body = {
+      data: {
+        user_result_by_screen_name: {
+          result: {
+            profile_user_photo_timeline: {
+              timeline: {
+                instructions: [
+                  {
+                    __typename: 'TimelineAddToModule',
+                    module_items: [
+                      {
+                        entry_id: 'item',
+                        item: {
+                          content: {
+                            __typename: 'TimelineTweet',
+                            tweet_results: { result: tweet },
+                          },
+                        },
+                      },
+                    ],
+                  },
+                ],
+              },
+            },
+          },
+        },
+      },
+    }
+
+    const error = await useCase.process({
+      type: ResponseType.UserPhotoTimeline,
+      body: JSON.stringify(body),
+    })
+
+    expect(error).toBeUndefined()
+    expect(mockSaveAll).toHaveBeenCalledTimes(1)
+    expect(mockSaveAll.mock.calls[0]).toHaveLength(1)
+    // Full tweets keep their real fields.
+    expect(mockSaveAll.mock.calls[0][0].isPrivate).toBe(true)
   })
 
   it('should cache media tweets from legacy-format UserPhotoTimeline response', async () => {

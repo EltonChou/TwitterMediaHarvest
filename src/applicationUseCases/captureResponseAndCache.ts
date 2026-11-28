@@ -14,11 +14,17 @@ import {
   retrieveTweetsFromDeviceFollow,
   retrieveTweetsFromInstruction,
 } from '#libs/XApi/parsers/v1/tweet'
-import { isMediaTweet as isMediaTweetV2 } from '#libs/XApi/parsers/v2/refinements'
 import {
+  isMediaGridTweet,
+  isMediaTweet as isMediaTweetV2,
+  isTweet as isTweetV2,
+} from '#libs/XApi/parsers/v2/refinements'
+import {
+  parseMediaGridTweet,
   parseTweet as parseTweetV2,
   retrieveTweetFromTweetResult as retrieveTweetFromTweetResultV2,
   retrieveTweetsFromInstruction as retrieveTweetsFromInstructionV2,
+  tweetNodesFromInstruction,
   withRetweetedTweet,
 } from '#libs/XApi/parsers/v2/tweet'
 import { ResponseType } from '#libs/webExtMessage'
@@ -168,7 +174,8 @@ export class CaptureResponseAndCache implements AsyncUseCase<
 
   protected async processV2TimelineResponse(
     body: string,
-    { path, schema }: V2Timeline
+    { path, schema }: V2Timeline,
+    parse: (instructions: XApi.V2.Instruction[]) => Tweet[] = parseTimelineV2
   ): Promise<UnsafeTask> {
     const { value, error: schemaError } = validateBody(body, schema)
     if (schemaError) return schemaError
@@ -177,10 +184,9 @@ export class CaptureResponseAndCache implements AsyncUseCase<
       (node, key) => node[key] as Record<string, unknown>,
       value
     )
-    const instructions = timeline.instructions as XApi.V2.Instruction[]
 
     return this.cacheTweets(
-      parseMediaTweetsV2(instructions.flatMap(retrieveTweetsFromInstructionV2))
+      parse(timeline.instructions as XApi.V2.Instruction[])
     )
   }
 
@@ -253,8 +259,17 @@ export class CaptureResponseAndCache implements AsyncUseCase<
       case ResponseType.UserRepliesTimeline:
       case ResponseType.UserRepostsTimeline:
       case ResponseType.UserVideoTimeline:
-      case ResponseType.UserPhotoTimeline:
         error = await this.processV2TimelineResponse(body, v2Timelines[type]!)
+        if (error instanceof Joi.ValidationError)
+          error = await this.processUserTimelineResponse(body)
+        break
+
+      case ResponseType.UserPhotoTimeline:
+        error = await this.processV2TimelineResponse(
+          body,
+          v2Timelines[type]!,
+          parsePhotoTimelineV2
+        )
         if (error instanceof Joi.ValidationError)
           error = await this.processUserTimelineResponse(body)
         break
@@ -584,4 +599,24 @@ function parseMediaTweetsV2(tweets: XApi.V2.Tweet[]) {
     .flatMap(withRetweetedTweet)
     .filter(isMediaTweetV2)
     .map(parseTweetV2)
+}
+
+function parseTimelineV2(instructions: XApi.V2.Instruction[]) {
+  return parseMediaTweetsV2(
+    instructions.flatMap(retrieveTweetsFromInstructionV2)
+  )
+}
+
+/** Photo grid: full tweets parse as usual, trimmed MediaGrid items apart. */
+function parsePhotoTimelineV2(instructions: XApi.V2.Instruction[]) {
+  const nodes = instructions.flatMap(tweetNodesFromInstruction)
+  const tweets = nodes.filter(isTweetV2)
+
+  return [
+    ...parseMediaTweetsV2(tweets),
+    ...nodes
+      .filter(node => !isTweetV2(node))
+      .filter(isMediaGridTweet)
+      .map(parseMediaGridTweet),
+  ]
 }

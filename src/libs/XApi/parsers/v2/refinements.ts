@@ -15,6 +15,11 @@ export const isTimelinePinEntry = (
 ): instruction is XApi.V2.TimelinePinEntry =>
   instruction.__typename === 'TimelinePinEntry'
 
+export const isTimelineAddToModule = (
+  instruction: XApi.V2.Instruction
+): instruction is XApi.V2.TimelineAddToModule =>
+  instruction.__typename === 'TimelineAddToModule'
+
 export const isTimelineTimelineItem = (
   content: XApi.V2.EntryContent
 ): content is XApi.V2.TimelineTimelineItem =>
@@ -77,3 +82,41 @@ const tweetSchema: Joi.ObjectSchema<XApi.V2.Tweet> = Joi.object({
 
 export const isTweet = (item: unknown): item is XApi.V2.Tweet =>
   tweetSchema.validate(item).error === undefined
+
+// Accept only MediaGrid tweets whose media are all photos: grid gifs and
+// videos carry no variants, and a partly cached tweet would lose them.
+const mediaGridTweetSchema: Joi.ObjectSchema<XApi.V2.MediaGridTweet> =
+  Joi.object({
+    __typename: Joi.valid('Tweet').required(),
+    rest_id: Joi.string().required(),
+    core: Joi.object({
+      user_results: Joi.object({
+        result: userSchema
+          .fork('privacy', schema => schema.optional())
+          .required(),
+      })
+        .required()
+        .unknown(true),
+    })
+      .required()
+      .unknown(true),
+    details: Joi.object({
+      full_text: Joi.string().allow('').required(),
+    })
+      .required()
+      .unknown(true),
+    media_entities2: Joi.array()
+      .items(
+        Joi.object({
+          type: Joi.valid('photo').required(),
+          media_url_https: Joi.string().required(),
+        }).unknown(true)
+      )
+      .min(1)
+      .required(),
+  }).unknown(true)
+
+export const isMediaGridTweet = (
+  item: unknown
+): item is XApi.V2.MediaGridTweet =>
+  mediaGridTweetSchema.validate(item).error === undefined
