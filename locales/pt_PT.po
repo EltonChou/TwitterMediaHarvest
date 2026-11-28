@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.11)\n"
-"POT-Creation-Date: 2026-11-27 05:55+0800\n"
+"POT-Creation-Date: 2026-11-29 04:02+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -469,12 +469,12 @@ msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "Data_hora_do_tweet"
 
-#: src/pages/components/History.tsx:553
+#: src/pages/components/History.tsx:555
 msgctxt "options:history"
 msgid "Are you sure you want to import this history file?"
 msgstr "Tem a certeza de que pretende importar este ficheiro de histórico?"
 
-#: src/pages/components/History.tsx:535
+#: src/pages/components/History.tsx:537
 msgctxt "options:history"
 msgid ""
 "Cannot access the selected file. Please grant permission to read the file "
@@ -483,29 +483,29 @@ msgstr ""
 "Não é possível aceder ao ficheiro selecionado. Conceda permissão de leitura "
 "e tente novamente."
 
-#: src/pages/components/History.tsx:367
-#: src/pages/components/History.tsx:372
+#: src/pages/components/History.tsx:369
+#: src/pages/components/History.tsx:374
 msgctxt "options:history"
 msgid "Export"
 msgstr "Exportar"
 
-#: src/pages/components/History.tsx:685
+#: src/pages/components/History.tsx:687
 msgctxt "options:history"
 msgid "Failed to export file."
 msgstr "Não foi possível exportar o ficheiro."
 
-#: src/pages/components/History.tsx:566
+#: src/pages/components/History.tsx:568
 msgctxt "options:history"
 msgid "Failed to import file."
 msgstr "Não foi possível importar o ficheiro."
 
-#: src/pages/components/History.tsx:359
-#: src/pages/components/History.tsx:364
+#: src/pages/components/History.tsx:360
+#: src/pages/components/History.tsx:366
 msgctxt "options:history"
 msgid "Import"
 msgstr "Importar"
 
-#: src/pages/components/History.tsx:563
+#: src/pages/components/History.tsx:565
 msgctxt "options:history"
 msgid "Invalid format."
 msgstr "Formato inválido."
@@ -525,12 +525,12 @@ msgctxt "options:history"
 msgid "Refresh"
 msgstr "Atualizar"
 
-#: src/pages/components/History.tsx:571
+#: src/pages/components/History.tsx:573
 msgctxt "options:history"
 msgid "The history file has been imported successfully."
 msgstr "O ficheiro de histórico foi importado com êxito."
 
-#: src/pages/components/History.tsx:420
+#: src/pages/components/History.tsx:422
 msgctxt "options:history:input:placeholder"
 msgid "Username"
 msgstr "Nome de utilizador"
@@ -551,27 +551,27 @@ msgctxt "options:history:mediaType"
 msgid "Video"
 msgstr "Vídeo"
 
-#: src/pages/components/History.tsx:435
+#: src/pages/components/History.tsx:437
 msgctxt "options:history:mediaType:option"
 msgid "All"
 msgstr "Todos"
 
-#: src/pages/components/History.tsx:438
+#: src/pages/components/History.tsx:440
 msgctxt "options:history:mediaType:option"
 msgid "Image"
 msgstr "Imagem"
 
-#: src/pages/components/History.tsx:444
+#: src/pages/components/History.tsx:446
 msgctxt "options:history:mediaType:option"
 msgid "Mixed"
 msgstr "Misto"
 
-#: src/pages/components/History.tsx:441
+#: src/pages/components/History.tsx:443
 msgctxt "options:history:mediaType:option"
 msgid "Video"
 msgstr "Vídeo"
 
-#: src/pages/components/History.tsx:427
+#: src/pages/components/History.tsx:429
 msgctxt "options:history:select"
 msgid "Select media type"
 msgstr "Selecionar tipo de multimédia"

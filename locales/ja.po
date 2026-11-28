@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.11)\n"
-"POT-Creation-Date: 2026-11-27 05:55+0800\n"
+"POT-Creation-Date: 2026-11-29 04:02+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Elton Chou <plscd748@gmail.com>\n"
 "Language-Team: \n"
@@ -450,41 +450,41 @@ msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "投稿_時間"
 
-#: src/pages/components/History.tsx:553
+#: src/pages/components/History.tsx:555
 msgctxt "options:history"
 msgid "Are you sure you want to import this history file?"
 msgstr "この履歴ファイルをインポートしてもよろしいですか？"
 
-#: src/pages/components/History.tsx:535
+#: src/pages/components/History.tsx:537
 msgctxt "options:history"
 msgid ""
 "Cannot access the selected file. Please grant permission to read the file "
 "and try again."
 msgstr "選択したファイルにアクセスできません。ファイルの読み取りを許可して、もう一度やり直してください。"
 
-#: src/pages/components/History.tsx:367
-#: src/pages/components/History.tsx:372
+#: src/pages/components/History.tsx:369
+#: src/pages/components/History.tsx:374
 msgctxt "options:history"
 msgid "Export"
 msgstr "エクスポート"
 
-#: src/pages/components/History.tsx:685
+#: src/pages/components/History.tsx:687
 msgctxt "options:history"
 msgid "Failed to export file."
 msgstr "ファイルのエクスポートに失敗しました。"
 
-#: src/pages/components/History.tsx:566
+#: src/pages/components/History.tsx:568
 msgctxt "options:history"
 msgid "Failed to import file."
 msgstr "ファイルのインポートに失敗しました。"
 
-#: src/pages/components/History.tsx:359
-#: src/pages/components/History.tsx:364
+#: src/pages/components/History.tsx:360
+#: src/pages/components/History.tsx:366
 msgctxt "options:history"
 msgid "Import"
 msgstr "インポート"
 
-#: src/pages/components/History.tsx:563
+#: src/pages/components/History.tsx:565
 msgctxt "options:history"
 msgid "Invalid format."
 msgstr "形式が正しくありません。"
@@ -504,12 +504,12 @@ msgctxt "options:history"
 msgid "Refresh"
 msgstr "更新"
 
-#: src/pages/components/History.tsx:571
+#: src/pages/components/History.tsx:573
 msgctxt "options:history"
 msgid "The history file has been imported successfully."
 msgstr "履歴ファイルを問題なくインポートしました。"
 
-#: src/pages/components/History.tsx:420
+#: src/pages/components/History.tsx:422
 msgctxt "options:history:input:placeholder"
 msgid "Username"
 msgstr "ユーザー名"
@@ -530,27 +530,27 @@ msgctxt "options:history:mediaType"
 msgid "Video"
 msgstr "ビデオ"
 
-#: src/pages/components/History.tsx:435
+#: src/pages/components/History.tsx:437
 msgctxt "options:history:mediaType:option"
 msgid "All"
 msgstr "全種類"
 
-#: src/pages/components/History.tsx:438
+#: src/pages/components/History.tsx:440
 msgctxt "options:history:mediaType:option"
 msgid "Image"
 msgstr "画像"
 
-#: src/pages/components/History.tsx:444
+#: src/pages/components/History.tsx:446
 msgctxt "options:history:mediaType:option"
 msgid "Mixed"
 msgstr "画像 + ビデオ"
 
-#: src/pages/components/History.tsx:441
+#: src/pages/components/History.tsx:443
 msgctxt "options:history:mediaType:option"
 msgid "Video"
 msgstr "ビデオ"
 
-#: src/pages/components/History.tsx:427
+#: src/pages/components/History.tsx:429
 msgctxt "options:history:select"
 msgid "Select media type"
 msgstr "タイプ"

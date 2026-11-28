@@ -372,6 +372,65 @@ describe('unit test for useDownloadHistory hook', () => {
       }
     })
 
+    it('should flag importing while the import is in progress', async () => {
+      jest
+        .spyOn(mockSearchDownloadHistoryUseCase, 'process')
+        .mockResolvedValue(makeResponse(5))
+      let finishImport!: () => void
+      jest.spyOn(mockPortableDownloadHistoryRepo, 'import').mockReturnValue(
+        new Promise<undefined>(resolve => {
+          finishImport = () => resolve(undefined)
+        })
+      )
+      const { result } = renderWithUseCase(mockSearchDownloadHistoryUseCase)
+      await waitFor(() => expect(result.current.info.isLoaded).toBeTrue())
+      expect(result.current.info.isImporting).toBeFalse()
+
+      let importTask!: Promise<unknown>
+      act(() => {
+        importTask = result.current.handler.import(
+          JSON.stringify(generatePortableV5DownloadHistory(1))
+        )
+      })
+      await waitFor(() => expect(result.current.info.isImporting).toBeTrue())
+
+      await act(async () => {
+        finishImport()
+        await importTask
+      })
+      expect(result.current.info.isImporting).toBeFalse()
+    })
+
+    it.each([
+      { name: 'succeeds', importResult: undefined, expectedLoads: 2 },
+      { name: 'fails', importResult: new Error('boom'), expectedLoads: 1 },
+    ])(
+      'should reload first page only when import $name',
+      async ({ importResult, expectedLoads }) => {
+        const mockSearch = jest
+          .spyOn(mockSearchDownloadHistoryUseCase, 'process')
+          .mockResolvedValue(makeResponse(5))
+        jest
+          .spyOn(mockPortableDownloadHistoryRepo, 'import')
+          .mockResolvedValue(importResult)
+        const { result } = renderWithUseCase(mockSearchDownloadHistoryUseCase)
+        await waitFor(() => expect(result.current.info.isLoaded).toBeTrue())
+
+        await act(async () => {
+          await result.current.handler.import(
+            JSON.stringify(generatePortableV5DownloadHistory(1))
+          )
+        })
+
+        await waitFor(() =>
+          expect(mockSearch).toHaveBeenCalledTimes(expectedLoads)
+        )
+        expect(mockSearch).toHaveBeenLastCalledWith(
+          expect.objectContaining({ page: 1 })
+        )
+      }
+    )
+
     it('can export history', async () => {
       const expectedDownloadLink = faker.internet.url()
       const mockExport = jest
