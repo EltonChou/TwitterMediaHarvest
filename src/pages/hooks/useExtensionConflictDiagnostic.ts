@@ -223,6 +223,18 @@ async function runTestDownload(): Promise<ExtensionStatus> {
 }
 
 /**
+ * Runs `task` with a stack that is disposed when it settles.
+ * Must stay outside hooks/components: React Compiler rewrites `using` there as
+ * `const` and drops disposal.
+ */
+async function withAsyncStack<T>(
+  task: (stack: AsyncDisposableStack) => Promise<T>
+): Promise<T> {
+  await using stack = new AsyncDisposableStack()
+  return await task(stack)
+}
+
+/**
  * No API tells when another extension has registered its listeners after being enabled.
  * ponytail: fixed unmeasured wait; tune it with a test extension that renames every download.
  */
@@ -280,237 +292,252 @@ export function useExtensionConflictDiagnostic(
    *
    * Note: This process may take some time depending on the number of extensions to check.
    */
-  const diagnose = useCallback(async () => {
-    if (__METRICS__) metrics.count('diagnostics.extension_conflict.invoked', 1)
+  // Async stack: restore must finish before the management permission is revoked.
+  const diagnose = useCallback(
+    () =>
+      withAsyncStack(async diagnosisStack => {
+        if (__METRICS__)
+          metrics.count('diagnostics.extension_conflict.invoked', 1)
 
-    // Async stack: restore must finish before the management permission is revoked.
-    await using diagnosisStack = new AsyncDisposableStack()
-    diagnosisStack.defer(() => resetAbort())
+        diagnosisStack.defer(() => resetAbort())
 
-    // A download that cannot start may be temporary: treat it like an interrupted one and carry on.
-    // ponytail: no retry; add one if UNKNOWN shows up often.
-    const testDownload = () =>
-      runTestDownload().catch((error: unknown) => {
-        logError(error)
-        return ExtensionStatus.UNKNOWN
-      })
-    const complete = (result: string) => {
-      // eslint-disable-next-line no-console
-      console.info('Complete conflict diagnostics.')
-      setStatus(WorkflowStatus.COMPLETED)
-      setMessage(
-        i18n('Scan completed.', 'hook:useExtensionConflictDiagnostic') +
-          ' ' +
-          result
-      )
-    }
-
-    setStatus(WorkflowStatus.RUNNING)
-    setMessage(
-      i18n(
-        'Requesting management permission...',
-        'hook:useExtensionConflictDiagnostic'
-      )
-    )
-
-    // Once permission has been granted, browser will grant it implicitly in future without prompting.
-    const granted = await grantPermissions()
-    if (!granted) {
-      setStatus(WorkflowStatus.ERROR)
-      setMessage(
-        i18n(
-          'Required permission (management) was not granted.',
-          'hook:useExtensionConflictDiagnostic'
-        )
-      )
-      return
-    }
-
-    diagnosisStack.defer(async () => {
-      await revokePermissions()
-    })
-
-    const filteredExt = await listOtherExtensions(excludeIds)
-    if (!filteredExt) {
-      setStatus(WorkflowStatus.ERROR)
-      setMessage(
-        i18n(
-          'Failed to list installed extensions.',
-          'hook:useExtensionConflictDiagnostic'
-        )
-      )
-      return
-    }
-    const extIdsToCheck = Object.keys(filteredExt)
-    dispatch({ type: 'SET_EXTENSIONS', payload: filteredExt })
-
-    // eslint-disable-next-line no-console
-    console.group('Starting conflict diagnostic...')
-    // eslint-disable-next-line no-console
-    diagnosisStack.defer(() => console.groupEnd())
-    setMessage(
-      i18n('Diagnostic is running...', 'hook:useExtensionConflictDiagnostic')
-    )
-
-    // eslint-disable-next-line no-console
-    if (__DEV__) console.info('Baseline test with all extensions enabled...')
-    const baselineStatus = await testDownload()
-    if (baselineStatus === ExtensionStatus.COMPATIBLE) {
-      for (const id of extIdsToCheck) {
-        dispatch({
-          type: 'CHANGE_STATUS',
-          payload: { id, status: ExtensionStatus.COMPATIBLE },
-        })
-      }
-      complete(
-        i18n(
-          'No conflicted extensions found.',
-          'hook:useExtensionConflictDiagnostic'
-        )
-      )
-      return
-    }
-
-    const restoreExtensionState = async () => {
-      // eslint-disable-next-line no-console
-      if (__DEV__) console.info('Restoring original extension states...')
-      for (const [extId, ext] of Object.entries(filteredExt)) {
-        try {
-          await management.setEnabled(extId, ext.enabled)
-        } catch (_) {
-          /* eslint-disable-next-line no-console */
-          console.warn(`Failed to restore extension (id: ${extId})`)
+        // A download that cannot start may be temporary: treat it like an interrupted one and carry on.
+        // ponytail: no retry; add one if UNKNOWN shows up often.
+        const testDownload = () =>
+          runTestDownload().catch((error: unknown) => {
+            logError(error)
+            return ExtensionStatus.UNKNOWN
+          })
+        const complete = (result: string) => {
+          // eslint-disable-next-line no-console
+          console.info('Complete conflict diagnostics.')
+          setStatus(WorkflowStatus.COMPLETED)
+          setMessage(
+            i18n('Scan completed.', 'hook:useExtensionConflictDiagnostic') +
+              ' ' +
+              result
+          )
         }
-      }
-    }
-    diagnosisStack.defer(async () => await restoreExtensionState())
 
-    // eslint-disable-next-line no-console
-    if (__DEV__) console.info('Disabling all extensions before tests...')
-
-    await Promise.all(extIdsToCheck.map(disableExtension))
-
-    let conflictedCount = 0
-    for (const extId of extIdsToCheck) {
-      if (abortRef.current) {
-        // eslint-disable-next-line no-console
-        if (__DEV__) console.info('Diagnostics aborted by user.')
+        setStatus(WorkflowStatus.RUNNING)
         setMessage(
-          i18n('Diagnostic is aborted.', 'hook:useExtensionConflictDiagnostic')
+          i18n(
+            'Requesting management permission...',
+            'hook:useExtensionConflictDiagnostic'
+          )
         )
-        setStatus(WorkflowStatus.ABORTED)
-        return
-      }
 
-      const enabled = await enableExtension(extId)
-      await sleep(LISTENER_REGISTRATION_DELAY_MS)
-      const extStatus = await testDownload()
-      // eslint-disable-next-line no-console
-      console.info(
-        {
-          [ExtensionStatus.COMPATIBLE]: '✅ Compatible extension:',
-          [ExtensionStatus.CONFLICTED]: '❌ Conflicted extension:',
-          [ExtensionStatus.UNKNOWN]: '❔ Test download interrupted:',
-        }[extStatus],
-        `${filteredExt[extId].name} (${extId})`
-      )
-      dispatch({
-        type: 'CHANGE_STATUS',
-        payload: { id: extId, status: extStatus },
-      })
-      if (enabled && extStatus === ExtensionStatus.CONFLICTED) {
-        conflictedCount += 1
-      }
-      await disableExtension(extId)
-    }
+        // Once permission has been granted, browser will grant it implicitly in future without prompting.
+        const granted = await grantPermissions()
+        if (!granted) {
+          setStatus(WorkflowStatus.ERROR)
+          setMessage(
+            i18n(
+              'Required permission (management) was not granted.',
+              'hook:useExtensionConflictDiagnostic'
+            )
+          )
+          return
+        }
 
-    //TODO: Collect conflicted extensions information.
+        diagnosisStack.defer(async () => {
+          await revokePermissions()
+        })
 
-    if (conflictedCount > 0) {
-      complete(
-        i18n(
-          '{{count}} conflicted extension(s) detected.',
-          'hook:useExtensionConflictDiagnostic',
-          { count: conflictedCount.toString() }
+        const filteredExt = await listOtherExtensions(excludeIds)
+        if (!filteredExt) {
+          setStatus(WorkflowStatus.ERROR)
+          setMessage(
+            i18n(
+              'Failed to list installed extensions.',
+              'hook:useExtensionConflictDiagnostic'
+            )
+          )
+          return
+        }
+        const extIdsToCheck = Object.keys(filteredExt)
+        dispatch({ type: 'SET_EXTENSIONS', payload: filteredExt })
+
+        // eslint-disable-next-line no-console
+        console.group('Starting conflict diagnostic...')
+        // eslint-disable-next-line no-console
+        diagnosisStack.defer(() => console.groupEnd())
+        setMessage(
+          i18n(
+            'Diagnostic is running...',
+            'hook:useExtensionConflictDiagnostic'
+          )
         )
-      )
-      return
-    }
 
-    // The baseline gave no answer (interrupted or failed), so each extension's own result stands.
-    if (baselineStatus === ExtensionStatus.UNKNOWN) {
-      complete(
-        i18n(
-          'No conflicted extensions found.',
-          'hook:useExtensionConflictDiagnostic'
+        if (__DEV__)
+          // eslint-disable-next-line no-console
+          console.info('Baseline test with all extensions enabled...')
+        const baselineStatus = await testDownload()
+        if (baselineStatus === ExtensionStatus.COMPATIBLE) {
+          for (const id of extIdsToCheck) {
+            dispatch({
+              type: 'CHANGE_STATUS',
+              payload: { id, status: ExtensionStatus.COMPATIBLE },
+            })
+          }
+          complete(
+            i18n(
+              'No conflicted extensions found.',
+              'hook:useExtensionConflictDiagnostic'
+            )
+          )
+          return
+        }
+
+        const restoreExtensionState = async () => {
+          // eslint-disable-next-line no-console
+          if (__DEV__) console.info('Restoring original extension states...')
+          for (const [extId, ext] of Object.entries(filteredExt)) {
+            try {
+              await management.setEnabled(extId, ext.enabled)
+            } catch (_) {
+              /* eslint-disable-next-line no-console */
+              console.warn(`Failed to restore extension (id: ${extId})`)
+            }
+          }
+        }
+        diagnosisStack.defer(async () => await restoreExtensionState())
+
+        // eslint-disable-next-line no-console
+        if (__DEV__) console.info('Disabling all extensions before tests...')
+
+        await Promise.all(extIdsToCheck.map(disableExtension))
+
+        let conflictedCount = 0
+        for (const extId of extIdsToCheck) {
+          if (abortRef.current) {
+            // eslint-disable-next-line no-console
+            if (__DEV__) console.info('Diagnostics aborted by user.')
+            setMessage(
+              i18n(
+                'Diagnostic is aborted.',
+                'hook:useExtensionConflictDiagnostic'
+              )
+            )
+            setStatus(WorkflowStatus.ABORTED)
+            return
+          }
+
+          const enabled = await enableExtension(extId)
+          await sleep(LISTENER_REGISTRATION_DELAY_MS)
+          const extStatus = await testDownload()
+          // eslint-disable-next-line no-console
+          console.info(
+            {
+              [ExtensionStatus.COMPATIBLE]: '✅ Compatible extension:',
+              [ExtensionStatus.CONFLICTED]: '❌ Conflicted extension:',
+              [ExtensionStatus.UNKNOWN]: '❔ Test download interrupted:',
+            }[extStatus],
+            `${filteredExt[extId].name} (${extId})`
+          )
+          dispatch({
+            type: 'CHANGE_STATUS',
+            payload: { id: extId, status: extStatus },
+          })
+          if (enabled && extStatus === ExtensionStatus.CONFLICTED) {
+            conflictedCount += 1
+          }
+          await disableExtension(extId)
+        }
+
+        //TODO: Collect conflicted extensions information.
+
+        if (conflictedCount > 0) {
+          complete(
+            i18n(
+              '{{count}} conflicted extension(s) detected.',
+              'hook:useExtensionConflictDiagnostic',
+              { count: conflictedCount.toString() }
+            )
+          )
+          return
+        }
+
+        // The baseline gave no answer (interrupted or failed), so each extension's own result stands.
+        if (baselineStatus === ExtensionStatus.UNKNOWN) {
+          complete(
+            i18n(
+              'No conflicted extensions found.',
+              'hook:useExtensionConflictDiagnostic'
+            )
+          )
+          return
+        }
+
+        // The baseline was interfered with, but no single extension was: per-extension results can't be trusted.
+        dispatch({ type: 'SET_EXTENSIONS', payload: filteredExt })
+        complete(
+          i18n(
+            'A conflict was detected, but the extension causing it could not be identified.',
+            'hook:useExtensionConflictDiagnostic'
+          )
         )
-      )
-      return
-    }
-
-    // The baseline was interfered with, but no single extension was: per-extension results can't be trusted.
-    dispatch({ type: 'SET_EXTENSIONS', payload: filteredExt })
-    complete(
-      i18n(
-        'A conflict was detected, but the extension causing it could not be identified.',
-        'hook:useExtensionConflictDiagnostic'
-      )
-    )
-  }, [excludeIds, grantPermissions, revokePermissions])
+      }),
+    [excludeIds, grantPermissions, revokePermissions]
+  )
 
   // Disable all conflicted extensions
-  const disableConflicted = useCallback(async () => {
-    await using stack = new AsyncDisposableStack()
-    stack.defer(async () => {
-      await revokePermissions()
-    })
+  const disableConflicted = useCallback(
+    () =>
+      withAsyncStack(async stack => {
+        stack.defer(async () => {
+          await revokePermissions()
+        })
 
-    const granted = await grantPermissions()
-    if (!granted) {
-      setStatus(WorkflowStatus.ERROR)
-      setMessage(
-        i18n(
-          'Required permission (management) was not granted.',
-          'hook:useExtensionConflictDiagnostic'
+        const granted = await grantPermissions()
+        if (!granted) {
+          setStatus(WorkflowStatus.ERROR)
+          setMessage(
+            i18n(
+              'Required permission (management) was not granted.',
+              'hook:useExtensionConflictDiagnostic'
+            )
+          )
+          return
+        }
+
+        setMessage(
+          i18n(
+            'Disabling conflicted extensions...',
+            'hook:useExtensionConflictDiagnostic'
+          )
         )
-      )
-      return
-    }
 
-    setMessage(
-      i18n(
-        'Disabling conflicted extensions...',
-        'hook:useExtensionConflictDiagnostic'
-      )
-    )
-
-    const conflictedIds = listConflictedIds()
-    const disableResult = await Promise.all(
-      conflictedIds.map(async id => {
-        const isSuccess = await disableExtension(id)
-        if (isSuccess) dispatch({ type: 'DISABLE_EXTENSION', payload: { id } })
-        return isSuccess
-      })
-    )
-
-    if (disableResult.every(Boolean)) {
-      setStatus(WorkflowStatus.INIT)
-      setMessage(
-        i18n(
-          'All conflicted extensions have been disabled.',
-          'hook:useExtensionConflictDiagnostic'
+        const conflictedIds = listConflictedIds()
+        const disableResult = await Promise.all(
+          conflictedIds.map(async id => {
+            const isSuccess = await disableExtension(id)
+            if (isSuccess)
+              dispatch({ type: 'DISABLE_EXTENSION', payload: { id } })
+            return isSuccess
+          })
         )
-      )
-    } else {
-      setStatus(WorkflowStatus.ERROR)
-      setMessage(
-        i18n(
-          'Failed to disable conflicted extensions.',
-          'hook:useExtensionConflictDiagnostic'
-        )
-      )
-    }
-  }, [listConflictedIds, grantPermissions, revokePermissions])
+
+        if (disableResult.every(Boolean)) {
+          setStatus(WorkflowStatus.INIT)
+          setMessage(
+            i18n(
+              'All conflicted extensions have been disabled.',
+              'hook:useExtensionConflictDiagnostic'
+            )
+          )
+        } else {
+          setStatus(WorkflowStatus.ERROR)
+          setMessage(
+            i18n(
+              'Failed to disable conflicted extensions.',
+              'hook:useExtensionConflictDiagnostic'
+            )
+          )
+        }
+      }),
+    [listConflictedIds, grantPermissions, revokePermissions]
+  )
 
   return {
     installed: enabledExts,

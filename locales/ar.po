@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.11)\n"
-"POT-Creation-Date: 2026-11-29 04:02+0800\n"
+"POT-Creation-Date: 2026-11-29 16:33+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -21,66 +21,66 @@ msgctxt "app"
 msgid "appName"
 msgstr "Media Harvest : أداة تنزيل الوسائط من X (تويتر)"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:431
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:452
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "{{count}} conflicted extension(s) detected."
 msgstr "تم اكتشاف {{count}} من الإضافات المتعارضة."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:454
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:475
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid ""
 "A conflict was detected, but the extension causing it could not be "
 "identified."
 msgstr "تم اكتشاف تعارض، لكن تعذّر تحديد الإضافة المسببة له."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:499
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:524
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "All conflicted extensions have been disabled."
 msgstr "تم تعطيل جميع الإضافات المتعارضة."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:399
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:417
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Diagnostic is aborted."
 msgstr "تم إلغاء التشخيص."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:352
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:366
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Diagnostic is running..."
 msgstr "جارٍ التشخيص..."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:481
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:505
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Disabling conflicted extensions..."
 msgstr "جارٍ تعطيل الإضافات المتعارضة..."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:507
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:532
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Failed to disable conflicted extensions."
 msgstr "فشل تعطيل الإضافات المتعارضة."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:337
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:351
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Failed to list installed extensions."
 msgstr "فشل عرض قائمة الإضافات المثبتة."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:366
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:443
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:384
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:464
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "No conflicted extensions found."
 msgstr "لم يتم العثور على إضافات متعارضة."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:310
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:324
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Requesting management permission..."
 msgstr "جارٍ طلب إذن الإدارة (management)..."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:321
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:472
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:335
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:496
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Required permission (management) was not granted."
 msgstr "لم يتم منح الإذن المطلوب (management)."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:302
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:316
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Scan completed."
 msgstr "اكتمل الفحص."
