@@ -292,9 +292,9 @@ describe('useExtensionConflictDiagnostic', () => {
       name: 'installed extensions cannot be listed',
       setup: () => {
         fakeBrowser({ renamers: [], registersOnEnable: true })
-        jest
-          .mocked(chrome.management.getAll)
-          .mockRejectedValueOnce(new Error('unavailable'))
+        ;(chrome.management.getAll as jest.Mock).mockRejectedValueOnce(
+          new Error('unavailable')
+        )
       },
     },
   ])(
