@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.11)\n"
-"POT-Creation-Date: 2026-11-29 16:33+0800\n"
+"POT-Creation-Date: 2026-11-29 17:52+0800\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Contributors <>\n"
 "Language-Team: Portuguese (Brazil) <>\n"
@@ -75,7 +75,7 @@ msgid "Requesting management permission..."
 msgstr "Solicitando permissão de gerenciamento..."
 
 #: src/pages/hooks/useExtensionConflictDiagnostic.ts:335
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:496
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:492
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Required permission (management) was not granted."
 msgstr "A permissão necessária (gerenciamento) não foi concedida."

@@ -485,10 +485,6 @@ export function useExtensionConflictDiagnostic(
   const disableConflicted = useCallback(
     () =>
       withAsyncStack(async stack => {
-        stack.defer(async () => {
-          await revokePermissions()
-        })
-
         const granted = await grantPermissions()
         if (!granted) {
           setStatus(WorkflowStatus.ERROR)
@@ -500,6 +496,10 @@ export function useExtensionConflictDiagnostic(
           )
           return
         }
+
+        stack.defer(async () => {
+          await revokePermissions()
+        })
 
         setMessage(
           i18n(

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.11)\n"
-"POT-Creation-Date: 2026-11-29 16:33+0800\n"
+"POT-Creation-Date: 2026-11-29 17:52+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Elton Chou <plscd748@gmail.com>\n"
 "Language-Team: \n"
@@ -73,7 +73,7 @@ msgid "Requesting management permission..."
 msgstr "拡張機能管理権限をリクエストしています..."
 
 #: src/pages/hooks/useExtensionConflictDiagnostic.ts:335
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:496
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:492
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Required permission (management) was not granted."
 msgstr "必要な権限(管理)を取得できませんでした。"

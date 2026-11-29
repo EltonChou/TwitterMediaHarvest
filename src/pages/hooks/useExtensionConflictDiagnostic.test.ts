@@ -251,17 +251,129 @@ describe('useExtensionConflictDiagnostic', () => {
     expect(changeListeners.size).toBe(0)
   })
 
-  it('restores every extension before revoking the management permission', async () => {
+  /** Revoked once, and only after every management and download call has been made. */
+  const expectRevokedLast = () => {
+    expect(permissions.remove).toHaveBeenCalledOnce()
+    expect(permissions.remove).toHaveBeenCalledWith({
+      permissions: ['management'],
+    })
+    const [revoked] = jest.mocked(permissions.remove).mock.invocationCallOrder
+    const lastBrowserCall = Math.max(
+      ...jest.mocked(chrome.management.getAll).mock.invocationCallOrder,
+      ...setEnabled.mock.invocationCallOrder,
+      ...jest.mocked(downloads.download).mock.invocationCallOrder
+    )
+    expect(lastBrowserCall).toBeLessThan(revoked)
+  }
+
+  it.each<{ name: string; setup: () => void }>([
+    {
+      name: 'no conflict',
+      setup: () => fakeBrowser({ renamers: [], registersOnEnable: true }),
+    },
+    {
+      name: 'conflict identified',
+      setup: () =>
+        fakeBrowser({ renamers: ['ext-b'], registersOnEnable: true }),
+    },
+    {
+      name: 'conflict unidentified',
+      setup: () =>
+        fakeBrowser({ renamers: ['ext-b'], registersOnEnable: false }),
+    },
+    {
+      name: 'no test download can start',
+      setup: () => {
+        fakeBrowser({ renamers: [], registersOnEnable: true })
+        downloads.download = jest.fn().mockRejectedValue(new Error('blocked'))
+      },
+    },
+    {
+      name: 'installed extensions cannot be listed',
+      setup: () => {
+        fakeBrowser({ renamers: [], registersOnEnable: true })
+        jest
+          .mocked(chrome.management.getAll)
+          .mockRejectedValueOnce(new Error('unavailable'))
+      },
+    },
+  ])(
+    'revokes the management permission when the diagnosis ends ($name)',
+    async ({ setup }) => {
+      setup()
+      const { result } = renderHook(() => useExtensionConflictDiagnostic())
+
+      await runDiagnose(result)
+
+      expectRevokedLast()
+    }
+  )
+
+  it('revokes the management permission when the diagnosis is aborted', async () => {
     fakeBrowser({ renamers: ['ext-b'], registersOnEnable: true })
+    const { result } = renderHook(() => useExtensionConflictDiagnostic())
+
+    let done: Promise<void> = Promise.resolve()
+    act(() => {
+      done = result.current.diagnose()
+    })
+    act(() => result.current.abort())
+    await act(async () => {
+      await jest.runAllTimersAsync()
+      await done
+    })
+
+    expect(result.current.status).toBe(WorkflowStatus.ABORTED)
+    expectRevokedLast()
+  })
+
+  it('does not revoke a permission that was never granted', async () => {
+    fakeBrowser({ renamers: ['ext-b'], registersOnEnable: true })
+    jest.mocked(permissions.request).mockResolvedValueOnce(false)
     const { result } = renderHook(() => useExtensionConflictDiagnostic())
 
     await runDiagnose(result)
 
-    const [revokeOrder] = jest.mocked(permissions.remove).mock
-      .invocationCallOrder
-    expect(Math.max(...setEnabled.mock.invocationCallOrder)).toBeLessThan(
-      revokeOrder
-    )
+    expect(result.current.status).toBe(WorkflowStatus.ERROR)
+    expect(permissions.remove).not.toHaveBeenCalled()
+  })
+
+  it.each<{ name: string; disableFails: boolean; status: WorkflowStatus }>([
+    { name: 'all disabled', disableFails: false, status: WorkflowStatus.INIT },
+    {
+      name: 'disabling fails',
+      disableFails: true,
+      status: WorkflowStatus.ERROR,
+    },
+  ])(
+    'revokes the management permission after disabling conflicted extensions ($name)',
+    async ({ disableFails, status }) => {
+      fakeBrowser({ renamers: ['ext-b'], registersOnEnable: true })
+      const { result } = renderHook(() => useExtensionConflictDiagnostic())
+      await runDiagnose(result)
+      jest.clearAllMocks()
+      if (disableFails) setEnabled.mockRejectedValueOnce(new Error('locked'))
+
+      await act(() => result.current.disableConflicted())
+
+      expect(setEnabled).toHaveBeenCalledExactlyOnceWith('ext-b', false)
+      expect(result.current.status).toBe(status)
+      expectRevokedLast()
+    }
+  )
+
+  it('does not revoke when disabling conflicted extensions is not granted', async () => {
+    fakeBrowser({ renamers: ['ext-b'], registersOnEnable: true })
+    const { result } = renderHook(() => useExtensionConflictDiagnostic())
+    await runDiagnose(result)
+    jest.clearAllMocks()
+    jest.mocked(permissions.request).mockResolvedValueOnce(false)
+
+    await act(() => result.current.disableConflicted())
+
+    expect(result.current.status).toBe(WorkflowStatus.ERROR)
+    expect(setEnabled).not.toHaveBeenCalled()
+    expect(permissions.remove).not.toHaveBeenCalled()
   })
 })
 
