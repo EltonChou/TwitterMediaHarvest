@@ -87,3 +87,33 @@ It handles:
 - Equality check: `if (__METRICS__ === true)`
 - Nested metrics calls
 - Multiple independent `__METRICS__` blocks
+
+# ESLint Rule: no-using-in-react-functions
+
+Disallows `using` / `await using` inside React components and hooks. React Compiler
+rewrites those declarations as plain `const`, so the resource is never disposed.
+
+A function counts as a component or hook when it is named `useX` or capitalized
+(declaration or `const X = ...`), or is passed directly to `memo` / `forwardRef`
+(bare or `React.`-qualified). Nested callbacks inside such functions are checked too.
+
+```typescript
+// ✗ Disposal silently dropped after compilation
+function useThing() {
+  return useCallback(async () => {
+    await using stack = new AsyncDisposableStack()
+  }, [])
+}
+
+// ✓ Keep `using` in a module-level function
+async function withAsyncStack<T>(
+  task: (s: AsyncDisposableStack) => Promise<T>
+) {
+  await using stack = new AsyncDisposableStack()
+  return await task(stack)
+}
+```
+
+```bash
+node eslint-rules/no-using-in-react-functions.test.mjs
+```
