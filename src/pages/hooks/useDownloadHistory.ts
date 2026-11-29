@@ -201,33 +201,30 @@ const useDownloadHistory = ({
         [load]
       ),
       import: useCallback<DownloadHistoryHook['handler']['import']>(
-        async data => {
-          using stack = new DisposableStack()
-          setImporting(true)
-          stack.defer(() => setImporting(false))
+        data =>
+          whileFlagged(setImporting, async () => {
+            // Let the spinner paint before the synchronous parse blocks the main thread.
+            // The CSS spinner keeps turning on the compositor; the rest of the page stays frozen
+            // during the parse. Move parsing to a Worker if that becomes a problem.
+            await waitForNextPaint()
+            const { value: portableHistory, error } =
+              validatePortableHistoryData(data)
 
-          // Let the spinner paint before the synchronous parse blocks the main thread.
-          // The CSS spinner keeps turning on the compositor; the rest of the page stays frozen
-          // during the parse. Move parsing to a Worker if that becomes a problem.
-          await waitForNextPaint()
-          const { value: portableHistory, error } =
-            validatePortableHistoryData(data)
+            if (error) {
+              // eslint-disable-next-line no-console
+              console.error(error)
+              return new PortableHistoryFormatError('Invalid format', {
+                cause: error,
+              })
+            }
 
-          if (error) {
-            // eslint-disable-next-line no-console
-            console.error(error)
-            return new PortableHistoryFormatError('Invalid format', {
-              cause: error,
-            })
-          }
-
-          const importError = await portableDownloadHistoryRepo.import(
-            v5PortableDownloadHistoryToDownloadHistories(portableHistory)
-          )
-          // Keep the current query so the table stays in sync with the search form.
-          if (!importError) load(1)
-          return importError
-        },
+            const importError = await portableDownloadHistoryRepo.import(
+              v5PortableDownloadHistoryToDownloadHistories(portableHistory)
+            )
+            // Keep the current query so the table stays in sync with the search form.
+            if (!importError) load(1)
+            return importError
+          }),
         [portableDownloadHistoryRepo, load]
       ),
       export: useCallback(async () => {
@@ -292,6 +289,21 @@ const validatePortableHistoryData = (
   if (error) return toErrorResult(error)
 
   return toSuccessResult(V5PortableHistory.fromJSON(portableHistoryObject))
+}
+
+/**
+ * Raises `setFlag` for the duration of `task`.
+ * Must stay outside hooks/components: React Compiler rewrites `using` there as
+ * `const` and drops disposal.
+ */
+async function whileFlagged<T>(
+  setFlag: (value: boolean) => void,
+  task: () => Promise<T>
+): Promise<T> {
+  using stack = new DisposableStack()
+  setFlag(true)
+  stack.defer(() => setFlag(false))
+  return await task()
 }
 
 /** rAF fires before the paint; the timeout runs right after it. */
