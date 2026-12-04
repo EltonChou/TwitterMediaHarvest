@@ -39,6 +39,25 @@ describe('isStreamLoaded', () => {
   })
 })
 
+describe('isStreamLoaded in X', () => {
+  afterEach(() => setHost('localhost'))
+
+  it.each([
+    { name: 'urt timeline', present: 'section div[id^="urt:"]' },
+    { name: 'timeline since 2026-12', present: 'main section article' },
+  ])('should return true for $name', ({ present }) => {
+    setHost('x.com')
+    mockExists.mockImplementation(selector => selector === present)
+    expect(isStreamLoaded()).toBe(true)
+  })
+
+  it('should return false without a timeline', () => {
+    setHost('x.com')
+    mockExists.mockReturnValue(false)
+    expect(isStreamLoaded()).toBe(false)
+  })
+})
+
 describe('isTweetDeck', () => {
   it('should return true if the host is tweetdeck.twitter.com', () => {
     setHost('tweetdeck.twitter.com')
