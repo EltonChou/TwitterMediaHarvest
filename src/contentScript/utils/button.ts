@@ -38,10 +38,7 @@ const setButtonStatus = (status: ButtonStatus) => (button: ButtonElement) => {
 const isDownloadingButton = (button: ButtonElement) =>
   button.classList.contains('downloading')
 
-const responseStatusToButtonStatus = (respStatus: 'ok' | 'error') =>
-  respStatus === 'ok' ? ButtonStatus.Success : ButtonStatus.Error
-
-const buttonClickHandler = (e: MouseEvent) => {
+const buttonClickHandler = async (e: MouseEvent) => {
   e.stopImmediatePropagation()
   const target = e.target
   if (!(target instanceof Element)) return
@@ -58,9 +55,14 @@ const buttonClickHandler = (e: MouseEvent) => {
     return setButtonStatus(ButtonStatus.Error)(button)
   }
   const message = new DownloadTweetMediaMessage(value.mapBy(props => props))
-  sendMessage(message).then(resp =>
-    setButtonStatus(responseStatusToButtonStatus(resp.status))(button)
-  )
+  try {
+    const response = await sendMessage(message)
+    setButtonStatus(
+      response?.status === 'ok' ? ButtonStatus.Success : ButtonStatus.Error
+    )(button)
+  } catch {
+    setButtonStatus(ButtonStatus.Error)(button)
+  }
 }
 
 export const makeButtonListener = <T extends ButtonElement>(button: T): T => {
