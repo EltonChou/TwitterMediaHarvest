@@ -11,7 +11,7 @@ import { merge } from 'webpack-merge'
 
 const require = createRequire(import.meta.url)
 
-const { DefinePlugin } = webpack
+const { DefinePlugin, NormalModuleReplacementPlugin } = webpack
 
 /** @type {import('webpack').Configuration} */
 const config = {
@@ -34,6 +34,23 @@ const config = {
     path: resolve(process.cwd(), 'build'),
     compareBeforeEmit: false,
   },
+  plugins: [
+    // Swap core-js internals that carry legacy IE fallbacks for native built-ins.
+    // Store reviewers flag those fallbacks as obfuscated code; see the shims.
+    new NormalModuleReplacementPlugin(
+      /[\\/]internals[\\/](object-create|object-get-prototype-of)(\.js)?$/,
+      resource => {
+        if (!/[\\/]core-js[\\/]/.test(resource.context)) return
+        const [, name] = resource.request.match(
+          /(object-create|object-get-prototype-of)(\.js)?$/
+        )
+        resource.request = resolve(
+          import.meta.dirname,
+          `webpack/shims/core-js-${name}.cjs`
+        )
+      }
+    ),
+  ],
   module: {
     rules: [
       {
