@@ -60,6 +60,7 @@ jobs:
         run: |
           yarn install
           yarn lint
+          yarn test:eslint-rules
           yarn ci:all
           yarn locale:check
           yarn check:translations

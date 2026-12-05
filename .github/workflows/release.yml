@@ -63,6 +63,7 @@ jobs:
       - name: Run Tests
         run: |
           yarn lint
+          yarn test:eslint-rules
           yarn ci:all
           yarn check:all
 

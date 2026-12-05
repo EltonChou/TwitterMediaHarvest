@@ -1,5 +1,6 @@
 import { makeReleaseName } from './utils/make-release-name.mjs'
 import contentScriptConfig from './webpack.contentScript.config.mjs'
+import injectionConfig from './webpack.injection.config.mjs'
 import serviceConfig from './webpack.service.config.mjs'
 import { shouldZIP } from './webpack/utils.mjs'
 import FileManagerPlugin from 'filemanager-webpack-plugin'
@@ -18,7 +19,11 @@ export default (env, argv) => {
   const OUTPUT_DIR = path.resolve(process.cwd(), 'build', BROWSER_DIR)
   const DIST_DIR = path.resolve(process.cwd(), 'dist')
 
-  const configs = [contentScriptConfig(env, argv), serviceConfig(env, argv)]
+  const configs = [
+    contentScriptConfig(env, argv),
+    injectionConfig(env, argv),
+    serviceConfig(env, argv),
+  ]
 
   const filemanagerPlugin = new FileManagerPlugin({
     events: {

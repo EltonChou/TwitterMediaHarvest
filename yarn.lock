@@ -5401,6 +5401,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@mdn/browser-compat-data@npm:^8.1.12":
+  version: 8.1.12
+  resolution: "@mdn/browser-compat-data@npm:8.1.12"
+  checksum: 10c0/d5c4527393ef2cf7af3da0dc54478dc8ac875e08d631265a1a3d795dbd3e69703ab70e6b19215efb94bc623ea1098f1d2fcd1b59803aea52cd252e61594b6278
+  languageName: node
+  linkType: hard
+
 "@media-harvest-config/prettier@workspace:^, @media-harvest-config/prettier@workspace:configs/prettier":
   version: 0.0.0-use.local
   resolution: "@media-harvest-config/prettier@workspace:configs/prettier"
@@ -15763,6 +15770,7 @@ __metadata:
     "@emotion/styled": "npm:^11.14.1"
     "@eslint/js": "npm:^10.0.1"
     "@faker-js/faker": "npm:^10.5.0"
+    "@mdn/browser-compat-data": "npm:^8.1.12"
     "@media-harvest-config/prettier": "workspace:^"
     "@media-harvest/webext-i18n-loader": "workspace:^"
     "@playwright/test": "npm:^1.59.1"

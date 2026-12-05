@@ -1,3 +1,4 @@
+import noUnsupportedApi from './eslint-rules/no-unsupported-api.mjs'
 import noUsingInReactFunctions from './eslint-rules/no-using-in-react-functions.mjs'
 import requireMetricsFlag from './eslint-rules/require-metrics-flag.mjs'
 import js from '@eslint/js'
@@ -94,6 +95,17 @@ export default tseslint.config(
     rules: {
       'no-console': 'off',
     },
+  },
+  {
+    // Runs in x.com's page world without polyfills, so only native APIs of every target.
+    files: ['src/injections/**/*.ts'],
+    ignores: ['**/*.test.ts'],
+    plugins: {
+      'no-unsupported-api': {
+        rules: { 'no-unsupported-api': noUnsupportedApi },
+      },
+    },
+    rules: { 'no-unsupported-api/no-unsupported-api': 'error' },
   },
   eslintConfigPrettier
 )
