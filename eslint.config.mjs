@@ -40,7 +40,6 @@ export default tseslint.config(
     },
     plugins: {
       '@typescript-eslint': tsPlugin,
-      'react-hooks': reactHookPlugin,
       'require-metrics-flag': {
         rules: { 'require-metrics-flag': requireMetricsFlag },
       },
@@ -66,7 +65,6 @@ export default tseslint.config(
           allowSeparatedGroups: true,
         },
       ],
-      ...reactHookPlugin.configs['recommended-latest'].rules,
       // ponytail: syntactic only; misses React.useState and `[x, _]`.
       'no-restricted-syntax': [
         'error',
@@ -106,6 +104,13 @@ export default tseslint.config(
       },
     },
     rules: { 'no-unsupported-api/no-unsupported-api': 'error' },
+  },
+  {
+    files: ['src/**/*.tsx'],
+    plugins: {
+      'react-hooks': reactHookPlugin,
+    },
+    rules: { ...reactHookPlugin.configs['recommended-latest'].rules },
   },
   eslintConfigPrettier
 )
