@@ -21,7 +21,7 @@ jobs:
           app-id: ${{ vars.MH_BOT_APP_ID }}
           app-private-key: ${{ secrets.MH_BOT_APP_PRIVATE_KEY }}
 
-      - name: Use Node.js 24
+      - name: Use Node.js 26
         uses: actions/setup-node@v4
         with:
           node-version: '26'
