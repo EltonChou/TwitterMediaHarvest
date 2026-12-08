@@ -146,3 +146,44 @@ it('should handle the media viewer thread when its media fails to load', async (
     expect(makeHarvester).toHaveBeenCalledWith(portal.querySelector('article'))
   )
 })
+
+describe('media grid with auto reveal', () => {
+  const tile = `
+    <div role="listitem"><div role="link"><div>
+      <div class="size-full blur-2xl"><img /></div>
+      <div class="bg-black/55">Content warning</div>
+    </div></div></div>`
+  const gridItem = `<li><div><div role="list">${tile}</div></div></li>`
+  const blurs = () => [...document.querySelectorAll<HTMLElement>('.blur-2xl')]
+
+  beforeEach(() => {
+    document.body.innerHTML = `<main><section><div><ul></ul></div></section></main>`
+  })
+
+  it.each([
+    {
+      name: 'a grid item mounting with its tiles',
+      grow: () =>
+        document.querySelector('ul')!.insertAdjacentHTML('beforeend', gridItem),
+    },
+    {
+      name: 'tiles appended to a mounted grid',
+      grow: async () => {
+        document.querySelector('ul')!.innerHTML = gridItem
+        await flush()
+        document
+          .querySelector('[role="list"]')!
+          .insertAdjacentHTML('beforeend', tile)
+      },
+    },
+  ])('should reveal $name', async ({ grow }) => {
+    new XMediaObserver({ autoRevealNsfw: true }).observeRoot()
+
+    await grow()
+
+    await waitFor(() => {
+      expect(blurs().length).toBeGreaterThan(0)
+      blurs().forEach(b => expect(b.style.filter).toBe('none'))
+    })
+  })
+})

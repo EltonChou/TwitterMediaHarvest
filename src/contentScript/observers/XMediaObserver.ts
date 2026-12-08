@@ -19,8 +19,8 @@ const enum Query {
   ShareAction = '[data-engagement-action="share"]',
 }
 
-/** Stream item holding the media tab's grid (`role="list"` of tiles). */
-const GridItem = `${Query.Stream} > li`
+/** The media tab's grid of tiles. It holds no article, so it isn't a stream. */
+const Grid = '[role="list"]'
 
 /**
  * The viewer's own action bar holds the only share button outside the thread
@@ -102,16 +102,23 @@ export default class XMediaObserver implements IHarvestObserver {
 
       const articles = new Set<HTMLElement>()
       const grids = new Set<HTMLElement>()
-      for (const { target } of mutations) {
+      for (const { target, addedNodes } of mutations) {
         if (!(target instanceof Element)) continue
         const article = target.closest('article')
         if (article instanceof HTMLElement && canArticleBeAppended(article))
           articles.add(article)
-        // The media grid grows inside its stream item, which the stream observer can't see.
-        const grid = target.closest<HTMLElement>(GridItem)
+        if (!this.options.autoRevealNsfw) continue
+        // Tiles append inside the grid.
+        const grid = target.closest<HTMLElement>(Grid)
         if (grid) grids.add(grid)
+        // A grid mounts with its tiles already inside.
+        for (const node of addedNodes) {
+          if (!(node instanceof HTMLElement)) continue
+          if (node.matches(Grid)) grids.add(node)
+          else $$(Grid, node).forEach(g => grids.add(g))
+        }
       }
-      if (this.options.autoRevealNsfw) grids.forEach(revealGridTiles)
+      grids.forEach(revealGridTiles)
       for (const article of articles) {
         if (this.options.autoRevealNsfw) revealNsfw(article)
         if (articleHasMedia(article)) makeHarvester(article)
@@ -131,7 +138,7 @@ export default class XMediaObserver implements IHarvestObserver {
       if (articleHasMedia(article)) makeHarvester(article)
     }
 
-    if (this.options.autoRevealNsfw) $$(GridItem).forEach(revealGridTiles)
+    if (this.options.autoRevealNsfw) $$(Grid).forEach(revealGridTiles)
   }
 
   observeStream() {
