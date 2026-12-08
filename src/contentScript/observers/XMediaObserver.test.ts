@@ -94,7 +94,7 @@ const mountViewerPortal = (content: string) => {
 }
 
 it('should handle the media viewer bar when its thread is collapsed', async () => {
-  new XMediaObserver().observeModal()
+  new XMediaObserver().observePortal()
 
   mountViewerPortal(viewerBar)
 
@@ -106,7 +106,7 @@ it('should handle the media viewer bar when its thread is collapsed', async () =
 })
 
 it('should handle the media viewer when its thread mounts after the portal', async () => {
-  new XMediaObserver().observeModal()
+  new XMediaObserver().observePortal()
 
   // The viewer portal mounts first; the conversation loads later.
   const portal = mountViewerPortal(viewerBar)
@@ -128,7 +128,7 @@ it('should handle the media viewer when its thread mounts after the portal', asy
 
 it('should handle the media viewer thread when its media fails to load', async () => {
   history.pushState(null, '', '/someone/status/1/photo/1')
-  new XMediaObserver().observeModal()
+  new XMediaObserver().observePortal()
 
   // Failed media unmounts the viewer's action bar.
   const portal = mountViewerPortal('<button>Retry</button>')

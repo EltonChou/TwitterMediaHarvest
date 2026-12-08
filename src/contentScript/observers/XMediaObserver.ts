@@ -11,6 +11,8 @@ import observeElement, { isElementObserved } from './observer'
 import type { IHarvestObserver, ObserverOptions } from './types'
 import { $, $$ } from 'select-dom'
 
+const getStream = () => $('section div[id^="urt:"] > ul')
+
 const enum Query {
   Root = 'main',
   Stream = 'section div[id^="urt:"] > ul',
@@ -43,6 +45,8 @@ const isOwnMutation = (mutations: MutationRecord[]) =>
       )
   )
 
+const isMediaViewerLoaded = () => Boolean(getMediaViewer())
+
 /** Failed media unmounts the viewer's action bar; its thread still shows. */
 const getMediaViewer = () =>
   (
@@ -50,7 +54,7 @@ const getMediaViewer = () =>
   )?.closest<HTMLElement>('[role="presentation"]')
 
 const isStreamObserved = () => {
-  const streamEle = $(Query.Stream)
+  const streamEle = getStream()
   return streamEle ? isElementObserved(streamEle) : false
 }
 
@@ -71,7 +75,7 @@ export default class XMediaObserver implements IHarvestObserver {
 
   observeAll() {
     this.observeHead()
-    this.observeModal()
+    this.observePortal()
     this.observeStream()
   }
 
@@ -89,7 +93,7 @@ export default class XMediaObserver implements IHarvestObserver {
     // media such as videos mounts after its article.
     const rootMutationCallback: MutationCallback = mutations => {
       if (isOwnMutation(mutations)) return
-      if (isStreamLoaded() && !isStreamObserved()) {
+      if ((isStreamLoaded() && !isStreamObserved()) || isMediaViewerLoaded()) {
         this.scheduleInitialize()
         this.observeAll()
         return
@@ -175,7 +179,7 @@ export default class XMediaObserver implements IHarvestObserver {
    * The media viewer is a portal under `body`, outside `main`. Its thread is
    * virtualized, so articles remount while scrolling.
    */
-  observeModal() {
+  observePortal() {
     // ponytail: rescans all articles, coalesced per frame; scope to the viewer if it shows in profiles.
     const observeViewer = () => {
       const viewer = getMediaViewer()
