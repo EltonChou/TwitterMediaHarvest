@@ -5,10 +5,29 @@
 import { sleep } from '#helpers/time'
 import makeHarvester from '../core'
 import XMediaObserver from './XMediaObserver'
+import { waitFor } from '@testing-library/dom'
 
 jest.mock('../core', () => ({ __esModule: true, default: jest.fn() }))
 
+/**
+ * Let pending observer callbacks run. Only for staging separate mutation
+ * batches or asserting nothing happened; use `waitFor` to await an outcome.
+ */
 const flush = () => sleep(0)
+
+/**
+ * Observers mark `<body>` and keep watching it, so swap in a fresh one:
+ * the old observers stay on a detached body that nothing mutates again,
+ * not even jsdom's teardown.
+ */
+afterEach(() => {
+  document.documentElement.replaceChild(
+    document.createElement('body'),
+    document.body
+  )
+  jest.mocked(makeHarvester).mockClear()
+  history.replaceState(null, '', '/')
+})
 
 it('should check an article again when its video mounts later', async () => {
   document.body.innerHTML = `
@@ -29,13 +48,15 @@ it('should check an article again when its video mounts later', async () => {
   expect(makeHarvester).not.toHaveBeenCalled()
 
   document.getElementById('media')?.append(document.createElement('video'))
-  await flush()
 
-  expect(makeHarvester).toHaveBeenCalledWith(document.querySelector('article'))
+  await waitFor(() =>
+    expect(makeHarvester).toHaveBeenCalledWith(
+      document.querySelector('article')
+    )
+  )
 })
 
 it('should handle every article in a thread item', async () => {
-  jest.mocked(makeHarvester).mockClear()
   document.body.innerHTML = `
   <main>
     <section><div id="urt:profile"><ul></ul></div></section>
@@ -55,9 +76,8 @@ it('should handle every article in a thread item', async () => {
     )
     .join('')
   document.querySelector('ul')?.append(item)
-  await flush()
 
-  expect(makeHarvester).toHaveBeenCalledTimes(2)
+  await waitFor(() => expect(makeHarvester).toHaveBeenCalledTimes(2))
 })
 
 const viewerBar = `
@@ -74,21 +94,18 @@ const mountViewerPortal = (content: string) => {
 }
 
 it('should handle the media viewer bar when its thread is collapsed', async () => {
-  jest.mocked(makeHarvester).mockClear()
-  document.body.innerHTML = ''
   new XMediaObserver().observeModal()
 
   mountViewerPortal(viewerBar)
-  await sleep(50)
 
-  expect(makeHarvester).toHaveBeenCalledWith(
-    document.getElementById('viewer-bar')
+  await waitFor(() =>
+    expect(makeHarvester).toHaveBeenCalledWith(
+      document.getElementById('viewer-bar')
+    )
   )
 })
 
 it('should handle the media viewer when its thread mounts after the portal', async () => {
-  jest.mocked(makeHarvester).mockClear()
-  document.body.innerHTML = ''
   new XMediaObserver().observeModal()
 
   // The viewer portal mounts first; the conversation loads later.
@@ -103,14 +120,13 @@ it('should handle the media viewer when its thread mounts after the portal', asy
     <a href="/someone/status/1/photo/1"></a>
   </article></div>`
   )
-  await sleep(50)
 
-  expect(makeHarvester).toHaveBeenCalledWith(portal.querySelector('article'))
+  await waitFor(() =>
+    expect(makeHarvester).toHaveBeenCalledWith(portal.querySelector('article'))
+  )
 })
 
 it('should handle the media viewer thread when its media fails to load', async () => {
-  jest.mocked(makeHarvester).mockClear()
-  document.body.innerHTML = ''
   history.pushState(null, '', '/someone/status/1/photo/1')
   new XMediaObserver().observeModal()
 
@@ -125,8 +141,8 @@ it('should handle the media viewer thread when its media fails to load', async (
     <a href="/someone/status/1/analytics"></a>
   </article></div>`
   )
-  await sleep(50)
-  history.pushState(null, '', '/')
 
-  expect(makeHarvester).toHaveBeenCalledWith(portal.querySelector('article'))
+  await waitFor(() =>
+    expect(makeHarvester).toHaveBeenCalledWith(portal.querySelector('article'))
+  )
 })
