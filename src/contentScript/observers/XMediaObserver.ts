@@ -5,17 +5,17 @@
  */
 import makeHarvester from '../core'
 import { articleHasMedia, canArticleBeAppended } from '../utils/article'
-import { isAnonymousMode, isStreamLoaded } from '../utils/checker'
+import { isAnonymousMode } from '../utils/checker'
 import { revealGridTiles, revealNsfw } from '../utils/helper'
 import observeElement, { isElementObserved } from './observer'
 import type { IHarvestObserver, ObserverOptions } from './types'
-import { $, $$ } from 'select-dom'
+import { $, $$, elementExists } from 'select-dom'
 
 const getStream = () => $('section div[id^="urt:"] > ul')
 
 const enum Query {
   Root = 'main',
-  Stream = 'section div[id^="urt:"] > ul',
+  Stream = 'section ul:has(article)',
   ShareAction = '[data-engagement-action="share"]',
 }
 
@@ -53,6 +53,7 @@ const getMediaViewer = () =>
     getMediaViewerShare() ?? $('[data-base-ui-portal] article')
   )?.closest<HTMLElement>('[role="presentation"]')
 
+const isStreamLoaded = () => elementExists(Query.Stream)
 const isStreamObserved = () => {
   const streamEle = getStream()
   return streamEle ? isElementObserved(streamEle) : false

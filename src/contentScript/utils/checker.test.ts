@@ -36,7 +36,7 @@ describe('isStreamLoaded', () => {
     it.each([
       {
         name: 'timeline section is rendered',
-        html: '<section><div id="urt:timeline"></div></section>',
+        html: '<section><div><ul><li><article /></li></ul></div></section>',
         expected: true,
       },
       {

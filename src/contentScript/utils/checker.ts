@@ -5,8 +5,11 @@
  */
 import { elementExists } from 'select-dom'
 
+/**
+ * @deprecated only observer use this function, it should sit beside observer
+ */
 export const isStreamLoaded = () => {
-  if (isX()) return elementExists('section div[id^="urt:"]')
+  if (isX()) return elementExists('section ul:has(article)')
 
   // For legacy anonymous mode
   if (isAnonymousMode()) {

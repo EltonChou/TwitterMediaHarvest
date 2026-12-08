@@ -32,7 +32,7 @@ afterEach(() => {
 it('should check an article again when its video mounts later', async () => {
   document.body.innerHTML = `
   <main>
-    <section><div id="urt:videos"><ul>
+    <section><div><ul>
       <li><article>
         <a href="/someone/status/1"><time></time></a>
         <div id="media"></div>
@@ -59,7 +59,7 @@ it('should check an article again when its video mounts later', async () => {
 it('should handle every article in a thread item', async () => {
   document.body.innerHTML = `
   <main>
-    <section><div id="urt:profile"><ul></ul></div></section>
+    <section><div><ul><li><article /></li></ul></div></section>
   </main>
   `
   const observer = new XMediaObserver()
@@ -115,7 +115,7 @@ it('should handle the media viewer when its thread mounts after the portal', asy
   portal.firstElementChild!.insertAdjacentHTML(
     'beforeend',
     `
-  <div id="urt:conversation-1"><article>
+  <div><article>
     <a href="/someone/status/1"><time></time></a>
     <a href="/someone/status/1/photo/1"></a>
   </article></div>`
@@ -137,7 +137,7 @@ it('should handle the media viewer thread when its media fails to load', async (
   portal.firstElementChild!.insertAdjacentHTML(
     'beforeend',
     `
-  <div id="urt:conversation-1"><article>
+  <div><article>
     <a href="/someone/status/1/analytics"></a>
   </article></div>`
   )
