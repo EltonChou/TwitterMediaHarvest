@@ -1,7 +1,7 @@
 /**
  * @jest-environment jsdom
  */
-import { makeButtonListener } from './button'
+import { ButtonStatus, makeButtonListener } from './button'
 import { waitFor } from '@testing-library/dom'
 import { runtime } from 'webextension-polyfill'
 
@@ -10,7 +10,12 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-it.each(['disconnected message channel', 'missing response'])(
+const enum RejectReason {
+  Disconnected = 'disconnected message channel',
+  MissingResp = 'missing response',
+}
+
+it.each([RejectReason.Disconnected, RejectReason.MissingResp])(
   'allows another download after a %s',
   async failure => {
     document.body.innerHTML = `
@@ -23,18 +28,18 @@ it.each(['disconnected message channel', 'missing response'])(
     `
     const button = makeButtonListener(document.querySelector('button')!)
     const send = jest.spyOn(runtime, 'sendMessage').mockClear()
-    if (failure === 'disconnected message channel')
+    if (failure === RejectReason.Disconnected)
       send.mockRejectedValueOnce(new Error('The message port closed.'))
     else send.mockResolvedValueOnce(undefined)
     send.mockResolvedValueOnce({ status: 'ok' })
 
     button.click()
-    expect(button).toHaveClass('downloading')
-    await waitFor(() => expect(button).toHaveClass('error'))
-    expect(button).not.toHaveClass('downloading')
+    expect(button).toHaveClass(ButtonStatus.Downloading)
+    await waitFor(() => expect(button).toHaveClass(ButtonStatus.Error))
+    expect(button).not.toHaveClass(ButtonStatus.Downloading)
 
     button.click()
-    await waitFor(() => expect(button).toHaveClass('success'))
+    await waitFor(() => expect(button).toHaveClass(ButtonStatus.Success))
     expect(send).toHaveBeenCalledTimes(2)
   }
 )
