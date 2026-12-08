@@ -11,8 +11,6 @@ import observeElement, { isElementObserved } from './observer'
 import type { IHarvestObserver, ObserverOptions } from './types'
 import { $, $$, elementExists } from 'select-dom'
 
-const getStream = () => $('section div[id^="urt:"] > ul')
-
 const enum Query {
   Root = 'main',
   Stream = 'section ul:has(article)',
@@ -21,6 +19,8 @@ const enum Query {
 
 /** The media tab's grid of tiles. It holds no article, so it isn't a stream. */
 const Grid = '[role="list"]'
+
+const getStream = () => $(Query.Stream)
 
 /**
  * The viewer's own action bar holds the only share button outside the thread
