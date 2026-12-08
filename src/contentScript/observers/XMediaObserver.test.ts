@@ -1,15 +1,12 @@
 /**
  * @jest-environment jsdom
+ * @jest-environment-options {"url": "https://x.com/"}
  */
 import { sleep } from '#helpers/time'
 import makeHarvester from '../core'
 import XMediaObserver from './XMediaObserver'
 
 jest.mock('../core', () => ({ __esModule: true, default: jest.fn() }))
-jest.mock('../utils/checker', () => ({
-  ...jest.requireActual('../utils/checker'),
-  isX: jest.fn(() => true),
-}))
 
 const flush = () => sleep(0)
 

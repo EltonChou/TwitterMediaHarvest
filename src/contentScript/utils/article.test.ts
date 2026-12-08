@@ -1,5 +1,5 @@
 /**
- * @jest-environment jsdom
+ * @jest-environment <rootDir>/jest.environment.ts
  */
 import { TweetInfo } from '#domain/valueObjects/tweetInfo'
 import {
@@ -16,21 +16,18 @@ import {
   parseTweetInfo,
   selectArtcleMode,
 } from './article'
-import { isX } from './checker'
 import { getAllByTestId } from '@testing-library/dom'
 import 'core-js/actual/url/can-parse'
 import * as E from 'fp-ts/Either'
 import * as O from 'fp-ts/Option'
 import { pipe } from 'fp-ts/lib/function'
 
-jest.mock('./checker', () => ({
-  ...jest.requireActual('./checker'),
-  isX: jest.fn(() => false),
-}))
+declare function setJSDOMURL(url: string): void
 
 const setPath = (path: string) => history.replaceState(null, '', path)
+/** X frontend is detected by host (x.com) without a legacy `#react-root`. */
 const setIsX = (value: boolean) =>
-  (isX as jest.MockedFunction<typeof isX>).mockReturnValue(value)
+  setJSDOMURL(value ? 'https://x.com/' : 'http://localhost/')
 
 /** `isArticleInStream` and `isArticleInStatus` read the class count. */
 const classes = (count: number) =>
@@ -331,8 +328,7 @@ describe('media viewer without its action bar', () => {
 })
 
 it('should treat the media viewer bar container as photo mode in X', () => {
-  const mockIsX = isX as jest.MockedFunction<typeof isX>
-  mockIsX.mockReturnValue(true)
+  setIsX(true)
   document.body.innerHTML = `
   <div aria-label="Media Viewer">
     <div id="bar">
@@ -346,7 +342,7 @@ it('should treat the media viewer bar container as photo mode in X', () => {
 
   expect(isArticlePhotoMode(bar)).toBeTrue()
   expect(getLinksFromArticle(bar)).toEqual(['/someone/status/1/analytics'])
-  mockIsX.mockReturnValue(false)
+  setIsX(false)
 })
 
 describe('media viewer thread in legacy frontend', () => {
@@ -420,8 +416,7 @@ it.each([
 })
 
 it('should get links from the analytics link of the article in media viewer thread', () => {
-  const mockIsX = isX as jest.MockedFunction<typeof isX>
-  mockIsX.mockReturnValue(true)
+  setIsX(true)
   document.body.innerHTML = `
   <div aria-label="Media Viewer">
     <div>
@@ -443,7 +438,7 @@ it('should get links from the analytics link of the article in media viewer thre
   if (!article) throw new Error('HTML is wrongly set')
 
   expect(getLinksFromArticle(article)).toEqual(['/someone/status/1/analytics'])
-  mockIsX.mockReturnValue(false)
+  setIsX(false)
 })
 
 it('should keep the video of a tweet quoting a card tweet', () => {
