@@ -4,7 +4,7 @@
   "type": "module",
   "description": "The easiest way to get media from twitter-timeline.",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "dependencies": {
     "@aws-crypto/sha256-browser": "^5.2.0",
