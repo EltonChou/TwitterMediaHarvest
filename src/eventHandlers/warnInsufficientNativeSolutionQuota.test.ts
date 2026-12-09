@@ -43,6 +43,9 @@ describe('warnInsufficientNativeSolutionQuota', () => {
 
   it('should call warnBy when remaining quota > 0', async () => {
     jest.spyOn(mockSolutionQuotaRepo, 'get').mockResolvedValueOnce(mockQuota)
+    const mockSave = jest
+      .spyOn(mockSolutionQuotaRepo, 'save')
+      .mockResolvedValueOnce(undefined)
     const mockWarn = jest
       .spyOn(mockQuota, 'warnBy')
       .mockResolvedValueOnce(undefined)
@@ -53,7 +56,7 @@ describe('warnInsufficientNativeSolutionQuota', () => {
     )(mockEvent, publisher)
 
     expect(mockWarn).toHaveBeenCalled()
-    expect(mockSolutionQuotaRepo.save).toHaveBeenCalledWith(mockQuota)
+    expect(mockSave).toHaveBeenCalledWith(mockQuota)
   })
 
   it('should notify directly when remaining quota is 0', async () => {

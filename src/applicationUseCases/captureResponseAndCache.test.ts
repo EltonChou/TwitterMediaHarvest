@@ -21,12 +21,9 @@ describe('CaptureResponseAndCache', () => {
   let mockSave: jest.SpyInstance
   let mockSaveAll: jest.SpyInstance
 
-  beforeAll(() => {
+  beforeEach(() => {
     mockSave = jest.spyOn(mockCache, 'save')
     mockSaveAll = jest.spyOn(mockCache, 'saveAll')
-  })
-
-  beforeEach(() => {
     useCase = new CaptureResponseAndCache({
       tweetResponseCache: mockCache,
     })

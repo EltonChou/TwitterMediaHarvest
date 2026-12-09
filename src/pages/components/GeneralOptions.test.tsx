@@ -4,6 +4,7 @@
 import PatternToken from '#enums/patternToken'
 import { MockDownloadSettingsRepository } from '#mocks/repositories/downloadSettings'
 import { MockFilenameSettingRepository } from '#mocks/repositories/filenameSetting'
+import { setChromium, setFirefox } from '#utils/test/global'
 import { TokenPanel } from './GeneralOptions'
 import GeneralOptions from './GeneralOptions'
 import {
@@ -146,9 +147,12 @@ describe('unit test for GeneralOptions component', () => {
     unmount()
   })
 
-  describe.each(['chrome', 'firefox'])('test user behavior in %s', browser => {
-    beforeAll(() => {
-      Object.assign(global, { __BROWSER__: browser })
+  describe.each([
+    { browser: 'chrome', setBrowser: setChromium },
+    { browser: 'firefox', setBrowser: setFirefox },
+  ])('test user behavior in $browser', ({ setBrowser }) => {
+    beforeEach(() => {
+      setBrowser()
       jest.spyOn(mockDownloadSettingsRepo, 'get').mockResolvedValue({
         aggressiveMode: false,
         askWhereToSave: false,
@@ -156,9 +160,8 @@ describe('unit test for GeneralOptions component', () => {
       })
     })
 
-    afterAll(() => {
-      Object.assign(global, { __BROWSER__: 'chrome' })
-    })
+    // Restore the jest.setup default.
+    afterEach(setChromium)
 
     it('the form can be submitted or reset', async () => {
       const { container, unmount } = render(
