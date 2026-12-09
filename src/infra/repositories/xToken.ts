@@ -18,13 +18,25 @@ export class XTokenRepo implements ITwitterTokenRepository {
    * - **Firefox**: `cookies.getAll` with `firstPartyDomain: null`, see
    *   {@link getFirefoxCookie}.
    *
+   * A cookie that can't be read is logged with `console.error` and counts as
+   * missing, so callers only check whether the token exists. E.g. Chromium rejects with "No host permissions
+   * for cookies" when the user restricts the extension's site access
+   * (MEDIA-HARVEST-2AN).
+   *
    * @see https://developer.chrome.com/docs/extensions/reference/api/cookies#method-get
    * @see https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/cookies/get
    */
   async getByName(name: string): Promise<TwitterToken | undefined> {
-    const cookie = __FIREFOX__
-      ? await getFirefoxCookie(name)
-      : await cookies.get({ url: X_URL, name: name })
+    const cookie = await (
+      __FIREFOX__
+        ? getFirefoxCookie(name)
+        : cookies.get({ url: X_URL, name: name })
+    ).catch(error => {
+      // Reported through Sentry's console integration.
+      // eslint-disable-next-line no-console
+      console.error(error)
+      return undefined
+    })
 
     return cookie
       ? new TwitterToken({ name: cookie.name, value: cookie.value })

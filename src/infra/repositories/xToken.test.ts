@@ -16,6 +16,21 @@ describe('XTokenRepo.getByName', () => {
 
   beforeEach(() => jest.resetAllMocks())
 
+  describe.each([
+    { browser: 'Chromium', setBrowser: setChromium, method: get },
+    { browser: 'Firefox', setBrowser: setFirefox, method: getAll },
+  ])('in $browser when reading fails', ({ setBrowser, method }) => {
+    beforeEach(setBrowser)
+
+    it('returns no token instead of throwing', async () => {
+      method.mockRejectedValue(
+        new Error('No host permissions for cookies at url: "https://x.com/".')
+      )
+
+      await expect(new XTokenRepo().getByName('ct0')).resolves.toBeUndefined()
+    })
+  })
+
   describe('in Chromium', () => {
     beforeEach(setChromium)
 
