@@ -133,7 +133,12 @@ export class TweetResponseCache implements ITweetCache, IExpirableCache<Tweet> {
       return error as Error
     }
 
-    const errors = await Promise.all(items.map(item => this.save(item)))
+    // A response can repeat a tweet (e.g. quoted and shown in full). Saving
+    // both copies at once races match() then put() on the same entry.
+    const uniqueItems = new Map(items.map(item => [item.id, item])).values()
+    const errors = await Promise.all(
+      Array.from(uniqueItems, item => this.save(item))
+    )
     if (errors.some(error => error))
       return new AggregateError(
         errors.filter(Boolean),
