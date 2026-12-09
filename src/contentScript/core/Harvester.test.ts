@@ -63,6 +63,8 @@ describe.each([
     setPath('/')
   })
 
+  afterEach(() => jest.restoreAllMocks())
+
   it('can make harvest button', () => {
     // makeHarvestButton will calls `runtime.sendMessage` to check button status
     jest

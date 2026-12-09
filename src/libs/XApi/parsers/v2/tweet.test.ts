@@ -70,6 +70,8 @@ const withVisibility = (tweet: XApi.V2.Tweet) => ({
 })
 
 describe('unit test for new-format tweet parser', () => {
+  afterEach(() => jest.restoreAllMocks())
+
   it.each([
     ['UserOriginalsTimeline', 20, 20, 6],
     ['SearchByRawQuery', 21, 21, 19],

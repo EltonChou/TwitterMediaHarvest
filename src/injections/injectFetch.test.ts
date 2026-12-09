@@ -18,10 +18,17 @@ describe('fetch response capturing', () => {
     [CustomEvent<MediaHarvest.MediaResponseDetail>]
   >()
 
+  const realFetch = window.fetch
+
   beforeAll(async () => {
     window.fetch = originalFetch
     await import('./injectFetch')
     document.addEventListener('mh:media-response', listener)
+  })
+
+  afterAll(() => {
+    window.fetch = realFetch
+    document.removeEventListener('mh:media-response', listener)
   })
 
   afterEach(() => jest.resetAllMocks())
