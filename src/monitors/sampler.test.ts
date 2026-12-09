@@ -60,6 +60,7 @@ describe('sampling rules', () => {
     "UnknownError: Failed to execute 'put' on 'Cache': Unexpected internal error.",
     "UnknownError: Failed to execute 'match' on 'Cache': Unexpected internal error.",
     "AbortError: Failed to execute 'put' on 'Cache': Cache.put() was aborted",
+    'Error: Unable to download all specified images.',
   ])('should sample %s', value => {
     expect(sample(makeEvent(value))).toBeNull()
   })

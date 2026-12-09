@@ -27,6 +27,13 @@ export const samplingRules: SamplingRule[] = [
       /Failed to execute '\w+' on 'Cache(?:Storage)?': (?:Unexpected internal error|Cache\.put\(\) was aborted)/,
     rate: 0.1,
   },
+  {
+    // Chromium can't load the notification icon, so the notification isn't
+    // shown; downloads are unaffected (MEDIA-HARVEST-2AA).
+    name: 'Notification icon load failure',
+    pattern: /Unable to download all specified images/,
+    rate: 0.1,
+  },
 ]
 
 interface SampledEvent {
