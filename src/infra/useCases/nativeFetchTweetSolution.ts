@@ -42,6 +42,8 @@ import { FetchTweetError } from '#libs/XApi'
 import type { CommandCache } from '#libs/XApi/commands/types'
 import { isErrorResult, toErrorResult } from '#utils/result'
 
+const FETCH_TWEET_CACHE_NAME = 'fetch-tweet'
+
 export interface InfraProvider {
   solutionQuotaRepo: ISolutionQuotaRepository
   xTokenRepo: ITwitterTokenRepository
@@ -61,11 +63,6 @@ class CacheStorage implements CommandCache {
 
   put(request: Request, response: Response): Promise<void> {
     return this.cache.put(request, response)
-  }
-
-  async clear() {
-    const keys = await this.cache.keys()
-    return Promise.allSettled(keys.map(key => this.cache.delete(key)))
   }
 }
 
@@ -152,25 +149,24 @@ export class NativeFetchTweetSolution implements FetchTweetSolutionWithTransacti
 
   private async getCacheStorage() {
     if (this.cache) return this.cache
-    const cacheStorage = await caches.open('fetch-tweet')
+    const cacheStorage = await caches.open(FETCH_TWEET_CACHE_NAME)
     this.cache = new CacheStorage(cacheStorage)
     return this.cache
   }
 
   /**
+   * Drops the whole cache in one call; the handle is reopened lazily.
+   * Listing entries with `keys()` fails on a large cache with "Operation too
+   * large" (MEDIA-HARVEST-294).
+   *
    * @internal
    * @returns clear is success or not
+   * @throws when the browser fails to delete the cache
    */
   async clearCacheStorage(): Promise<boolean> {
-    const cache = await this.getCacheStorage()
-    const failedresults = (await cache.clear()).filter(
-      result => result.status === 'rejected'
-    )
-
-    // eslint-disable-next-line no-console
-    failedresults.forEach(failedResult => console.error(failedResult.reason))
-
-    return failedresults.length === 0
+    await caches.delete(FETCH_TWEET_CACHE_NAME)
+    this.cache = undefined
+    return true
   }
 
   execCommand(CommandConstructor: FetchCommandConstructor) {

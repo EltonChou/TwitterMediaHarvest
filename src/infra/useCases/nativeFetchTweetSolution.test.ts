@@ -42,6 +42,34 @@ describe('NativeFetchTweetSolution', () => {
     )
   })
 
+  describe('clearCacheStorage', () => {
+    let open: jest.Mock
+    let remove: jest.Mock
+
+    beforeEach(() => {
+      open = jest.fn().mockResolvedValue({ keys: jest.fn() })
+      remove = jest.fn().mockResolvedValue(true)
+      Object.defineProperty(globalThis, 'caches', {
+        value: { open, delete: remove },
+        configurable: true,
+      })
+    })
+
+    it('deletes the whole cache without listing its keys', async () => {
+      await expect(solution.clearCacheStorage()).resolves.toBe(true)
+
+      expect(remove).toHaveBeenCalledWith('fetch-tweet')
+      expect(open).not.toHaveBeenCalled()
+    })
+
+    it('rejects when the cache cannot be deleted', async () => {
+      const error = new Error('Unexpected internal error.')
+      remove.mockRejectedValue(error)
+
+      await expect(solution.clearCacheStorage()).rejects.toBe(error)
+    })
+  })
+
   describe('process', () => {
     it('should return error when no tokens available', async () => {
       jest.spyOn(xTokenRepo, 'getCsrfToken').mockResolvedValue(undefined)
