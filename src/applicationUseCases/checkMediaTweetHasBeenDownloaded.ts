@@ -11,6 +11,13 @@ type CheckMediaTweetHasBeenDownloadedCommand = {
   tweetId: string
 }
 
+/**
+ * Invoked for every rendered tweet, so the invocation metric is sampled to
+ * stay within the Sentry metrics quota. Each sample counts `1 / rate`,
+ * keeping `sum(value)` an estimate of the true total.
+ */
+const INVOKED_METRIC_SAMPLE_RATE = 0.01
+
 export type InfraProvider = {
   downloadHistoryRepo: IDownloadHistoryRepository
 }
@@ -28,8 +35,11 @@ export class CheckMediaTweetHasBeenDownloaded implements AsyncUseCase<
   async process(
     command: CheckMediaTweetHasBeenDownloadedCommand
   ): Promise<boolean> {
-    if (__METRICS__)
-      metrics.count('useCase.checkMediaTweetHasBeenDownloaded.invoked', 1)
+    if (__METRICS__ && Math.random() < INVOKED_METRIC_SAMPLE_RATE)
+      metrics.count(
+        'useCase.checkMediaTweetHasBeenDownloaded.invoked',
+        1 / INVOKED_METRIC_SAMPLE_RATE
+      )
 
     const { value: hasBeenDownloaded, error } =
       await this.infra.downloadHistoryRepo.hasTweetId(command.tweetId)
