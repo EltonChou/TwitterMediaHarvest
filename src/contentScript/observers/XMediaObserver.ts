@@ -5,20 +5,22 @@
  */
 import makeHarvester from '../core'
 import { articleHasMedia, canArticleBeAppended } from '../utils/article'
-import { isAnonymousMode, isStreamLoaded } from '../utils/checker'
+import { isAnonymousMode } from '../utils/checker'
 import { revealGridTiles, revealNsfw } from '../utils/helper'
 import observeElement, { isElementObserved } from './observer'
 import type { IHarvestObserver, ObserverOptions } from './types'
-import { $, $$ } from 'select-dom'
+import { $, $$, elementExists } from 'select-dom'
 
 const enum Query {
   Root = 'main',
-  Stream = 'section div[id^="urt:"] > ul',
+  Stream = 'section ul:has(article)',
   ShareAction = '[data-engagement-action="share"]',
 }
 
-/** Stream item holding the media tab's grid (`role="list"` of tiles). */
-const GridItem = `${Query.Stream} > li`
+/** The media tab's grid of tiles. It holds no article, so it isn't a stream. */
+const Grid = '[role="list"]'
+
+const getStream = () => $(Query.Stream)
 
 /**
  * The viewer's own action bar holds the only share button outside the thread
@@ -43,14 +45,17 @@ const isOwnMutation = (mutations: MutationRecord[]) =>
       )
   )
 
+const isMediaViewerLoaded = () => Boolean(getMediaViewer())
+
 /** Failed media unmounts the viewer's action bar; its thread still shows. */
 const getMediaViewer = () =>
   (
     getMediaViewerShare() ?? $('[data-base-ui-portal] article')
   )?.closest<HTMLElement>('[role="presentation"]')
 
+const isStreamLoaded = () => elementExists(Query.Stream)
 const isStreamObserved = () => {
-  const streamEle = $(Query.Stream)
+  const streamEle = getStream()
   return streamEle ? isElementObserved(streamEle) : false
 }
 
@@ -71,7 +76,7 @@ export default class XMediaObserver implements IHarvestObserver {
 
   observeAll() {
     this.observeHead()
-    this.observeModal()
+    this.observePortal()
     this.observeStream()
   }
 
@@ -89,7 +94,7 @@ export default class XMediaObserver implements IHarvestObserver {
     // media such as videos mounts after its article.
     const rootMutationCallback: MutationCallback = mutations => {
       if (isOwnMutation(mutations)) return
-      if (isStreamLoaded() && !isStreamObserved()) {
+      if ((isStreamLoaded() && !isStreamObserved()) || isMediaViewerLoaded()) {
         this.scheduleInitialize()
         this.observeAll()
         return
@@ -97,16 +102,23 @@ export default class XMediaObserver implements IHarvestObserver {
 
       const articles = new Set<HTMLElement>()
       const grids = new Set<HTMLElement>()
-      for (const { target } of mutations) {
+      for (const { target, addedNodes } of mutations) {
         if (!(target instanceof Element)) continue
         const article = target.closest('article')
         if (article instanceof HTMLElement && canArticleBeAppended(article))
           articles.add(article)
-        // The media grid grows inside its stream item, which the stream observer can't see.
-        const grid = target.closest<HTMLElement>(GridItem)
+        if (!this.options.autoRevealNsfw) continue
+        // Tiles append inside the grid.
+        const grid = target.closest<HTMLElement>(Grid)
         if (grid) grids.add(grid)
+        // A grid mounts with its tiles already inside.
+        for (const node of addedNodes) {
+          if (!(node instanceof HTMLElement)) continue
+          if (node.matches(Grid)) grids.add(node)
+          else $$(Grid, node).forEach(g => grids.add(g))
+        }
       }
-      if (this.options.autoRevealNsfw) grids.forEach(revealGridTiles)
+      grids.forEach(revealGridTiles)
       for (const article of articles) {
         if (this.options.autoRevealNsfw) revealNsfw(article)
         if (articleHasMedia(article)) makeHarvester(article)
@@ -126,7 +138,7 @@ export default class XMediaObserver implements IHarvestObserver {
       if (articleHasMedia(article)) makeHarvester(article)
     }
 
-    if (this.options.autoRevealNsfw) $$(GridItem).forEach(revealGridTiles)
+    if (this.options.autoRevealNsfw) $$(Grid).forEach(revealGridTiles)
   }
 
   observeStream() {
@@ -175,7 +187,7 @@ export default class XMediaObserver implements IHarvestObserver {
    * The media viewer is a portal under `body`, outside `main`. Its thread is
    * virtualized, so articles remount while scrolling.
    */
-  observeModal() {
+  observePortal() {
     // ponytail: rescans all articles, coalesced per frame; scope to the viewer if it shows in profiles.
     const observeViewer = () => {
       const viewer = getMediaViewer()

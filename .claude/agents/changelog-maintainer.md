@@ -51,6 +51,7 @@ Sort each kept change into one of the six Keep a Changelog categories:
 - If no `## [Unreleased]` section exists, create one directly **below** the intro block and **above** the newest dated version.
 - Place each entry under its `### <Category>` subsection, creating the subsection if missing. Keep the category order above.
 - One change per `-` bullet, phrased in plain user language and a tone matching existing entries (see examples below).
+- **Fixed entries name the release that introduced the bug**: append `(introduced in vX.Y.Z)` before the period. Find it by locating the commit that caused the bug (or added the feature that never handled the case) and running `git tag --contains <sha> | sort -V | head -1`. Omit the note if the origin can't be traced. A fix for a bug that never shipped (introduced after the last release) gets no Fixed entry — fold it into the entry of the unreleased change it repairs.
 - Append PR/issue links in markdown when known: `[#325](https://github.com/EltonChou/TwitterMediaHarvest/pull/325)`.
 - Do **not** add a date and do **not** add a compare link for `[Unreleased]`.
 
@@ -83,7 +84,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
-- Fix tweet parsing. [#319](https://github.com/EltonChou/TwitterMediaHarvest/pull/319)
+- Fix tweet parsing (introduced in v4.5.4). [#319](https://github.com/EltonChou/TwitterMediaHarvest/pull/319)
 
 ## [4.5.5] - 2026-06-14
 
@@ -97,6 +98,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - Audience is end users — never document refactors, tests, internal tooling, CI, type-only, or dependency-only changes.
 - Never invent changes; every entry must trace to a real commit or a user-supplied change.
+- Every Fixed entry carries `(introduced in vX.Y.Z)` when the origin is traceable.
 - Use only the six Keep a Changelog categories; never create custom category headers.
 - Never alter the intro block, released version sections, or compare links, and never convert `[Unreleased]` to a dated version.
 - Use `yarn` — not `npm` or `npx`.

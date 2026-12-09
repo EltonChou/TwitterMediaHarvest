@@ -1,9 +1,11 @@
 import { isErrorResult, isSuccessResult } from '#utils/result'
-import { isMediaTweet } from './refinements'
+import { isMediaGridTweet, isMediaTweet } from './refinements'
 import {
+  parseMediaGridTweet,
   parseTweet,
   retrieveTweetFromTweetResult,
   retrieveTweetsFromInstruction,
+  tweetNodesFromInstruction,
   withRetweetedTweet,
 } from './tweet'
 import fs from 'node:fs'
@@ -68,6 +70,8 @@ const withVisibility = (tweet: XApi.V2.Tweet) => ({
 })
 
 describe('unit test for new-format tweet parser', () => {
+  afterEach(() => jest.restoreAllMocks())
+
   it.each([
     ['UserOriginalsTimeline', 20, 20, 6],
     ['SearchByRawQuery', 21, 21, 19],
@@ -196,5 +200,139 @@ describe('unit test for new-format tweet parser', () => {
         retrieveTweetFromTweetResult({ result } as XApi.V2.TweetResult)
       )
     ).toBe(true)
+  })
+})
+
+const makeGridTweet = (
+  overrides: Partial<XApi.V2.MediaGridTweet> = {}
+): XApi.V2.MediaGridTweet => ({
+  __typename: 'Tweet',
+  rest_id: '2072275115983970427',
+  core: {
+    user_results: {
+      result: {
+        __typename: 'User',
+        rest_id: '1',
+        core: { name: 'name', screen_name: 'screen_name' },
+      },
+    },
+  },
+  details: { full_text: 'text https://t.co/x' },
+  media_entities2: [photo],
+  ...overrides,
+})
+
+const gif = {
+  type: 'animated_gif',
+  media_url_https: 'https://pbs.twimg.com/tweet_video_thumb/gif.jpg',
+  video_info: {},
+} as XApi.Media
+
+describe('unit test for MediaGrid tweet parser', () => {
+  it('should read tweet nodes from TimelineAddToModule in UserPhotoTimeline', () => {
+    const nodes = findInstructions(readTestData('UserPhotoTimeline')).flatMap(
+      tweetNodesFromInstruction
+    )
+
+    expect(nodes).toHaveLength(19)
+    expect(nodes.filter(isMediaGridTweet)).toHaveLength(19)
+  })
+
+  it.each([
+    {
+      name: 'TimelineAddEntries with a module',
+      instruction: {
+        __typename: 'TimelineAddEntries',
+        entries: [
+          {
+            entry_id: 'profile-photo-grid-0',
+            sort_index: '0',
+            content: {
+              __typename: 'TimelineTimelineModule',
+              items: [
+                {
+                  entry_id: 'item',
+                  item: {
+                    content: {
+                      __typename: 'TimelineTweet',
+                      tweet_results: { result: makeGridTweet() },
+                    },
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+    {
+      name: 'TimelineAddToModule',
+      instruction: {
+        __typename: 'TimelineAddToModule',
+        module_items: [
+          {
+            entry_id: 'item',
+            item: {
+              content: {
+                __typename: 'TimelineTweet',
+                tweet_results: { result: makeGridTweet() },
+              },
+            },
+          },
+        ],
+      },
+    },
+  ])('should read a MediaGrid tweet node from $name', ({ instruction }) => {
+    expect(tweetNodesFromInstruction(instruction)).toEqual([makeGridTweet()])
+  })
+
+  it('should accept a photo-only MediaGrid tweet', () => {
+    expect(isMediaGridTweet(makeGridTweet())).toBe(true)
+  })
+
+  it.each([
+    { name: 'an animated gif', overrides: { media_entities2: [photo, gif] } },
+    { name: 'no media', overrides: { media_entities2: [] } },
+  ])('should not accept a MediaGrid tweet with $name', ({ overrides }) => {
+    expect(isMediaGridTweet(makeGridTweet(overrides))).toBe(false)
+  })
+
+  it.each([
+    { id: '2072275115983970427', createdAtMs: 1782903863000 },
+    { id: '2118299788349223355', createdAtMs: 1793877000000 },
+    { id: '1008192865715884032', createdAtMs: 1529206885000 },
+  ])(
+    'should derive createdAt $createdAtMs from tweet id $id',
+    ({ id, createdAtMs }) => {
+      const parsed = parseMediaGridTweet(makeGridTweet({ rest_id: id }))
+
+      expect(parsed.mapBy(props => props.createdAt)).toEqual(
+        new Date(createdAtMs)
+      )
+    }
+  )
+
+  it('should extract hashtags from MediaGrid tweet text', () => {
+    const parsed = parseMediaGridTweet(
+      makeGridTweet({ details: { full_text: '#絵 #art https://t.co/x' } })
+    )
+
+    expect(parsed.mapBy(props => props.hashtags)).toEqual(['絵', 'art'])
+  })
+
+  it('should parse a MediaGrid tweet', () => {
+    const parsed = parseMediaGridTweet(makeGridTweet())
+
+    expect(parsed.id).toBe('2072275115983970427')
+    expect(parsed.content).toBe('text https://t.co/x')
+    expect(parsed.mapBy(props => props.hashtags)).toEqual([])
+    expect(parsed.user.mapBy(props => props)).toEqual({
+      userId: '1',
+      displayName: 'name',
+      screenName: 'screen_name',
+      isProtected: false,
+    })
+    expect(parsed.images).toHaveLength(1)
+    expect(parsed.videos).toHaveLength(0)
   })
 })

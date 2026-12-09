@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "gettext-parser": "^9.0.2",
-    "glob": "^14.0.2",
+    "glob": "^14.0.6",
     "schema-utils": "^4.3.3",
     "source-map": "^0.7.6",
     "typescript": "^6.0.2",
@@ -27,7 +27,7 @@
     "@typescript-eslint/eslint-plugin": "^8.58.0",
     "@typescript-eslint/parser": "^8.58.0",
     "@typescript-eslint/typescript-estree": "^8.58.0",
-    "babel-jest": "^30.3.0",
+    "babel-jest": "^30.5.2",
     "eslint": "^10.2.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.5",

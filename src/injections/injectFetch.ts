@@ -55,7 +55,7 @@ XMLHttpRequest.prototype.open = new Proxy(XMLHttpRequest.prototype.open, {
 
 function captureResponse(this: XMLHttpRequest, _ev: ProgressEvent) {
   if (this.status === 200) {
-    const url = URL.parse(this.responseURL)
+    const url = validateUrl(this.responseURL)
     if (!url) return
 
     dispatchMediaResponse({

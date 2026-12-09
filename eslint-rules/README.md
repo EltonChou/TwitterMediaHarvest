@@ -87,3 +87,56 @@ It handles:
 - Equality check: `if (__METRICS__ === true)`
 - Nested metrics calls
 - Multiple independent `__METRICS__` blocks
+
+# ESLint Rule: no-using-in-react-functions
+
+Disallows `using` / `await using` inside React components and hooks. React Compiler
+rewrites those declarations as plain `const`, so the resource is never disposed.
+
+A function counts as a component or hook when it is named `useX` or capitalized
+(declaration or `const X = ...`), or is passed directly to `memo` / `forwardRef`
+(bare or `React.`-qualified). Nested callbacks inside such functions are checked too.
+
+```typescript
+// ✗ Disposal silently dropped after compilation
+function useThing() {
+  return useCallback(async () => {
+    await using stack = new AsyncDisposableStack()
+  }, [])
+}
+
+// ✓ Keep `using` in a module-level function
+async function withAsyncStack<T>(
+  task: (s: AsyncDisposableStack) => Promise<T>
+) {
+  await using stack = new AsyncDisposableStack()
+  return await task(stack)
+}
+```
+
+```bash
+node eslint-rules/no-using-in-react-functions.test.mjs
+```
+
+# ESLint Rule: no-unsupported-api
+
+Disallows built-in APIs that some `.browserslistrc` target does not ship natively,
+using `@mdn/browser-compat-data`. Enabled for `src/injections/`, which runs in the
+page's MAIN world (shared with x.com) and is bundled without polyfills.
+
+Checks globals (`structuredClone`), static members (`URL.parse`) and prototype
+members (`XMLHttpRequest.prototype.open`), including via `window.` / `globalThis.`.
+Shadowed names, type-only references and `typeof` feature checks are ignored.
+Instance calls (`arr.findLast()`) need type information and are not checked.
+
+```typescript
+// ✗ Chrome/Edge 120 lack URL.parse (added in 126)
+const url = URL.parse(href)
+
+// ✓ Supported by every target
+const url = URL.canParse(href) ? new URL(href) : undefined
+```
+
+```bash
+node eslint-rules/no-unsupported-api.test.mjs
+```

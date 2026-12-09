@@ -14,11 +14,17 @@ import {
   retrieveTweetsFromDeviceFollow,
   retrieveTweetsFromInstruction,
 } from '#libs/XApi/parsers/v1/tweet'
-import { isMediaTweet as isMediaTweetV2 } from '#libs/XApi/parsers/v2/refinements'
 import {
+  isMediaGridTweet,
+  isMediaTweet as isMediaTweetV2,
+  isTweet as isTweetV2,
+} from '#libs/XApi/parsers/v2/refinements'
+import {
+  parseMediaGridTweet,
   parseTweet as parseTweetV2,
   retrieveTweetFromTweetResult as retrieveTweetFromTweetResultV2,
   retrieveTweetsFromInstruction as retrieveTweetsFromInstructionV2,
+  tweetNodesFromInstruction,
   withRetweetedTweet,
 } from '#libs/XApi/parsers/v2/tweet'
 import { topicLogger } from '#libs/loggers'
@@ -169,7 +175,8 @@ export class CaptureResponseAndCache implements AsyncUseCase<
 
   protected async processV2TimelineResponse(
     body: string,
-    { path, schema }: V2Timeline
+    { path, schema }: V2Timeline,
+    parse: (instructions: XApi.V2.Instruction[]) => Tweet[] = parseTimelineV2
   ): Promise<UnsafeTask> {
     const { value, error: schemaError } = validateBody(body, schema)
     if (schemaError) return schemaError
@@ -178,10 +185,9 @@ export class CaptureResponseAndCache implements AsyncUseCase<
       (node, key) => node[key] as Record<string, unknown>,
       value
     )
-    const instructions = timeline.instructions as XApi.V2.Instruction[]
 
     return this.cacheTweets(
-      parseMediaTweetsV2(instructions.flatMap(retrieveTweetsFromInstructionV2))
+      parse(timeline.instructions as XApi.V2.Instruction[])
     )
   }
 
@@ -220,7 +226,9 @@ export class CaptureResponseAndCache implements AsyncUseCase<
 
     switch (type) {
       case ResponseType.TweetDetail:
-        error = await this.processTweetDetailResponse(body)
+        error = await this.processV2TimelineResponse(body, tweetDetailV2)
+        if (error instanceof Joi.ValidationError)
+          error = await this.processTweetDetailResponse(body)
         break
 
       // Same endpoint name serves both formats: try the new one first.
@@ -251,8 +259,17 @@ export class CaptureResponseAndCache implements AsyncUseCase<
       case ResponseType.UserRepliesTimeline:
       case ResponseType.UserRepostsTimeline:
       case ResponseType.UserVideoTimeline:
-      case ResponseType.UserPhotoTimeline:
         error = await this.processV2TimelineResponse(body, v2Timelines[type]!)
+        if (error instanceof Joi.ValidationError)
+          error = await this.processUserTimelineResponse(body)
+        break
+
+      case ResponseType.UserPhotoTimeline:
+        error = await this.processV2TimelineResponse(
+          body,
+          v2Timelines[type]!,
+          parsePhotoTimelineV2
+        )
         if (error instanceof Joi.ValidationError)
           error = await this.processUserTimelineResponse(body)
         break
@@ -448,12 +465,20 @@ type V2Timeline = {
 /**
  * New-format timeline whose `instructions` is at `path`.
  * Every level of `path` must exist; extra keys are allowed.
+ * New-format instructions carry `__typename` (legacy ones carry `type`),
+ * which tells the formats apart when they share a path (e.g. TweetDetail).
  */
 const v2Timeline = (...path: string[]): V2Timeline => ({
   path,
   schema: path.reduceRight<Joi.ObjectSchema>(
     (inner, key) => Joi.object({ [key]: inner.required() }).unknown(true),
-    Joi.object({ instructions: Joi.array().required() }).unknown(true)
+    Joi.object({
+      instructions: Joi.array()
+        .items(
+          Joi.object({ __typename: Joi.string().required() }).unknown(true)
+        )
+        .required(),
+    }).unknown(true)
   ),
 })
 
@@ -518,6 +543,11 @@ const v2Timelines: Partial<Record<ResponseType, V2Timeline>> = {
 
 const homeTimelineV2 = v2Timeline('data', 'home_timeline', 'home_timeline_urt')
 
+const tweetDetailV2 = v2Timeline(
+  'data',
+  'threaded_conversation_with_injections_v2'
+)
+
 const restBodyV2Schema: Joi.ObjectSchema<XApi.V2.TweetResultByRestIdBody> =
   Joi.object({
     data: Joi.object({
@@ -568,4 +598,24 @@ function parseMediaTweetsV2(tweets: XApi.V2.Tweet[]) {
     .flatMap(withRetweetedTweet)
     .filter(isMediaTweetV2)
     .map(parseTweetV2)
+}
+
+function parseTimelineV2(instructions: XApi.V2.Instruction[]) {
+  return parseMediaTweetsV2(
+    instructions.flatMap(retrieveTweetsFromInstructionV2)
+  )
+}
+
+/** Photo grid: full tweets parse as usual, trimmed MediaGrid items apart. */
+function parsePhotoTimelineV2(instructions: XApi.V2.Instruction[]) {
+  const nodes = instructions.flatMap(tweetNodesFromInstruction)
+  const tweets = nodes.filter(isTweetV2)
+
+  return [
+    ...parseMediaTweetsV2(tweets),
+    ...nodes
+      .filter(node => !isTweetV2(node))
+      .filter(isMediaGridTweet)
+      .map(parseMediaGridTweet),
+  ]
 }

@@ -13,6 +13,7 @@ import { ResettableQuota } from '#domain/valueObjects/resettableQuota'
 import { TwitterToken } from '#domain/valueObjects/twitterToken'
 import FetchTweetSolutionId from '#enums/FetchTweetSolution'
 import { ApiClient, FetchTweetError } from '#libs/XApi'
+import { stubCacheStorage } from '#mocks/cacheStorage'
 import { MockXTransactionIdCache } from '#mocks/caches/xTransactionIdCache'
 import { MockSolutionQuotaRepository } from '#mocks/repositories/solutionQuota'
 import { MockXTokenRepository } from '#mocks/repositories/xToken'
@@ -44,6 +45,34 @@ describe('NativeFetchTweetSolution', () => {
       },
       { quotaThreshold: 10, reservedQuota: 20 }
     )
+  })
+
+  describe('clearCacheStorage', () => {
+    let open: jest.Mock
+    let remove: jest.Mock
+    let restoreCacheStorage: () => void
+
+    beforeEach(() => {
+      open = jest.fn().mockResolvedValue({ keys: jest.fn() })
+      remove = jest.fn().mockResolvedValue(true)
+      restoreCacheStorage = stubCacheStorage({ open, delete: remove })
+    })
+
+    afterEach(() => restoreCacheStorage())
+
+    it('deletes the whole cache without listing its keys', async () => {
+      await expect(solution.clearCacheStorage()).resolves.toBe(true)
+
+      expect(remove).toHaveBeenCalledWith('fetch-tweet')
+      expect(open).not.toHaveBeenCalled()
+    })
+
+    it('rejects when the cache cannot be deleted', async () => {
+      const error = new Error('Unexpected internal error.')
+      remove.mockRejectedValue(error)
+
+      await expect(solution.clearCacheStorage()).rejects.toBe(error)
+    })
   })
 
   describe('process', () => {

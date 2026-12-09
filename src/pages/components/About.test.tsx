@@ -12,15 +12,10 @@ import React from 'react'
 describe('unit test for About component', () => {
   const clientRepo = new MockClientRepository()
 
-  beforeAll(() => {
+  beforeEach(() => {
     jest
       .spyOn(clientRepo, 'get')
       .mockResolvedValue(toSuccessResult(generateClient()))
-  })
-
-  afterAll(() => {
-    jest.restoreAllMocks()
-    jest.resetAllMocks()
   })
 
   it('can render properly', async () => {

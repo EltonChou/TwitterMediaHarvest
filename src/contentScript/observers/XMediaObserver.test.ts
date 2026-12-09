@@ -1,22 +1,38 @@
 /**
  * @jest-environment jsdom
+ * @jest-environment-options {"url": "https://x.com/"}
  */
 import { sleep } from '#helpers/time'
 import makeHarvester from '../core'
 import XMediaObserver from './XMediaObserver'
+import { waitFor } from '@testing-library/dom'
 
 jest.mock('../core', () => ({ __esModule: true, default: jest.fn() }))
-jest.mock('../utils/checker', () => ({
-  ...jest.requireActual('../utils/checker'),
-  isX: jest.fn(() => true),
-}))
 
+/**
+ * Let pending observer callbacks run. Only for staging separate mutation
+ * batches or asserting nothing happened; use `waitFor` to await an outcome.
+ */
 const flush = () => sleep(0)
+
+/**
+ * Observers mark `<body>` and keep watching it, so swap in a fresh one:
+ * the old observers stay on a detached body that nothing mutates again,
+ * not even jsdom's teardown.
+ */
+afterEach(() => {
+  document.documentElement.replaceChild(
+    document.createElement('body'),
+    document.body
+  )
+  jest.mocked(makeHarvester).mockClear()
+  history.replaceState(null, '', '/')
+})
 
 it('should check an article again when its video mounts later', async () => {
   document.body.innerHTML = `
   <main>
-    <section><div id="urt:videos"><ul>
+    <section><div><ul>
       <li><article>
         <a href="/someone/status/1"><time></time></a>
         <div id="media"></div>
@@ -32,16 +48,18 @@ it('should check an article again when its video mounts later', async () => {
   expect(makeHarvester).not.toHaveBeenCalled()
 
   document.getElementById('media')?.append(document.createElement('video'))
-  await flush()
 
-  expect(makeHarvester).toHaveBeenCalledWith(document.querySelector('article'))
+  await waitFor(() =>
+    expect(makeHarvester).toHaveBeenCalledWith(
+      document.querySelector('article')
+    )
+  )
 })
 
 it('should handle every article in a thread item', async () => {
-  jest.mocked(makeHarvester).mockClear()
   document.body.innerHTML = `
   <main>
-    <section><div id="urt:profile"><ul></ul></div></section>
+    <section><div><ul><li><article /></li></ul></div></section>
   </main>
   `
   const observer = new XMediaObserver()
@@ -58,9 +76,8 @@ it('should handle every article in a thread item', async () => {
     )
     .join('')
   document.querySelector('ul')?.append(item)
-  await flush()
 
-  expect(makeHarvester).toHaveBeenCalledTimes(2)
+  await waitFor(() => expect(makeHarvester).toHaveBeenCalledTimes(2))
 })
 
 const viewerBar = `
@@ -77,22 +94,19 @@ const mountViewerPortal = (content: string) => {
 }
 
 it('should handle the media viewer bar when its thread is collapsed', async () => {
-  jest.mocked(makeHarvester).mockClear()
-  document.body.innerHTML = ''
-  new XMediaObserver().observeModal()
+  new XMediaObserver().observePortal()
 
   mountViewerPortal(viewerBar)
-  await sleep(50)
 
-  expect(makeHarvester).toHaveBeenCalledWith(
-    document.getElementById('viewer-bar')
+  await waitFor(() =>
+    expect(makeHarvester).toHaveBeenCalledWith(
+      document.getElementById('viewer-bar')
+    )
   )
 })
 
 it('should handle the media viewer when its thread mounts after the portal', async () => {
-  jest.mocked(makeHarvester).mockClear()
-  document.body.innerHTML = ''
-  new XMediaObserver().observeModal()
+  new XMediaObserver().observePortal()
 
   // The viewer portal mounts first; the conversation loads later.
   const portal = mountViewerPortal(viewerBar)
@@ -101,21 +115,20 @@ it('should handle the media viewer when its thread mounts after the portal', asy
   portal.firstElementChild!.insertAdjacentHTML(
     'beforeend',
     `
-  <div id="urt:conversation-1"><article>
+  <div><article>
     <a href="/someone/status/1"><time></time></a>
     <a href="/someone/status/1/photo/1"></a>
   </article></div>`
   )
-  await sleep(50)
 
-  expect(makeHarvester).toHaveBeenCalledWith(portal.querySelector('article'))
+  await waitFor(() =>
+    expect(makeHarvester).toHaveBeenCalledWith(portal.querySelector('article'))
+  )
 })
 
 it('should handle the media viewer thread when its media fails to load', async () => {
-  jest.mocked(makeHarvester).mockClear()
-  document.body.innerHTML = ''
   history.pushState(null, '', '/someone/status/1/photo/1')
-  new XMediaObserver().observeModal()
+  new XMediaObserver().observePortal()
 
   // Failed media unmounts the viewer's action bar.
   const portal = mountViewerPortal('<button>Retry</button>')
@@ -124,12 +137,53 @@ it('should handle the media viewer thread when its media fails to load', async (
   portal.firstElementChild!.insertAdjacentHTML(
     'beforeend',
     `
-  <div id="urt:conversation-1"><article>
+  <div><article>
     <a href="/someone/status/1/analytics"></a>
   </article></div>`
   )
-  await sleep(50)
-  history.pushState(null, '', '/')
 
-  expect(makeHarvester).toHaveBeenCalledWith(portal.querySelector('article'))
+  await waitFor(() =>
+    expect(makeHarvester).toHaveBeenCalledWith(portal.querySelector('article'))
+  )
+})
+
+describe('media grid with auto reveal', () => {
+  const tile = `
+    <div role="listitem"><div role="link"><div>
+      <div class="size-full blur-2xl"><img /></div>
+      <div class="bg-black/55">Content warning</div>
+    </div></div></div>`
+  const gridItem = `<li><div><div role="list">${tile}</div></div></li>`
+  const blurs = () => [...document.querySelectorAll<HTMLElement>('.blur-2xl')]
+
+  beforeEach(() => {
+    document.body.innerHTML = `<main><section><div><ul></ul></div></section></main>`
+  })
+
+  it.each([
+    {
+      name: 'a grid item mounting with its tiles',
+      grow: () =>
+        document.querySelector('ul')!.insertAdjacentHTML('beforeend', gridItem),
+    },
+    {
+      name: 'tiles appended to a mounted grid',
+      grow: async () => {
+        document.querySelector('ul')!.innerHTML = gridItem
+        await flush()
+        document
+          .querySelector('[role="list"]')!
+          .insertAdjacentHTML('beforeend', tile)
+      },
+    },
+  ])('should reveal $name', async ({ grow }) => {
+    new XMediaObserver({ autoRevealNsfw: true }).observeRoot()
+
+    await grow()
+
+    await waitFor(() => {
+      expect(blurs().length).toBeGreaterThan(0)
+      blurs().forEach(b => expect(b.style.filter).toBe('none'))
+    })
+  })
 })

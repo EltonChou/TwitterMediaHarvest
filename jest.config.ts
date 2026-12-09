@@ -10,6 +10,7 @@ const jestConfig: JestConfigWithTsJest = {
 
   verbose: false,
   testTimeout: 5000,
+  restoreMocks: true,
   testMatch: [
     '**/__tests__/**/*.[jt]s?(x)',
     '**/?(*.)(spec|test).mjs',

@@ -5,6 +5,7 @@
  */
 import { Tweet } from '#domain/valueObjects/tweet'
 import { TweetMedia } from '#domain/valueObjects/tweetMedia'
+import { stubCacheStorage } from '#mocks/cacheStorage'
 import { generateTweet } from '#utils/test/tweet'
 import { TweetResponseCache } from './tweetResponseCache'
 
@@ -101,6 +102,64 @@ describe('TweetResponseCache.save', () => {
     await expect(cache.save(item)).resolves.toBeUndefined()
 
     expect(await fakeCache.match(request)).not.toBe(stale)
+  })
+})
+
+describe('TweetResponseCache.saveAll', () => {
+  const items = [{ id: '1' }, { id: '2' }, { id: '3' }] as Tweet[]
+  const openError = new Error('Unexpected internal error.')
+  let open: jest.Mock
+  let restoreCacheStorage: () => void
+
+  beforeEach(() => {
+    open = jest.fn()
+    restoreCacheStorage = stubCacheStorage({ open })
+  })
+
+  afterEach(() => restoreCacheStorage())
+
+  it('opens the cache once for the whole batch', async () => {
+    open.mockResolvedValue(new FakeCache())
+    const cache = new TweetResponseCache()
+
+    await expect(cache.saveAll(...items)).resolves.toBeUndefined()
+
+    expect(open).toHaveBeenCalledTimes(1)
+  })
+
+  it('returns the open error once instead of one per tweet', async () => {
+    open.mockRejectedValue(openError)
+    const cache = new TweetResponseCache()
+
+    await expect(cache.saveAll(...items)).resolves.toBe(openError)
+
+    expect(open).toHaveBeenCalledTimes(1)
+  })
+
+  it('saves each tweet once when the batch repeats it', async () => {
+    const fakeCache = new FakeCache()
+    const put = jest.spyOn(fakeCache, 'put')
+    const cache = new TestableTweetResponseCache(fakeCache)
+
+    await expect(
+      cache.saveAll(...items, { id: '1' } as Tweet, { id: '2' } as Tweet)
+    ).resolves.toBeUndefined()
+
+    expect(put.mock.calls.map(([request]) => request.url)).toEqual([
+      'http://mediaharvest.local/tweets/1',
+      'http://mediaharvest.local/tweets/2',
+      'http://mediaharvest.local/tweets/3',
+    ])
+  })
+
+  it('opens the cache again after a failed open', async () => {
+    open.mockRejectedValueOnce(openError).mockResolvedValue(new FakeCache())
+    const cache = new TweetResponseCache()
+
+    await cache.saveAll(...items)
+    await expect(cache.saveAll(...items)).resolves.toBeUndefined()
+
+    expect(open).toHaveBeenCalledTimes(2)
   })
 })
 

@@ -44,7 +44,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4.4.0
         with:
-          node-version: '24.x'
+          node-version: '26.x'
           cache: 'yarn'
           cache-dependency-path: '**/yarn.lock' # Cache all workspaces' yarn.lock
 
@@ -63,6 +63,7 @@ jobs:
       - name: Run Tests
         run: |
           yarn lint
+          yarn test:eslint-rules
           yarn ci:all
           yarn check:all
 
@@ -87,7 +88,7 @@ jobs:
     environment: release
     strategy:
       matrix:
-        node-version: [24.x]
+        node-version: [26.x]
         browser: [chrome, edge, firefox]
     steps:
       - uses: actions/checkout@v4
@@ -205,7 +206,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4.4.0
         with:
-          node-version: '24.x'
+          node-version: '26.x'
 
       - name: Make release name
         id: release-name
@@ -288,7 +289,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24.x'
+          node-version: '26.x'
           cache: 'yarn'
           cache-dependency-path: '**/yarn.lock' # Cache all workspaces' yarn.lock
 

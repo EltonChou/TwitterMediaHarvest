@@ -10,6 +10,7 @@ mocks/
 ├── caches/                # Cache interface doubles
 ├── repositories/          # Domain repository doubles
 ├── useCases/              # Domain use case doubles
+├── cacheStorage.ts        # stubCacheStorage (global `caches`)
 ├── eventPublisher.ts      # MockEventPublisher
 └── storageProxy.ts        # InMemoryStorageProxy
 ```

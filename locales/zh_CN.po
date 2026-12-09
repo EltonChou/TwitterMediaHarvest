@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: twitter-media-harvest (4.5.10)\n"
-"POT-Creation-Date: 2026-11-28 00:41+0800\n"
+"Project-Id-Version: twitter-media-harvest (4.5.13)\n"
+"POT-Creation-Date: 2026-12-10 02:21+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -19,66 +19,66 @@ msgctxt "app"
 msgid "appName"
 msgstr "Media Harvest : X（Twitter）多媒体下载器"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:431
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:452
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "{{count}} conflicted extension(s) detected."
 msgstr "检测到 {{count}} 个冲突的扩展。"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:454
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:475
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid ""
 "A conflict was detected, but the extension causing it could not be "
 "identified."
 msgstr "检测到冲突，但无法确定是哪个扩展导致的。"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:499
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:524
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "All conflicted extensions have been disabled."
 msgstr "所有冲突的扩展已被禁用。"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:399
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:417
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Diagnostic is aborted."
 msgstr "诊断已中止。"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:352
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:366
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Diagnostic is running..."
 msgstr "诊断进行中..."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:481
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:505
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Disabling conflicted extensions..."
 msgstr "正在禁用冲突扩展..."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:507
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:532
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Failed to disable conflicted extensions."
 msgstr "无法禁用冲突扩展。"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:337
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:351
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Failed to list installed extensions."
 msgstr "无法获取已安装的扩展列表。"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:366
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:443
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:384
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:464
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "No conflicted extensions found."
 msgstr "未发现冲突扩展。"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:310
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:324
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Requesting management permission..."
 msgstr "正在请求管理权限..."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:321
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:472
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:335
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:492
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Required permission (management) was not granted."
 msgstr "未授予所需权限（管理）。"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:302
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:316
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Scan completed."
 msgstr "扫描已完成。"
@@ -448,41 +448,41 @@ msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "推文_日期时间"
 
-#: src/pages/components/History.tsx:558
+#: src/pages/components/History.tsx:560
 msgctxt "options:history"
 msgid "Are you sure you want to import this history file?"
 msgstr "确定要导入此历史文件吗？"
 
-#: src/pages/components/History.tsx:540
+#: src/pages/components/History.tsx:542
 msgctxt "options:history"
 msgid ""
 "Cannot access the selected file. Please grant permission to read the file "
 "and try again."
 msgstr "无法读取所选文件。请授权读取权限后重试。"
 
-#: src/pages/components/History.tsx:372
-#: src/pages/components/History.tsx:377
+#: src/pages/components/History.tsx:374
+#: src/pages/components/History.tsx:379
 msgctxt "options:history"
 msgid "Export"
 msgstr "导出"
 
-#: src/pages/components/History.tsx:690
+#: src/pages/components/History.tsx:692
 msgctxt "options:history"
 msgid "Failed to export file."
 msgstr "导出失败。"
 
-#: src/pages/components/History.tsx:571
+#: src/pages/components/History.tsx:573
 msgctxt "options:history"
 msgid "Failed to import file."
 msgstr "导入失败。"
 
-#: src/pages/components/History.tsx:364
-#: src/pages/components/History.tsx:369
+#: src/pages/components/History.tsx:365
+#: src/pages/components/History.tsx:371
 msgctxt "options:history"
 msgid "Import"
 msgstr "导入"
 
-#: src/pages/components/History.tsx:568
+#: src/pages/components/History.tsx:570
 msgctxt "options:history"
 msgid "Invalid format."
 msgstr "格式不正确。"
@@ -502,12 +502,12 @@ msgctxt "options:history"
 msgid "Refresh"
 msgstr "刷新"
 
-#: src/pages/components/History.tsx:576
+#: src/pages/components/History.tsx:578
 msgctxt "options:history"
 msgid "The history file has been imported successfully."
 msgstr "历史记录导入成功。"
 
-#: src/pages/components/History.tsx:425
+#: src/pages/components/History.tsx:427
 msgctxt "options:history:input:placeholder"
 msgid "Username"
 msgstr "用户名"
@@ -528,27 +528,27 @@ msgctxt "options:history:mediaType"
 msgid "Video"
 msgstr "视频"
 
-#: src/pages/components/History.tsx:440
+#: src/pages/components/History.tsx:442
 msgctxt "options:history:mediaType:option"
 msgid "All"
 msgstr "全部"
 
-#: src/pages/components/History.tsx:443
+#: src/pages/components/History.tsx:445
 msgctxt "options:history:mediaType:option"
 msgid "Image"
 msgstr "图片"
 
-#: src/pages/components/History.tsx:449
+#: src/pages/components/History.tsx:451
 msgctxt "options:history:mediaType:option"
 msgid "Mixed"
 msgstr "混合"
 
-#: src/pages/components/History.tsx:446
+#: src/pages/components/History.tsx:448
 msgctxt "options:history:mediaType:option"
 msgid "Video"
 msgstr "视频"
 
-#: src/pages/components/History.tsx:432
+#: src/pages/components/History.tsx:434
 msgctxt "options:history:select"
 msgid "Select media type"
 msgstr "选择媒体类型"

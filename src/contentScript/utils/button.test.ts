@@ -210,4 +210,24 @@ describe('makeButtonListener / buttonClickHandler', () => {
     expect(button.classList).toContain(ButtonStatus.Downloading)
     expect(mockPostMessage).toHaveBeenCalledTimes(1)
   })
+
+  it('sets Error status and allows another download when the port cannot post', () => {
+    const tweetInfo = generateTweetInfo()
+    mockGetTweetInfo.mockReturnValue(toSuccessResult(tweetInfo))
+    mockPostMessage.mockImplementationOnce(() => {
+      throw new Error('Attempting to use a disconnected port object')
+    })
+    const button = makeButton()
+    makeButtonListener(button)
+
+    clickButton(button)
+
+    expect(button.classList).toContain(ButtonStatus.Error)
+    expect(button.classList).not.toContain(ButtonStatus.Downloading)
+
+    clickButton(button)
+
+    expect(button.classList).toContain(ButtonStatus.Downloading)
+    expect(mockPostMessage).toHaveBeenCalledTimes(2)
+  })
 })

@@ -354,6 +354,7 @@ export const ActionBar = (props: HistoryTableActionBarProps) => (
 interface PortableHistoryActionBarProps {
   export: () => Promise<void>
   import: () => Promise<void>
+  isImporting?: boolean
 }
 
 export const PortableHistoryActionBar = (
@@ -364,6 +365,7 @@ export const PortableHistoryActionBar = (
       aria-label={i18n('Import', 'options:history')}
       leftIcon={<Icon boxSize={5} as={FaFileExport} />}
       onClick={props.import}
+      isLoading={props.isImporting}
       data-testid="history-action-import"
     >
       {i18n('Import', 'options:history')}
@@ -770,6 +772,7 @@ const HistoryTable = ({
       </TableContainer>
       <PortableHistoryActionBar
         export={exportHistory}
+        isImporting={downloadHistory.info.isImporting}
         import={
           IS_FILE_PICKER_SUPPORTED
             ? importHistory(downloadHistory.handler.import)

@@ -5,6 +5,8 @@
  */
 import { isProduction } from '#helpers/env'
 import type { InitializationOptions, MontiorUser } from '#monitor'
+import { sample } from './sampler'
+import { scrub } from './scrubber'
 import {
   init as SentryInit,
   captureConsoleIntegration,
@@ -17,10 +19,8 @@ import {
 export const init = (options?: InitializationOptions) => {
   const integrations = [
     captureConsoleIntegration({ levels: ['error'], handled: true }),
+    ...(__LOGGING__ ? [consoleLoggingIntegration({ levels: ['error'] })] : []),
   ]
-
-  if (__LOGGING__)
-    integrations.push(consoleLoggingIntegration({ levels: ['error'] }))
 
   SentryInit({
     dsn: process.env.SENTRY_DSN,
@@ -35,19 +35,20 @@ export const init = (options?: InitializationOptions) => {
       'Download canceled by the user',
       'intermediate value',
     ],
+    beforeSend: event => sample(event) && scrub(event),
+    // console.error also ships as a log when __LOGGING__ is on.
+    beforeSendLog: scrub,
     integrations: integrations,
     transport: makeFetchTransport,
     stackParser: defaultStackParser,
     attachStacktrace: true,
     sendClientReports: true,
-    enableLogs: __LOGGING__,
-    enableMetrics: __METRICS__,
   })
 
   const userProvider = options?.providers?.user
   if (userProvider) {
     userProvider().then(user => {
-      if (user) setSentryUser(user)
+      if (user) setSentryUser({ ...user })
     })
   }
 }

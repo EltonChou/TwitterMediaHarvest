@@ -79,10 +79,14 @@ const buttonClickHandler = (e: MouseEvent) => {
     console.error(error)
     return setButtonStatus(ButtonStatus.Error)(button)
   }
-  getPortManager().postMessage(
-    MessagePortName.ContentScript,
-    new DownloadTweetMediaMessage(tweetInfo.mapBy(props => props))
-  )
+  try {
+    getPortManager().postMessage(
+      MessagePortName.ContentScript,
+      new DownloadTweetMediaMessage(tweetInfo.mapBy(props => props))
+    )
+  } catch {
+    setButtonStatus(ButtonStatus.Error)(button)
+  }
 }
 
 export const initButtonListeners = (): void => {

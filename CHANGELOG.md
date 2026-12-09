@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Fix downloads of tweets that are not cached yet failing on Firefox when First-Party Isolation is enabled.
+- Fix downloads getting stuck without any response when the browser blocks the extension from reading x.com cookies, such as when site access is restricted on Chrome or Edge. The download now fails with a notification instead.
+- Fix the tweet data cache not being cleared on extension update once it grew large, so it no longer keeps growing (introduced in v4.4.2).
+
+### Security
+
+- Remove temporary access credentials from error reports before they are sent.
+
+## [4.5.13] - 2026-12-08
+
+### Fixed
+
+- Fix download buttons not appearing and sensitive media not being revealed after X's latest page update.
+- Fix download button getting stuck loading when the extension fails to respond, so the download can be retried (introduced in v4.3.0). [#404](https://github.com/EltonChou/TwitterMediaHarvest/pull/404)
+
+## [4.5.12] - 2026-11-29
+
+### Added
+
+- Show a loading spinner on the download history Import button while a history file is being imported, and refresh the history table once the import succeeds.
+
+### Fixed
+
+- Fix extensions disabled during the `Conflict Extensions` diagnostic staying disabled after the scan, and the extension management permission not being released (introduced in v4.5.11).
+- Fix tweets in the profile Photos grid not being cached when X sends them in its newer response format, so photo downloads from that page use the cached tweet data (introduced in v4.5.9).
+
+## [4.5.11] - 2026-11-27
+
 ### Added
 
 - Arabic translation, with the options page and popup laid out right-to-left.
@@ -22,6 +52,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Fix download button spacing on the wrong side when X is set to a right-to-left language, such as Arabic or Hebrew.
 - Fix the invalid directory name message showing in Japanese for English users.
 - Fix mistranslations and leftover English in Traditional Chinese, Simplified Chinese, Japanese, German, Thai, Polish, Italian and Spanish.
+- Fix downloads failing for tweets that limit who can reply.
+- Fix tweets on a tweet's own page not being cached, so downloads from that page use the cached tweet data again.
 
 ## [4.5.10] - 2026-11-25
 
@@ -434,6 +466,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Fixed download button color in reply-restricted tweet.
 - Fixed media checking in embed tweet.
 
+[4.5.13]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.12...v4.5.13
+[4.5.12]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.11...v4.5.12
+[4.5.11]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.10...v4.5.11
 [4.5.10]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.9...v4.5.10
 [4.5.9]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.8...v4.5.9
 [4.5.8]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.7...v4.5.8

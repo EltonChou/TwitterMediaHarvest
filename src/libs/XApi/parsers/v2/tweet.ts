@@ -11,9 +11,11 @@ import {
   toErrorResult,
   toSuccessResult,
 } from '#utils/result'
+import { extractHashtags } from '../hashtag'
 import { parseMedias } from '../tweetMedia'
 import {
   isTimelineAddEntries,
+  isTimelineAddToModule,
   isTimelinePinEntry,
   isTimelineTimelineItem,
   isTimelineTimelineModule,
@@ -41,6 +43,36 @@ export const parseTweet = (tweet: XApi.V2.Tweet): Tweet => {
     hashtags: (tweet.details.hashtag_entities ?? []).map(
       hashtag => hashtag.text
     ),
+  })
+}
+
+/** Tweet ids are Snowflakes: the top 41 bits are ms since X's epoch. */
+const X_EPOCH_MS = 1288834974657n
+
+// Floored to the second, like `created_at_ms` from other endpoints.
+const createdAtFromId = (id: string): Date =>
+  new Date(Math.floor(Number((BigInt(id) >> 22n) + X_EPOCH_MS) / 1000) * 1000)
+
+export const parseMediaGridTweet = (tweet: XApi.V2.MediaGridTweet): Tweet => {
+  const media = parseMedias(tweet.media_entities2)
+  const user = tweet.core.user_results.result
+
+  return new Tweet({
+    id: tweet.rest_id,
+    createdAt: createdAtFromId(tweet.rest_id),
+    content: tweet.details.full_text,
+    images: media.images,
+    videos: media.videos,
+    user: new TweetUser({
+      displayName: user.core.name,
+      screenName: user.core.screen_name,
+      // ponytail: privacy is absent from MediaGrid; nothing reads isPrivate
+      // yet. Skip protected grids if that changes.
+      isProtected: false,
+      userId: user.rest_id,
+    }),
+    // MediaGrid has no hashtag_entities.
+    hashtags: extractHashtags(tweet.details.full_text),
   })
 }
 
@@ -91,6 +123,28 @@ export const retrieveTweetsFromEntry = (
       .filter(isTimelineTweet)
       .map(({ tweet_results }) => retrieveTweetFromTweetResult(tweet_results))
   )
+
+/**
+ * Unvalidated tweet nodes from any instruction, TimelineAddToModule included,
+ * for timelines that mix full tweets and MediaGrid items (UserPhotoTimeline).
+ */
+export const tweetNodesFromInstruction = (
+  instruction: XApi.V2.Instruction
+): unknown[] => {
+  const contents = isTimelineAddToModule(instruction)
+    ? instruction.module_items.map(({ item }) => item.content)
+    : isTimelineAddEntries(instruction)
+      ? instruction.entries.flatMap(entry => itemContentsOf(entry.content))
+      : isTimelinePinEntry(instruction)
+        ? itemContentsOf(instruction.entry.content)
+        : []
+
+  return contents
+    .filter(isTimelineTweet)
+    .map(({ tweet_results: { result } }) =>
+      isTweetWithVisibilityResults(result) ? result.tweet : result
+    )
+}
 
 export const retrieveTweetsFromInstruction = (
   instruction: XApi.V2.Instruction
