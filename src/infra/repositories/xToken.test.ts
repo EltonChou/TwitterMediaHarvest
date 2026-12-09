@@ -15,6 +15,8 @@ describe('XTokenRepo.getByName', () => {
   const getAll = jest.mocked(cookies.getAll)
 
   beforeEach(() => jest.resetAllMocks())
+  // setFirefox() overrides build flags globally; restore the jest.setup default.
+  afterEach(setChromium)
 
   describe.each([
     { browser: 'Chromium', setBrowser: setChromium, method: get },

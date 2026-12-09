@@ -5,6 +5,7 @@
  */
 import { Tweet } from '#domain/valueObjects/tweet'
 import { TweetMedia } from '#domain/valueObjects/tweetMedia'
+import { stubCacheStorage } from '#mocks/cacheStorage'
 import { generateTweet } from '#utils/test/tweet'
 import { TweetResponseCache } from './tweetResponseCache'
 
@@ -108,14 +109,14 @@ describe('TweetResponseCache.saveAll', () => {
   const items = [{ id: '1' }, { id: '2' }, { id: '3' }] as Tweet[]
   const openError = new Error('Unexpected internal error.')
   let open: jest.Mock
+  let restoreCacheStorage: () => void
 
   beforeEach(() => {
     open = jest.fn()
-    Object.defineProperty(globalThis, 'caches', {
-      value: { open },
-      configurable: true,
-    })
+    restoreCacheStorage = stubCacheStorage({ open })
   })
+
+  afterEach(() => restoreCacheStorage())
 
   it('opens the cache once for the whole batch', async () => {
     open.mockResolvedValue(new FakeCache())
