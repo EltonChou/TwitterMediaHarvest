@@ -104,6 +104,48 @@ describe('TweetResponseCache.save', () => {
   })
 })
 
+describe('TweetResponseCache.saveAll', () => {
+  const items = [{ id: '1' }, { id: '2' }, { id: '3' }] as Tweet[]
+  const openError = new Error('Unexpected internal error.')
+  let open: jest.Mock
+
+  beforeEach(() => {
+    open = jest.fn()
+    Object.defineProperty(globalThis, 'caches', {
+      value: { open },
+      configurable: true,
+    })
+  })
+
+  it('opens the cache once for the whole batch', async () => {
+    open.mockResolvedValue(new FakeCache())
+    const cache = new TweetResponseCache()
+
+    await expect(cache.saveAll(...items)).resolves.toBeUndefined()
+
+    expect(open).toHaveBeenCalledTimes(1)
+  })
+
+  it('returns the open error once instead of one per tweet', async () => {
+    open.mockRejectedValue(openError)
+    const cache = new TweetResponseCache()
+
+    await expect(cache.saveAll(...items)).resolves.toBe(openError)
+
+    expect(open).toHaveBeenCalledTimes(1)
+  })
+
+  it('opens the cache again after a failed open', async () => {
+    open.mockRejectedValueOnce(openError).mockResolvedValue(new FakeCache())
+    const cache = new TweetResponseCache()
+
+    await cache.saveAll(...items)
+    await expect(cache.saveAll(...items)).resolves.toBeUndefined()
+
+    expect(open).toHaveBeenCalledTimes(2)
+  })
+})
+
 describe('TweetResponseCache.get', () => {
   const request = new Request('http://mediaharvest.local/tweets/1')
   const tweet = generateTweet()

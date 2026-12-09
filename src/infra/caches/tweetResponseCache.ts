@@ -52,11 +52,19 @@ const CACHE_TIME = 86400 as const // 24 hours
 const CACHE_NAME = 'tweet-response' as const
 
 export class TweetResponseCache implements ITweetCache, IExpirableCache<Tweet> {
-  private cache?: Cache
+  private cache?: Promise<Cache>
   constructor() {}
 
-  protected async getCache() {
-    return (this.cache ??= await caches.open(CACHE_NAME))
+  /**
+   * Shares one pending open across concurrent callers, so a broken
+   * CacheStorage fails once per batch. A failed open is forgotten and retried
+   * on the next call.
+   */
+  protected getCache(): Promise<Cache> {
+    return (this.cache ??= caches.open(CACHE_NAME).catch(error => {
+      this.cache = undefined
+      throw error
+    }))
   }
 
   /**
@@ -119,6 +127,12 @@ export class TweetResponseCache implements ITweetCache, IExpirableCache<Tweet> {
 
   async saveAll(...items: Tweet[]): Promise<UnsafeTask> {
     if (items.length === 0) return
+    try {
+      await this.getCache()
+    } catch (error) {
+      return error as Error
+    }
+
     const errors = await Promise.all(items.map(item => this.save(item)))
     if (errors.some(error => error))
       return new AggregateError(
