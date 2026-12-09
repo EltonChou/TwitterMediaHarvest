@@ -5,6 +5,7 @@
  */
 import { isProduction } from '#helpers/env'
 import type { InitializationOptions, MontiorUser } from '#monitor'
+import { scrub } from './scrubber'
 import {
   init as SentryInit,
   captureConsoleIntegration,
@@ -33,6 +34,9 @@ export const init = (options?: InitializationOptions) => {
       'Download canceled by the user',
       'intermediate value',
     ],
+    beforeSend: scrub,
+    // console.error also ships as a log when __LOGGING__ is on.
+    beforeSendLog: scrub,
     integrations: integrations,
     transport: makeFetchTransport,
     stackParser: defaultStackParser,
