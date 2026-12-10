@@ -166,16 +166,14 @@ const App = ({
                 </Content>
               }
             />
-            {__FIREFOX__ ? null : (
-              <Route
-                path={Path.Diagnostics}
-                element={
-                  <Content title={i18n('Diagnostics', 'options:sideMenu')}>
-                    <Diagnostics />
-                  </Content>
-                }
-              />
-            )}
+            <Route
+              path={Path.Diagnostics}
+              element={
+                <Content title={i18n('Diagnostics', 'options:sideMenu')}>
+                  <Diagnostics />
+                </Content>
+              }
+            />
           </Routes>
           <FootBar />
         </Stack>
