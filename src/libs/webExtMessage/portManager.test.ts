@@ -130,6 +130,20 @@ describe('PortManager', () => {
     expect(mockConnect).not.toHaveBeenCalled()
   })
 
+  it('return the error when posting failed instead of throwing error', () => {
+    const port = makeMockPort(MessagePortName.ContentScript)
+    mockConnect.mockReturnValue(port)
+    const error = new Error('Attempting to use a disconnected port object')
+    port.postMessage.mockImplementationOnce(() => {
+      throw error
+    })
+    const manager = new PortManager()
+
+    const first = makeRequest('first')
+    const postError = manager.postMessage(MessagePortName.ContentScript, first)
+    expect(postError).toBe(error)
+  })
+
   describe('dedupable messages', () => {
     beforeEach(() => {
       jest.useFakeTimers()

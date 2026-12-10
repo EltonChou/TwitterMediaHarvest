@@ -66,7 +66,7 @@ export interface IPortManager {
    * reconnects) lazily. Requests are serialized via `toObject()`; responses
    * are posted as-is.
    */
-  postMessage(name: MessagePortName, message: PortPayload): void
+  postMessage(name: MessagePortName, message: PortPayload): UnsafeTask
   /** Returns the live port for the given name, connecting if needed. */
   getPort(name: MessagePortName): Runtime.Port
 }
@@ -87,7 +87,7 @@ export class PortManager implements IPortManager {
     if (entry.port) entry.port.onMessage.addListener(listener)
   }
 
-  postMessage(name: MessagePortName, message: PortPayload): void {
+  postMessage(name: MessagePortName, message: PortPayload): UnsafeTask {
     const entry = this.getEntry(name)
     if (isDedupableMessage(message)) {
       const key = message.dedupeId
@@ -102,7 +102,11 @@ export class PortManager implements IPortManager {
       entry.dedupes.set(key, timer)
     }
     if (__DEV__) this.logTraffic(entry, name, message, 'sent')
-    this.getPort(name).postMessage(serializePortPayload(message))
+    try {
+      this.getPort(name).postMessage(serializePortPayload(message))
+    } catch (error) {
+      return error as Error
+    }
   }
 
   getPort(name: MessagePortName): Runtime.Port {

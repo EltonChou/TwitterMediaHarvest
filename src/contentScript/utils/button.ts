@@ -37,6 +37,11 @@ const setButtonStatus = (status: ButtonStatus) => (button: ButtonElement) => {
   return button
 }
 
+const setButtonError = setButtonStatus(ButtonStatus.Error)
+const setButtonSuccess = setButtonStatus(ButtonStatus.Success)
+const setButtonDownloading = setButtonStatus(ButtonStatus.Downloading)
+const setButtonDownloaded = setButtonStatus(ButtonStatus.Downloaded)
+
 const isDownloadingButton = (button: ButtonElement) =>
   button.classList.contains(ButtonStatus.Downloading)
 
@@ -71,41 +76,36 @@ const buttonClickHandler = (e: MouseEvent) => {
   const button = target.closest<HTMLElement>('.harvester')
   if (!button || isDownloadingButton(button)) return
 
-  setButtonStatus(ButtonStatus.Downloading)(button)
+  setButtonDownloading(button)
   const { value: tweetInfo, error } =
     getTweetInfoFromArticleChildElement(button)
   if (error) {
     // eslint-disable-next-line no-console
     console.error(error)
-    return setButtonStatus(ButtonStatus.Error)(button)
+    return setButtonError(button)
   }
-  try {
-    getPortManager().postMessage(
-      MessagePortName.ContentScript,
-      new DownloadTweetMediaMessage(tweetInfo.mapBy(props => props))
-    )
-  } catch {
-    setButtonStatus(ButtonStatus.Error)(button)
-  }
+
+  const postMsgError = getPortManager().postMessage(
+    MessagePortName.ContentScript,
+    new DownloadTweetMediaMessage(tweetInfo.mapBy(props => props))
+  )
+  if (postMsgError) setButtonError(button)
 }
 
 export const initButtonListeners = (): void => {
   contentScriptBus.addEventListener('mh:download:has-downloaded', ev => {
     const { tweetId } = ev.detail
     for (const button of getButtons(tweetId)) {
-      if (isDownloadingButton(button))
-        setButtonStatus(ButtonStatus.Success)(button)
-      else if (isSuccessButton(button)) continue
-      else setButtonStatus(ButtonStatus.Downloaded)(button)
+      if (isSuccessButton(button)) continue
+
+      if (isDownloadingButton(button)) setButtonSuccess(button)
+      else setButtonDownloaded(button)
     }
   })
 
-  contentScriptBus.addEventListener('mh:download:is-failed', ev => {
-    const { tweetId } = ev.detail
-    for (const button of getButtons(tweetId)) {
-      setButtonStatus(ButtonStatus.Error)(button)
-    }
-  })
+  contentScriptBus.addEventListener('mh:download:is-failed', ev =>
+    getButtons(ev.detail.tweetId).forEach(setButtonError)
+  )
 }
 
 export const makeButtonListener = <T extends ButtonElement>(button: T): T => {

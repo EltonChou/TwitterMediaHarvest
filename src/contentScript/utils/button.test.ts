@@ -214,9 +214,9 @@ describe('makeButtonListener / buttonClickHandler', () => {
   it('sets Error status and allows another download when the port cannot post', () => {
     const tweetInfo = generateTweetInfo()
     mockGetTweetInfo.mockReturnValue(toSuccessResult(tweetInfo))
-    mockPostMessage.mockImplementationOnce(() => {
-      throw new Error('Attempting to use a disconnected port object')
-    })
+    mockPostMessage.mockReturnValueOnce(
+      new Error('Attempting to use a disconnected port object')
+    )
     const button = makeButton()
     makeButtonListener(button)
 
