@@ -190,6 +190,7 @@
     "check:translations": "cross-env ./utils/check-translations.mjs",
     "check:changelog": "cross-env ./utils/check-changelog.mjs",
     "check:flags": "cross-env ./utils/check-flags.mjs",
+    "check:bundle": "cross-env ./utils/check-bundle.mjs",
     "check:all": "yarn check:envfile && yarn locale:extract --check && yarn locale:check && yarn check:changelog && yarn check:translations && yarn check:flags && yarn typecheck",
     "test:e2e": "playwright test",
     "test:e2e:chrome": "playwright test --project=chrome-extension",
