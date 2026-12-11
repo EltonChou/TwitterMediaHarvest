@@ -72,4 +72,17 @@ describe('download IDB migrations', () => {
     expect(await db.get('record', record.id)).toEqual(record)
     db.close()
   })
+
+  it('indexes records saved before version 4 by tweet id', async () => {
+    const record = generateDownloadRecordItem()
+    const v3 = await open(3)
+    await v3.put('record', record)
+    v3.close()
+
+    const db = await open(4)
+    expect(
+      await db.getAllFromIndex('record', 'byTweetId', record.tweetInfo.tweetId)
+    ).toEqual([record])
+    db.close()
+  })
 })

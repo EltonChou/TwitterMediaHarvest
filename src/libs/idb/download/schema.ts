@@ -7,12 +7,15 @@ import type ConflictAction from '#enums/ConflictAction'
 import type MediaType from '#enums/mediaType'
 import type { DBSchema } from 'idb'
 
-export type DownloadDBVersion = 1 | 2 | 3
+export type DownloadDBVersion = 1 | 2 | 3 | 4
 
 export interface DownloadDBSchema extends DBSchema {
   record: {
     key: number
     value: DownloadRecordItem
+    indexes: {
+      byTweetId: string
+    }
   }
   history: {
     key: string

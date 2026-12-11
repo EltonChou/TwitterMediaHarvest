@@ -7,3 +7,4 @@
 import './version1'
 import './version2'
 import './version3'
+import './version4'
