@@ -18,7 +18,7 @@ export interface Migration<Schema extends DBSchema> {
 }
 
 /**
- * Creates a `@migration(version)` class decorator bound to one database
+ * Creates a `@migration(version, name?)` class decorator bound to one database
  * and the `upgrade` handler that runs the registered migrations in order.
  */
 export const createMigrator = <
@@ -27,22 +27,30 @@ export const createMigrator = <
 >(
   dbName: DBName
 ) => {
-  const migrations = new Map<IDBVersion, Migration<Schema>>()
+  const migrations = new Map<
+    IDBVersion,
+    { name: string; instance: Migration<Schema> }
+  >()
 
+  /**
+   * @param name Shown in errors. Defaults to the class name, which is
+   * mangled in production builds.
+   */
   const migration =
-    (version: Version) =>
+    (version: Version, name?: string) =>
     <T extends new () => Migration<Schema>>(Target: T) => {
+      const migrationName = name ?? Target.name
       const existing = migrations.get(version)
       if (existing)
         // ponytail: no file path at runtime; the stack trace points at the
-        // decorated file (via source maps). Class names are mangled in prod.
+        // decorated file (via source maps).
         throw new Error(
           `Duplicate indexedDB migration. database: ${dbName}, version: ${version}, ` +
-            `migration: ${Target.name} conflicts with ${existing.constructor.name}`
+            `migration: ${migrationName} conflicts with ${existing.name}`
         )
 
       registerDB(dbName, version)
-      migrations.set(version, new Target())
+      migrations.set(version, { name: migrationName, instance: new Target() })
     }
 
   const upgrade: Upgrade<Schema> = (
@@ -53,9 +61,8 @@ export const createMigrator = <
     event
   ) => {
     for (const version of versionRange(oldVersion, newVersion)) {
-      migrations
-        .get(version)
-        ?.[Migrate](database, oldVersion, newVersion, transaction, event)
+      const migrate = migrations.get(version)?.instance[Migrate]
+      migrate?.(database, oldVersion, newVersion, transaction, event)
     }
   }
 

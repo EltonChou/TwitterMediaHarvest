@@ -63,14 +63,39 @@ describe('createMigrator', () => {
     expect(getDBversion('test-register' as DBName)).toBe(3)
   })
 
-  it('rejects a duplicate version', () => {
-    const { migration } = setup('test-duplicate')
-    expect(() => {
-      @migration(2)
-      class Dup implements Migration<TestSchema> {
+  it.each([
+    {
+      case: 'given names',
+      firstName: 'first',
+      secondName: 'second',
+      expected: /migration: second conflicts with first/,
+    },
+    {
+      case: 'class names when unnamed',
+      firstName: undefined,
+      secondName: undefined,
+      expected: /migration: Second conflicts with First/,
+    },
+  ])(
+    'rejects a duplicate version, reporting $case',
+    ({ firstName, secondName, expected }) => {
+      const { migration } = createMigrator<TestSchema, number>(
+        `test-duplicate-${firstName}` as DBName
+      )
+
+      @migration(1, firstName)
+      class First implements Migration<TestSchema> {
         [Migrate] = () => {}
       }
-      void Dup
-    }).toThrow(/migration: Dup conflicts with M/)
-  })
+      void First
+
+      expect(() => {
+        @migration(1, secondName)
+        class Second implements Migration<TestSchema> {
+          [Migrate] = () => {}
+        }
+        void Second
+      }).toThrow(expected)
+    }
+  )
 })
