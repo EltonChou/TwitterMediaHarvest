@@ -499,6 +499,8 @@ describe('CaptureResponseAndCache', () => {
     { type: ResponseType.HomeTimeline, mediaTweetCount: 34 },
     { type: ResponseType.TweetResultByRestId, mediaTweetCount: 1 },
     { type: ResponseType.TweetDetail, mediaTweetCount: 1 },
+    // Article tweets carry no tweet media; cover images are not cached.
+    { type: ResponseType.UserArticlesTweets, mediaTweetCount: 0 },
   ])(
     'should cache media tweets from new-format $type response',
     async ({ type, mediaTweetCount }) => {
@@ -541,6 +543,7 @@ describe('CaptureResponseAndCache', () => {
     ResponseType.UserRepliesTimeline,
     ResponseType.UserRepostsTimeline,
     ResponseType.UserVideoTimeline,
+    ResponseType.UserArticlesTweets,
   ])('should cache media tweets from legacy-format %s response', async type => {
     const { instructions } = JSON.parse(
       fs

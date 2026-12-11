@@ -239,7 +239,6 @@ export class CaptureResponseAndCache implements AsyncUseCase<
         break
 
       case ResponseType.UserTweets:
-      case ResponseType.UserArticlesTweets:
       case ResponseType.UserHighlightsTweets:
       case ResponseType.UserTweetsAndReplies:
       case ResponseType.UserMedia:
@@ -259,6 +258,7 @@ export class CaptureResponseAndCache implements AsyncUseCase<
       case ResponseType.UserRepliesTimeline:
       case ResponseType.UserRepostsTimeline:
       case ResponseType.UserVideoTimeline:
+      case ResponseType.UserArticlesTweets:
         error = await this.processV2TimelineResponse(body, v2Timelines[type]!)
         if (error instanceof Joi.ValidationError)
           error = await this.processUserTimelineResponse(body)
@@ -507,6 +507,9 @@ const v2Timelines: Partial<Record<ResponseType, V2Timeline>> = {
   ),
   [ResponseType.UserPhotoTimeline]: profileTimeline(
     'profile_user_photo_timeline'
+  ),
+  [ResponseType.UserArticlesTweets]: profileTimeline(
+    'profile_articles_timeline'
   ),
   [ResponseType.SearchByRawQuery]: v2Timeline(
     'data',
