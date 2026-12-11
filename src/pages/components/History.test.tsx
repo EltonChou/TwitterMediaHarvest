@@ -102,13 +102,18 @@ describe('unit test for HistoryTable components', () => {
   describe('unit test for HistoryTableActionBar component', () => {
     it('can execute actions', async () => {
       const mockRefresh = jest.fn()
+      const mockClear = jest.fn().mockResolvedValue(undefined)
       const user = userEvent.setup()
 
-      const { container, unmount } = render(<ActionBar refresh={mockRefresh} />)
+      const { container, unmount } = render(
+        <ActionBar refresh={mockRefresh} clear={mockClear} />
+      )
 
       await user.click(getByTestId(container, 'table-action-refresh'))
+      await user.click(getByTestId(container, 'table-action-clear'))
 
       expect(mockRefresh).toHaveBeenCalledTimes(1)
+      expect(mockClear).toHaveBeenCalledTimes(1)
 
       unmount()
     })

@@ -516,6 +516,21 @@ msgctxt "options:history"
 msgid "Refresh"
 msgstr "Yenile"
 
+#: src/pages/components/History.tsx:349
+msgctxt "options:history"
+msgid "Clear history"
+msgstr ""
+
+#: src/pages/components/History.tsx:695
+msgctxt "options:history"
+msgid "Are you sure you want to clear all download history?"
+msgstr ""
+
+#: src/pages/components/History.tsx:703
+msgctxt "options:history"
+msgid "Failed to clear history."
+msgstr ""
+
 #: src/pages/components/History.tsx:573
 msgctxt "options:history"
 msgid "The history file has been imported successfully."

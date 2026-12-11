@@ -62,6 +62,7 @@ import {
   BiImage,
   BiLinkExternal,
   BiRefresh,
+  BiTrash,
 } from 'react-icons/bi'
 import { FaFileExport, FaFileImport } from 'react-icons/fa'
 
@@ -333,6 +334,7 @@ export const PageNavigator = (props: PageNavigatorProps) => (
 
 interface HistoryTableActionBarProps {
   refresh: () => void
+  clear: () => Promise<void>
 }
 
 export const ActionBar = (props: HistoryTableActionBarProps) => (
@@ -342,6 +344,12 @@ export const ActionBar = (props: HistoryTableActionBarProps) => (
       icon={<Icon boxSize={5} as={BiRefresh} />}
       onClick={props.refresh}
       data-testid="table-action-refresh"
+    />
+    <IconButton
+      aria-label={i18n('Clear history', 'options:history')}
+      icon={<Icon boxSize={5} as={BiTrash} />}
+      onClick={props.clear}
+      data-testid="table-action-clear"
     />
   </HStack>
 )
@@ -681,6 +689,24 @@ const HistoryTable = ({
     searchFormRef.current?.reset()
   }
 
+  const clearHistory = async () => {
+    const confirmed = confirm(
+      i18n(
+        'Are you sure you want to clear all download history?',
+        'options:history'
+      )
+    )
+    if (!confirmed) return
+
+    const error = await downloadHistory.handler.clear()
+    if (error) {
+      alert(i18n('Failed to clear history.', 'options:history'))
+      return
+    }
+
+    refresh()
+  }
+
   const exportHistory: PortableHistoryActionBarProps['export'] = async () => {
     const { value: fileUrl, error } = await downloadHistory.handler.export()
     if (error) {
@@ -741,7 +767,7 @@ const HistoryTable = ({
             totalPages={downloadHistory.info.totalPages}
             currentPage={downloadHistory.info.currentPage}
           />
-          <ActionBar refresh={refresh} />
+          <ActionBar refresh={refresh} clear={clearHistory} />
         </HStack>
       </HStack>
       <TableContainer
