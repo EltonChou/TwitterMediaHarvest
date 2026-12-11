@@ -3,11 +3,14 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
-import type { IDBMirgration } from '#libs/idb/base'
+import type { Migration, Upgrade } from '#libs/idb/migration'
+import { Migrate } from '#libs/idb/migration'
+import { migration } from '../migrator'
 import type { DownloadDBSchema } from '../schema'
 
-const migrate: IDBMirgration<DownloadDBSchema> = database => {
-  database.createObjectStore('hashtag', { keyPath: 'name' })
+@migration(3)
+export class AddHashtag implements Migration<DownloadDBSchema> {
+  [Migrate]: Upgrade<DownloadDBSchema> = database => {
+    database.createObjectStore('hashtag', { keyPath: 'name' })
+  }
 }
-
-export default migrate

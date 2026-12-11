@@ -1,0 +1,84 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`download IDB migrations schema at version 1 1`] = `
+{
+  "record": {
+    "autoIncrement": false,
+    "indexes": {},
+    "keyPath": "id",
+  },
+}
+`;
+
+exports[`download IDB migrations schema at version 2 1`] = `
+{
+  "history": {
+    "autoIncrement": false,
+    "indexes": {
+      "byDownloadTime": {
+        "keyPath": "downloadTime",
+        "multiEntry": false,
+        "unique": false,
+      },
+      "byTweetTime": {
+        "keyPath": "tweetTime",
+        "multiEntry": false,
+        "unique": false,
+      },
+      "byUserName": {
+        "keyPath": [
+          "displayName",
+          "screenName",
+        ],
+        "multiEntry": false,
+        "unique": false,
+      },
+    },
+    "keyPath": "tweetId",
+  },
+  "record": {
+    "autoIncrement": false,
+    "indexes": {},
+    "keyPath": "id",
+  },
+}
+`;
+
+exports[`download IDB migrations schema at version 3 1`] = `
+{
+  "hashtag": {
+    "autoIncrement": false,
+    "indexes": {},
+    "keyPath": "name",
+  },
+  "history": {
+    "autoIncrement": false,
+    "indexes": {
+      "byDownloadTime": {
+        "keyPath": "downloadTime",
+        "multiEntry": false,
+        "unique": false,
+      },
+      "byTweetTime": {
+        "keyPath": "tweetTime",
+        "multiEntry": false,
+        "unique": false,
+      },
+      "byUserName": {
+        "keyPath": [
+          "displayName",
+          "screenName",
+        ],
+        "multiEntry": false,
+        "unique": false,
+      },
+    },
+    "keyPath": "tweetId",
+  },
+  "record": {
+    "autoIncrement": false,
+    "indexes": {},
+    "keyPath": "id",
+  },
+}
+`;

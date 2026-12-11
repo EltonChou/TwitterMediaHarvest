@@ -3,6 +3,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
+import { type DBName, getDBversion } from './registry'
 import { deleteDB, openDB } from 'idb'
 import type {
   DBSchema,
@@ -24,48 +25,72 @@ interface TransactionCallbacks {
   quotaExceeded?: () => Promise<void> | VoidFunction
 }
 
-export abstract class BaseIDB<Schema extends DBSchema, Version extends number> {
-  abstract readonly databaseName: string
+export type IDBVersion = number
 
-  readonly version: Version
+export abstract class BaseIDB<Schema extends DBSchema> {
+  abstract readonly databaseName: DBName
+
+  protected version: IDBVersion | undefined
   protected callbacks: OpenDBCallbacks<Schema>
   protected transactionCallbacks: TransactionCallbacks
 
-  constructor(version: Version) {
-    this.version = version
+  constructor() {
     this.callbacks = {}
     this.transactionCallbacks = {}
   }
 
+  /** Wraps a callback to log its invocation in development builds. */
+  protected withDevLog<Args extends unknown[], R>(
+    event: string,
+    handler: (...args: Args) => R
+  ): (...args: Args) => R {
+    if (!__DEV__) return handler
+
+    return (...args: Args): R => {
+      console.debug(`[MH:IDB] ${this.databaseName} ${event}`, ...args)
+      return handler(...args)
+    }
+  }
+
   /** @see {@link OpenDBCallbacks} */
-  onUpgrade(handler: OpenDBCallbacks<Schema>['upgrade']) {
-    this.callbacks.upgrade = handler
+  onUpgrade(handler: NonNullable<OpenDBCallbacks<Schema>['upgrade']>) {
+    this.callbacks.upgrade = this.withDevLog('upgrade', handler)
     return this
   }
 
   /** @see {@link OpenDBCallbacks} */
-  onBlocked(handler: OpenDBCallbacks<Schema>['blocked']) {
-    this.callbacks.blocked = handler
+  onBlocked(handler: NonNullable<OpenDBCallbacks<Schema>['blocked']>) {
+    this.callbacks.blocked = this.withDevLog('blocked', handler)
     return this
   }
 
   /** @see {@link OpenDBCallbacks} */
-  onBlocking(handler: OpenDBCallbacks<Schema>['blocking']) {
-    this.callbacks.blocking = handler
+  onBlocking(handler: NonNullable<OpenDBCallbacks<Schema>['blocking']>) {
+    this.callbacks.blocking = this.withDevLog('blocking', handler)
     return this
   }
 
   /** @see {@link OpenDBCallbacks} */
-  onTerminated(handler: OpenDBCallbacks<Schema>['terminated']) {
-    this.callbacks.terminated = handler
+  onTerminated(handler: NonNullable<OpenDBCallbacks<Schema>['terminated']>) {
+    this.callbacks.terminated = this.withDevLog('terminated', handler)
     return this
   }
 
   onQuotaExceeded(handler: () => Promise<void> | VoidFunction) {
-    this.transactionCallbacks.quotaExceeded = handler
+    this.transactionCallbacks.quotaExceeded = this.withDevLog(
+      'quotaExceeded',
+      handler
+    )
   }
 
   async connect() {
+    if (this.version === undefined) {
+      const version = getDBversion(this.databaseName)
+      if (version === undefined)
+        throw new Error(`Cannot find specified database: ${this.databaseName}`)
+      this.version = version
+    }
+
     return await openDB<Schema>(this.databaseName, this.version, this.callbacks)
   }
 
@@ -136,17 +161,15 @@ export const isSupportedIDB = () => {
   )
 }
 
-export type IDBMirgration<SchemaType> = OpenDBCallbacks<SchemaType>['upgrade']
-
-export function* versionRange<Version extends number>(
-  oldVersion: number,
-  newVersion: number | null
+export function* versionRange(
+  oldVersion: IDBVersion,
+  newVersion: IDBVersion | null
 ) {
   if (newVersion !== null) {
     for (let i = oldVersion + 1; i <= newVersion; i++) {
-      yield i as Version
+      yield i
     }
   } else {
-    yield oldVersion as Version
+    yield oldVersion
   }
 }

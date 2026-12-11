@@ -26,6 +26,7 @@
     "types": ["@types/wicg-file-system-access", "@types/chrome"],
     "ignoreDeprecations": "6.0",
     "forceConsistentCasingInFileNames": true,
+    "experimentalDecorators": true,
     "paths": {
       "#domain/*": ["./src/domain/*"],
       "#helpers/*": ["./src/helpers/*"],
