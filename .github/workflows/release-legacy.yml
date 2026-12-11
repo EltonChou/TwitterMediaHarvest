@@ -366,13 +366,20 @@ jobs:
           asset_name: ${{ env.XPI_NAME }}
           release_id: ${{ needs.github_release.outputs.release-id }}
 
+      - name: Read Firefox min version from manifest
+        id: gecko-min
+        run: |
+          version=$(node -p "require(require('path').resolve(process.argv[1])).browser_specific_settings.gecko.strict_min_version" \
+            "${{ steps.artifact.outputs.download-path }}/build/firefox-signed/manifest.json")
+          echo "version=$version" >> $GITHUB_OUTPUT
+
       - name: Create Gecko Release
         uses: ./.github/actions/create-gecko-release
         with:
           id: ${{ vars.FF_ADDON_ID_SELF_SIGN }}
           version: ${{ needs.generate_artifact.outputs.semantic-version }}
           url: ${{ steps.upload-xpi.outputs.browser_download_url }}
-          min-browser-version: '111.0' # TODO: This should be parsed from browserlist config
+          min-browser-version: ${{ steps.gecko-min.outputs.version }}
           endpoint: ${{ secrets.GECKO_RELEASE_ENDPOINT }}
           api-key: ${{ secrets.RELEASE_API_KEY }}
 

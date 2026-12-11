@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [4.5.14] - 2026-12-10
 
 ### Fixed
 
@@ -466,6 +466,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Fixed download button color in reply-restricted tweet.
 - Fixed media checking in embed tweet.
 
+[4.5.14]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.13...v4.5.14
 [4.5.13]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.12...v4.5.13
 [4.5.12]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.11...v4.5.12
 [4.5.11]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.10...v4.5.11

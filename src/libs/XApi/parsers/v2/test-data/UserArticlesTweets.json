@@ -1,0 +1,299 @@
+{
+  "data": {
+    "user_result_by_screen_name": {
+      "id": "VXNlclJlc3VsdHM6OTc3NjY0NzM4MTk1NjgxMjgx",
+      "result": {
+        "__typename": "User",
+        "id": "VXNlcjo5Nzc2NjQ3MzgxOTU2ODEyODE=",
+        "profile_articles_timeline": {
+          "id": "VGltZWxpbmU6CgCYDZFc5kWUMAEA",
+          "timeline": {
+            "id": "ArticlesProduct-Timeline",
+            "instructions": [
+              {
+                "__typename": "TimelineAddEntries",
+                "entries": [
+                  {
+                    "content": {
+                      "__typename": "TimelineTimelineItem",
+                      "content": {
+                        "__isTimelineTimelineItemContent": "TimelineTweet",
+                        "__typename": "TimelineTweet",
+                        "display_type": "Tweet",
+                        "tweet_results": {
+                          "id": "VHdlZXRSZXN1bHRzOjIwMzA1ODkxNjEzNTU1MTQwMjE=",
+                          "rest_id": "2030589161355514021",
+                          "result": {
+                            "__isTweetResult": "Tweet",
+                            "__typename": "Tweet",
+                            "article": {
+                              "__typename": "ArticleEntityData",
+                              "article_results": {
+                                "id": "QXJ0aWNsZUVudGl0eVJlc3VsdHM6MjAzMDU4Mzc1NTUzNTI2NTc5Mg==",
+                                "result": {
+                                  "__isArticleResult": "ArticleEntity",
+                                  "__typename": "ArticleEntity",
+                                  "cover_media_results": {
+                                    "id": "QXBpTWVkaWFSZXN1bHRzOgwABQoAARwuFYjWW5AACgACDZFc5kWUMAEAAA==",
+                                    "result": {
+                                      "__typename": "ApiMedia",
+                                      "id": "QXBpTWVkaWE6DAAFCgABHC4ViNZbkAAKAAINkVzmRZQwAQAA",
+                                      "media_info": {
+                                        "__typename": "ApiImage",
+                                        "color_info": {
+                                          "palette": [
+                                            {
+                                              "percentage": 73.61,
+                                              "rgb": {
+                                                "blue": 0,
+                                                "green": 0,
+                                                "red": 0
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        "original_img_height": 472,
+                                        "original_img_url": "https://pbs.twimg.com/media/HC4ViNZbkAAvfyY.jpg",
+                                        "original_img_width": 1179
+                                      }
+                                    }
+                                  },
+                                  "id": "QXJ0aWNsZUVudGl0eToyMDMwNTgzNzU1NTM1MjY1Nzky",
+                                  "media_entities_results": [],
+                                  "preview_text": "Favourite clips from different shows sponsored by Yeet over the last few weeks!",
+                                  "rest_id": "2030583755535265792",
+                                  "title": "Yeet Clip Highlights"
+                                }
+                              }
+                            },
+                            "card": {
+                              "__typename": "Card",
+                              "id": "Q2FyZDpodHRwczovL3QuY28vcnNnem8yNnRaUA=="
+                            },
+                            "cashtag_attachments": [],
+                            "conversation_muted": false,
+                            "core": {
+                              "user_results": {
+                                "id": "VXNlclJlc3VsdHM6OTc3NjY0NzM4MTk1NjgxMjgx",
+                                "result": {
+                                  "__typename": "User",
+                                  "avatar": {
+                                    "image_url": "https://pbs.twimg.com/profile_images/1992553422940463104/Q4Zii8ip_normal.jpg"
+                                  },
+                                  "core": {
+                                    "name": "Jack",
+                                    "screen_name": "Jackkk"
+                                  },
+                                  "id": "VXNlcjo5Nzc2NjQ3MzgxOTU2ODEyODE=",
+                                  "privacy": { "protected": false },
+                                  "rest_id": "977664738195681281",
+                                  "verification": { "is_blue_verified": true }
+                                }
+                              }
+                            },
+                            "counts": {
+                              "bookmark_count": 4,
+                              "favorite_count": 50,
+                              "quote_count": 0,
+                              "reply_count": 6,
+                              "retweet_count": 4
+                            },
+                            "details": {
+                              "cashtag_entities": [],
+                              "created_at_ms": 1772965157000,
+                              "display_text_range": [0, 23],
+                              "full_text": "https://t.co/rsgzo26tZP",
+                              "hashtag_entities": [],
+                              "smarttags": []
+                            },
+                            "id": "VHdlZXQ6MjAzMDU4OTE2MTM1NTUxNDAyMQ==",
+                            "legacy": {
+                              "conversation_id_str": "2030589161355514021",
+                              "entities": {
+                                "urls": [
+                                  {
+                                    "expanded_url": "http://x.com/i/article/2030583755535265792"
+                                  }
+                                ]
+                              },
+                              "lang": "zxx",
+                              "possibly_sensitive": false
+                            },
+                            "media_entities2": [],
+                            "mention_entities": [],
+                            "rest_id": "2030589161355514021",
+                            "url_entities": [
+                              {
+                                "__typename": "UrlsEntity",
+                                "display_url": "x.com/i/article/2030…",
+                                "expanded_url": "http://x.com/i/article/2030583755535265792",
+                                "indices": [0, 23],
+                                "url": "https://t.co/rsgzo26tZP"
+                              }
+                            ],
+                            "views": { "count": "4338" }
+                          }
+                        }
+                      }
+                    },
+                    "entry_id": "tweet-2030589161355514021",
+                    "sort_index": "2131369207827267584"
+                  },
+                  {
+                    "content": {
+                      "__typename": "TimelineTimelineItem",
+                      "content": {
+                        "__isTimelineTimelineItemContent": "TimelineTweet",
+                        "__typename": "TimelineTweet",
+                        "display_type": "Tweet",
+                        "tweet_results": {
+                          "id": "VHdlZXRSZXN1bHRzOjE5NzcyNzA3OTA4MjAzODA3MDU=",
+                          "rest_id": "1977270790820380705",
+                          "result": {
+                            "__isTweetResult": "Tweet",
+                            "__typename": "Tweet",
+                            "article": {
+                              "__typename": "ArticleEntityData",
+                              "article_results": {
+                                "id": "QXJ0aWNsZUVudGl0eVJlc3VsdHM6MTk3NzIwNTMxMTYxMTMyMjM2OA==",
+                                "result": {
+                                  "__isArticleResult": "ArticleEntity",
+                                  "__typename": "ArticleEntity",
+                                  "cover_media_results": {
+                                    "id": "QXBpTWVkaWFSZXN1bHRzOgwABQoAARtwrSS328AACgACDZFc5kWUMAEAAA==",
+                                    "result": {
+                                      "__typename": "ApiMedia",
+                                      "id": "QXBpTWVkaWE6DAAFCgABG3CtJLfbwAAKAAINkVzmRZQwAQAA",
+                                      "media_info": {
+                                        "__typename": "ApiImage",
+                                        "color_info": {
+                                          "palette": [
+                                            {
+                                              "percentage": 45.07,
+                                              "rgb": {
+                                                "blue": 133,
+                                                "green": 141,
+                                                "red": 144
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        "original_img_height": 349,
+                                        "original_img_url": "https://pbs.twimg.com/media/G3CtJLfbwAAFVOF.jpg",
+                                        "original_img_width": 872
+                                      }
+                                    }
+                                  },
+                                  "id": "QXJ0aWNsZUVudGl0eToxOTc3MjA1MzExNjExMzIyMzY4",
+                                  "media_entities_results": [
+                                    {
+                                      "__typename": "ApiMediaResults",
+                                      "id": "QXBpTWVkaWFSZXN1bHRzOgwABQoAARtwdRFnWqAACgACDZFc5kWUMAEAAA=="
+                                    }
+                                  ],
+                                  "preview_text": "Friday was a huge milestone for Counterparty with Threadguy interviewing CZ",
+                                  "rest_id": "1977205311611322368",
+                                  "title": "Threadguy X CZ Interview Highlights"
+                                }
+                              }
+                            },
+                            "card": {
+                              "__typename": "Card",
+                              "id": "Q2FyZDpodHRwczovL3QuY28vc0t0eFNndVg0WQ=="
+                            },
+                            "cashtag_attachments": [],
+                            "conversation_muted": false,
+                            "core": {
+                              "user_results": {
+                                "id": "VXNlclJlc3VsdHM6OTc3NjY0NzM4MTk1NjgxMjgx",
+                                "result": {
+                                  "__typename": "User",
+                                  "avatar": {
+                                    "image_url": "https://pbs.twimg.com/profile_images/1992553422940463104/Q4Zii8ip_normal.jpg"
+                                  },
+                                  "core": {
+                                    "name": "Jack",
+                                    "screen_name": "Jackkk"
+                                  },
+                                  "id": "VXNlcjo5Nzc2NjQ3MzgxOTU2ODEyODE=",
+                                  "privacy": { "protected": false },
+                                  "rest_id": "977664738195681281",
+                                  "verification": { "is_blue_verified": true }
+                                }
+                              }
+                            },
+                            "counts": {
+                              "bookmark_count": 11,
+                              "favorite_count": 74,
+                              "quote_count": 3,
+                              "reply_count": 16,
+                              "retweet_count": 6
+                            },
+                            "details": {
+                              "cashtag_entities": [],
+                              "created_at_ms": 1760253067000,
+                              "display_text_range": [0, 23],
+                              "full_text": "https://t.co/sKtxSguX4Y",
+                              "hashtag_entities": [],
+                              "smarttags": []
+                            },
+                            "id": "VHdlZXQ6MTk3NzI3MDc5MDgyMDM4MDcwNQ==",
+                            "legacy": {
+                              "conversation_id_str": "1977270790820380705",
+                              "entities": {
+                                "urls": [
+                                  {
+                                    "expanded_url": "http://x.com/i/article/1977205311611322368"
+                                  }
+                                ]
+                              },
+                              "lang": "zxx",
+                              "possibly_sensitive": false
+                            },
+                            "media_entities2": [],
+                            "mention_entities": [],
+                            "rest_id": "1977270790820380705",
+                            "url_entities": [
+                              {
+                                "__typename": "UrlsEntity",
+                                "display_url": "x.com/i/article/1977…",
+                                "expanded_url": "http://x.com/i/article/1977205311611322368",
+                                "indices": [0, 23],
+                                "url": "https://t.co/sKtxSguX4Y"
+                              }
+                            ],
+                            "views": { "count": "12451" }
+                          }
+                        }
+                      }
+                    },
+                    "entry_id": "tweet-1977270790820380705",
+                    "sort_index": "2131369207827267578"
+                  },
+                  {
+                    "content": {
+                      "__typename": "TimelineTimelineCursor",
+                      "cursor_type": "Top",
+                      "value": "DAAJAAA"
+                    },
+                    "entry_id": "cursor-top-2131369207827267585",
+                    "sort_index": "2131369207827267585"
+                  },
+                  {
+                    "content": {
+                      "__typename": "TimelineTimelineCursor",
+                      "cursor_type": "Bottom",
+                      "value": "DAABCgABHZQlAIW___IKAAIZiWf97mPVYwgAAwAAAAIAAA"
+                    },
+                    "entry_id": "cursor-bottom-2131369207827267572",
+                    "sort_index": "2131369207827267572"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

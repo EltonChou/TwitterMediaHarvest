@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: twitter-media-harvest (4.5.13)\n"
-"POT-Creation-Date: 2026-12-10 02:21+0800\n"
+"Project-Id-Version: twitter-media-harvest (4.5.14)\n"
+"POT-Creation-Date: 2026-12-10 17:05+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -195,32 +195,32 @@ msgctxt "notification:tweetFetch"
 msgid "Your login session might be expired, please refresh the session."
 msgstr "你的登录会话可能已过期，请刷新页面。"
 
-#: src/pages/components/About.tsx:85
+#: src/pages/components/About.tsx:84
 msgctxt "options:about"
 msgid "Changelog"
 msgstr "更新日志"
 
-#: src/pages/components/About.tsx:138
+#: src/pages/components/About.tsx:137
 msgctxt "options:about"
 msgid "Clean Cache"
 msgstr "清除缓存"
 
-#: src/pages/components/About.tsx:73
+#: src/pages/components/About.tsx:72
 msgctxt "options:about"
 msgid "Official website"
 msgstr "官方网站"
 
-#: src/pages/components/About.tsx:77
+#: src/pages/components/About.tsx:76
 msgctxt "options:about"
 msgid "Privacy policy"
 msgstr "隐私政策"
 
-#: src/pages/components/About.tsx:81
+#: src/pages/components/About.tsx:80
 msgctxt "options:about"
 msgid "Report issues"
 msgstr "报告问题"
 
-#: src/pages/components/About.tsx:43
+#: src/pages/components/About.tsx:42
 msgctxt "options:about"
 msgid "Version"
 msgstr "版本"
@@ -448,137 +448,137 @@ msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "推文_日期时间"
 
-#: src/pages/components/History.tsx:560
+#: src/pages/components/History.tsx:555
 msgctxt "options:history"
 msgid "Are you sure you want to import this history file?"
 msgstr "确定要导入此历史文件吗？"
 
-#: src/pages/components/History.tsx:542
+#: src/pages/components/History.tsx:537
 msgctxt "options:history"
 msgid ""
 "Cannot access the selected file. Please grant permission to read the file "
 "and try again."
 msgstr "无法读取所选文件。请授权读取权限后重试。"
 
+#: src/pages/components/History.tsx:369
 #: src/pages/components/History.tsx:374
-#: src/pages/components/History.tsx:379
 msgctxt "options:history"
 msgid "Export"
 msgstr "导出"
 
-#: src/pages/components/History.tsx:692
+#: src/pages/components/History.tsx:687
 msgctxt "options:history"
 msgid "Failed to export file."
 msgstr "导出失败。"
 
-#: src/pages/components/History.tsx:573
+#: src/pages/components/History.tsx:568
 msgctxt "options:history"
 msgid "Failed to import file."
 msgstr "导入失败。"
 
-#: src/pages/components/History.tsx:365
-#: src/pages/components/History.tsx:371
+#: src/pages/components/History.tsx:360
+#: src/pages/components/History.tsx:366
 msgctxt "options:history"
 msgid "Import"
 msgstr "导入"
 
-#: src/pages/components/History.tsx:570
+#: src/pages/components/History.tsx:565
 msgctxt "options:history"
 msgid "Invalid format."
 msgstr "格式不正确。"
 
-#: src/pages/components/History.tsx:324
+#: src/pages/components/History.tsx:319
 msgctxt "options:history"
 msgid "Next page"
 msgstr "下一页"
 
-#: src/pages/components/History.tsx:308
+#: src/pages/components/History.tsx:303
 msgctxt "options:history"
 msgid "Previous page"
 msgstr "上一页"
 
-#: src/pages/components/History.tsx:346
+#: src/pages/components/History.tsx:341
 msgctxt "options:history"
 msgid "Refresh"
 msgstr "刷新"
 
-#: src/pages/components/History.tsx:578
+#: src/pages/components/History.tsx:573
 msgctxt "options:history"
 msgid "The history file has been imported successfully."
 msgstr "历史记录导入成功。"
 
-#: src/pages/components/History.tsx:427
+#: src/pages/components/History.tsx:422
 msgctxt "options:history:input:placeholder"
 msgid "Username"
 msgstr "用户名"
 
-#: src/pages/components/History.tsx:159
+#: src/pages/components/History.tsx:154
 msgctxt "options:history:mediaType"
 msgid "Image"
 msgstr "图片"
 
-#: src/pages/components/History.tsx:165
-#: src/pages/components/History.tsx:168
+#: src/pages/components/History.tsx:160
+#: src/pages/components/History.tsx:163
 msgctxt "options:history:mediaType"
 msgid "Mixed"
 msgstr "混合"
 
-#: src/pages/components/History.tsx:162
+#: src/pages/components/History.tsx:157
 msgctxt "options:history:mediaType"
 msgid "Video"
 msgstr "视频"
 
-#: src/pages/components/History.tsx:442
+#: src/pages/components/History.tsx:437
 msgctxt "options:history:mediaType:option"
 msgid "All"
 msgstr "全部"
 
-#: src/pages/components/History.tsx:445
+#: src/pages/components/History.tsx:440
 msgctxt "options:history:mediaType:option"
 msgid "Image"
 msgstr "图片"
 
-#: src/pages/components/History.tsx:451
+#: src/pages/components/History.tsx:446
 msgctxt "options:history:mediaType:option"
 msgid "Mixed"
 msgstr "混合"
 
-#: src/pages/components/History.tsx:448
+#: src/pages/components/History.tsx:443
 msgctxt "options:history:mediaType:option"
 msgid "Video"
 msgstr "视频"
 
-#: src/pages/components/History.tsx:434
+#: src/pages/components/History.tsx:429
 msgctxt "options:history:select"
 msgid "Select media type"
 msgstr "选择媒体类型"
 
-#: src/pages/components/History.tsx:232
+#: src/pages/components/History.tsx:227
 msgctxt "options:history:table:head"
 msgid "actions"
 msgstr "操作"
 
-#: src/pages/components/History.tsx:231
+#: src/pages/components/History.tsx:226
 msgctxt "options:history:table:head"
 msgid "download time"
 msgstr "下载时间"
 
-#: src/pages/components/History.tsx:230
+#: src/pages/components/History.tsx:225
 msgctxt "options:history:table:head"
 msgid "post time"
 msgstr "发布时间"
 
-#: src/pages/components/History.tsx:227
+#: src/pages/components/History.tsx:222
 msgctxt "options:history:table:head"
 msgid "thumbnail"
 msgstr "缩略图"
 
-#: src/pages/components/History.tsx:229
+#: src/pages/components/History.tsx:224
 msgctxt "options:history:table:head"
 msgid "type"
 msgstr "类型"
 
-#: src/pages/components/History.tsx:228
+#: src/pages/components/History.tsx:223
 msgctxt "options:history:table:head"
 msgid "user"
 msgstr "用户"
@@ -621,7 +621,7 @@ msgctxt "options:sideMenu"
 msgid "About"
 msgstr "关于"
 
-#: src/pages/app/Options.tsx:173
+#: src/pages/app/Options.tsx:172
 #: src/pages/components/SideMenu.tsx:80
 msgctxt "options:sideMenu"
 msgid "Diagnostics"

@@ -26,7 +26,7 @@ export const init = (options?: InitializationOptions) => {
     dsn: process.env.SENTRY_DSN,
     skipBrowserExtensionCheck: true,
     debug: !isProduction,
-    tracesSampleRate: isProduction ? 0.3 : 0.8,
+    tracesSampleRate: isProduction ? 0.5 : 0.8,
     environment: process.env.NODE_ENV,
     release: __RELEASE_NAME__,
     ignoreErrors: [
@@ -34,6 +34,7 @@ export const init = (options?: InitializationOptions) => {
       'network error',
       'Download canceled by the user',
       'intermediate value',
+      'The browser is shutting down',
     ],
     beforeSend: event => sample(event) && scrub(event),
     // console.error also ships as a log when __LOGGING__ is on.

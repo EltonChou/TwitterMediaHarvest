@@ -108,3 +108,5 @@ jobs:
           elif [ "${{ matrix.browser }}" = "firefox" ]; then
             yarn build:firefox:all:self-sign
           fi
+
+          yarn check:bundle
