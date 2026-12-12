@@ -1,9 +1,11 @@
 Feature: Extension loads in Chrome
 
+  @smoke
   Scenario: Service worker registers successfully
     Given the Chrome extension is loaded
     Then the extension ID should be a valid Chrome extension identifier
 
+  @smoke
   Scenario: Popup loads without JavaScript errors
     Given the Chrome extension is loaded
     When I open the extension popup
