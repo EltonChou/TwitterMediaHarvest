@@ -3,7 +3,12 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
-import { Migrate, type Migration, createMigrator } from './migration'
+import {
+  Migrate,
+  type Migration,
+  type UpgradeArgs,
+  createMigrator,
+} from './migration'
 import { type DBName, getDBversion } from './registry'
 import type { DBSchema, IDBPDatabase, IDBPTransaction } from 'idb'
 
@@ -19,7 +24,7 @@ const setup = (dbName: string) => {
 
   for (const version of [1, 2, 3]) {
     @migration(version)
-    class M implements Migration<TestSchema> {
+    class M implements Migration {
       [Migrate] = () => {
         ran.push(version)
       }
@@ -58,6 +63,39 @@ describe('createMigrator', () => {
     }
   )
 
+  it('constructs migrations with the upgrade arguments', () => {
+    const { migration, upgrade } = createMigrator<TestSchema, number>(
+      'test-arguments' as DBName
+    )
+    const constructed = jest.fn()
+    const migrated = jest.fn()
+
+    @migration(1)
+    class M implements Migration {
+      constructor(...args: UpgradeArgs<TestSchema>) {
+        constructed(...args)
+      }
+
+      [Migrate](...args: unknown[]) {
+        migrated(...args)
+      }
+    }
+    void M
+    expect(constructed).not.toHaveBeenCalled()
+
+    const args: UpgradeArgs<TestSchema> = [
+      {} as IDBPDatabase<TestSchema>,
+      0,
+      1,
+      {} as IDBPTransaction<TestSchema, 'store'[], 'versionchange'>,
+      {} as IDBVersionChangeEvent,
+    ]
+    upgrade(...args)
+
+    expect(constructed.mock.calls).toEqual([args])
+    expect(migrated.mock.calls).toEqual([[]])
+  })
+
   it('registers the latest version of the database', () => {
     setup('test-register')
     expect(getDBversion('test-register' as DBName)).toBe(3)
@@ -84,14 +122,14 @@ describe('createMigrator', () => {
       )
 
       @migration(1, firstName)
-      class First implements Migration<TestSchema> {
+      class First implements Migration {
         [Migrate] = () => {}
       }
       void First
 
       expect(() => {
         @migration(1, secondName)
-        class Second implements Migration<TestSchema> {
+        class Second implements Migration {
           [Migrate] = () => {}
         }
         void Second

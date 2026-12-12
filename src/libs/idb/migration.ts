@@ -13,9 +13,16 @@ export type Upgrade<Schema extends DBSchema> = NonNullable<
   OpenDBCallbacks<Schema>['upgrade']
 >
 
-export interface Migration<Schema extends DBSchema> {
-  [Migrate]: Upgrade<Schema>
+export type UpgradeArgs<Schema extends DBSchema> = Parameters<Upgrade<Schema>>
+
+export interface Migration {
+  [Migrate](): void
 }
+
+/** Migrations receive the arguments of the `upgrade` callback on construction. */
+export type MigrationConstructor<Schema extends DBSchema> = new (
+  ...args: UpgradeArgs<Schema>
+) => Migration
 
 /**
  * Creates a `@migration(version, name?)` class decorator bound to one database
@@ -29,7 +36,7 @@ export const createMigrator = <
 ) => {
   const migrations = new Map<
     IDBVersion,
-    { name: string; instance: Migration<Schema> }
+    { name: string; Target: MigrationConstructor<Schema> }
   >()
 
   /**
@@ -38,7 +45,7 @@ export const createMigrator = <
    */
   const migration =
     (version: Version, name?: string) =>
-    <T extends new () => Migration<Schema>>(Target: T) => {
+    (Target: MigrationConstructor<Schema>) => {
       const migrationName = name ?? Target.name
       const existing = migrations.get(version)
       if (existing)
@@ -50,19 +57,14 @@ export const createMigrator = <
         )
 
       registerDB(dbName, version)
-      migrations.set(version, { name: migrationName, instance: new Target() })
+      migrations.set(version, { name: migrationName, Target })
     }
 
-  const upgrade: Upgrade<Schema> = (
-    database,
-    oldVersion,
-    newVersion,
-    transaction,
-    event
-  ) => {
+  const upgrade: Upgrade<Schema> = (...args) => {
+    const [, oldVersion, newVersion] = args
     for (const version of versionRange(oldVersion, newVersion)) {
-      const migrate = migrations.get(version)?.instance[Migrate]
-      migrate?.(database, oldVersion, newVersion, transaction, event)
+      const registered = migrations.get(version)
+      if (registered) new registered.Target(...args)[Migrate]()
     }
   }
 

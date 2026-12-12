@@ -3,13 +3,16 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
-import { Migrate, type Migration, type Upgrade } from '#libs/idb/migration'
+import { Migrate, type Migration } from '#libs/idb/migration'
 import { migration } from '../migrator'
 import type { DownloadDBSchema } from '../schema'
+import type { IDBPDatabase } from 'idb'
 
 @migration(1)
-export class Initial implements Migration<DownloadDBSchema> {
-  [Migrate]: Upgrade<DownloadDBSchema> = database => {
-    database.createObjectStore('record', { keyPath: 'id' })
+export class Initial implements Migration {
+  constructor(private readonly database: IDBPDatabase<DownloadDBSchema>) {}
+
+  [Migrate]() {
+    this.database.createObjectStore('record', { keyPath: 'id' })
   }
 }
