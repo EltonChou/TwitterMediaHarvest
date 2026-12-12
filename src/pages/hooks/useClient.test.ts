@@ -5,8 +5,9 @@ import { Client, ClientUUID } from '#domain/entities/client'
 import { MockClientRepository } from '#mocks/repositories/client'
 import { toSuccessResult } from '#utils/result'
 import { generateClient } from '#utils/test/client'
+import { waitFor } from '#utils/test/waitFor'
 import useClient from './useClient'
-import { act, renderHook, waitFor } from '@testing-library/react'
+import { act, renderHook } from '@testing-library/react'
 
 describe('unit test for useClient hook', () => {
   it('can provide client', async () => {

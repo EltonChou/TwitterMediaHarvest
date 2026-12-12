@@ -41,7 +41,7 @@ describe('unit test for SideMenu component', () => {
       { wrapper: HashRouter }
     )
 
-    const user = userEvent.setup()
+    const user = userEvent.setup({ delay: null })
 
     expect(container).toMatchSnapshot()
 

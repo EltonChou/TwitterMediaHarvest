@@ -178,7 +178,7 @@ describe('unit test for GeneralOptions component', () => {
 
       expect(container).toMatchSnapshot('default-form')
 
-      const user = userEvent.setup()
+      const user = userEvent.setup({ delay: null })
 
       await user.clear(getByTestId(container, 'subDirectory-input'))
       await user.type(

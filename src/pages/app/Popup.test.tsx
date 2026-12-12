@@ -7,7 +7,7 @@ import Links, { UtmContent, UtmSource, withUtm } from '#pages/links'
 import { CHANGE_CRITERIAS } from '#pages/stores/StatsStore'
 import Popup from './Popup'
 import { faker } from '@faker-js/faker'
-import { act, render, screen, waitFor } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import 'core-js/stable/structured-clone'
 import React from 'react'
@@ -35,10 +35,10 @@ describe('unit test for Popup app component', () => {
       />
     )
 
-    waitFor(() => expect(container).toMatchSnapshot())
+    expect(container).toMatchSnapshot()
 
     // Check navbar
-    const user = userEvent.setup()
+    const user = userEvent.setup({ delay: null })
     await user.click(screen.getByTestId('navbar-options'))
     expect(runtime.openOptionsPage).toHaveBeenCalled()
 

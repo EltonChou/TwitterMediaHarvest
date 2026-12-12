@@ -57,7 +57,7 @@ describe('unit test for HistoryTable components', () => {
 
   describe('unit test for ItemACtions component', () => {
     it('can execute actions', async () => {
-      const user = userEvent.setup()
+      const user = userEvent.setup({ delay: null })
       const { container, unmount } = render(
         <ItemActions tweetId="tweet-id" screenName="screen-name" />
       )
@@ -78,7 +78,7 @@ describe('unit test for HistoryTable components', () => {
     it('can navigate page', async () => {
       const mockNextPage = jest.fn()
       const mockPrevPage = jest.fn()
-      const user = userEvent.setup()
+      const user = userEvent.setup({ delay: null })
 
       const { container, unmount } = render(
         <PageNavigator
@@ -102,7 +102,7 @@ describe('unit test for HistoryTable components', () => {
   describe('unit test for HistoryTableActionBar component', () => {
     it('can execute actions', async () => {
       const mockRefresh = jest.fn()
-      const user = userEvent.setup()
+      const user = userEvent.setup({ delay: null })
 
       const { container, unmount } = render(<ActionBar refresh={mockRefresh} />)
 
@@ -118,7 +118,7 @@ describe('unit test for HistoryTable components', () => {
     it('can trigger import', async () => {
       const mockImport = jest.fn()
       const mockExport = jest.fn()
-      const user = userEvent.setup()
+      const user = userEvent.setup({ delay: null })
 
       const { container, unmount } = render(
         <PortableHistoryActionBar export={mockExport} import={mockImport} />
@@ -134,7 +134,7 @@ describe('unit test for HistoryTable components', () => {
     it('can trigger export', async () => {
       const mockImport = jest.fn()
       const mockExport = jest.fn()
-      const user = userEvent.setup()
+      const user = userEvent.setup({ delay: null })
 
       const { container, unmount } = render(
         <PortableHistoryActionBar export={mockExport} import={mockImport} />
@@ -149,47 +149,48 @@ describe('unit test for HistoryTable components', () => {
   })
 
   describe('unit test for SearchForm component', () => {
+    beforeEach(() => jest.useFakeTimers())
+    afterEach(() => jest.useRealTimers())
+
     it("can react to user' behaviors", async () => {
       const mockUpdateResult = jest.fn()
-      const user = userEvent.setup()
+      const user = userEvent.setup({
+        advanceTimers: jest.advanceTimersByTime,
+      })
       const formRef = React.createRef<SearchFormComponent>()
       const { container, unmount } = render(
         <SearchForm update={mockUpdateResult} ref={formRef} />
       )
 
-      waitFor(() => fireEvent.submit(screen.getByTestId('search-form')))
+      fireEvent.submit(screen.getByTestId('search-form'))
 
       expect(mockUpdateResult).not.toHaveBeenCalled()
 
       await user.type(getByTestId(container, 'username-input'), 'kappa')
+      expect(mockUpdateResult).not.toHaveBeenCalled()
 
-      waitFor(() => {
-        expect(mockUpdateResult).toHaveBeenCalledTimes(1)
-      })
+      // Typing is debounced.
+      jest.advanceTimersByTime(500)
+      expect(mockUpdateResult).toHaveBeenCalledTimes(1)
 
       await user.selectOptions(
         getByTestId(container, 'mediaType-select'),
         MediaTypeSelectToken.IMAGE
       )
 
-      waitFor(() => {
-        expect(mockUpdateResult).toHaveBeenCalledTimes(2)
-      })
+      expect(mockUpdateResult).toHaveBeenCalledTimes(2)
 
       expect(formRef.current?.value.mediaType).not.toBeUndefined()
       expect(formRef.current?.value.username).not.toBeUndefined()
 
+      // Neither reset nor submit triggers an update.
       act(() => formRef.current?.reset())
 
-      waitFor(() => {
-        expect(mockUpdateResult).toHaveBeenCalledTimes(3)
-      })
+      expect(mockUpdateResult).toHaveBeenCalledTimes(2)
 
       act(() => fireEvent.submit(screen.getByTestId('search-form')))
 
-      waitFor(() => {
-        expect(mockUpdateResult).toHaveBeenCalledTimes(3)
-      })
+      expect(mockUpdateResult).toHaveBeenCalledTimes(2)
 
       unmount()
     })

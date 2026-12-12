@@ -3,8 +3,9 @@
  */
 import { MockWarningSettingsRepo } from '#mocks/repositories/warningSettings'
 import { emitStorageChange } from '#mocks/storageOnChanged'
+import { waitFor } from '#utils/test/waitFor'
 import useWarningSettings from './useWarningSettings'
-import { act, renderHook, waitFor } from '@testing-library/react'
+import { act, renderHook } from '@testing-library/react'
 
 describe('unit test for useWarningSettings hook', () => {
   afterEach(() => {

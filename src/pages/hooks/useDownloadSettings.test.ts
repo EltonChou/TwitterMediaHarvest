@@ -4,8 +4,9 @@
 import { MockDownloadSettingsRepository } from '#mocks/repositories/downloadSettings'
 import { emitStorageChange } from '#mocks/storageOnChanged'
 import type { DownloadSettings } from '#schema'
+import { waitFor } from '#utils/test/waitFor'
 import useDownloadSettings from './useDownloadSettings'
-import { act, renderHook, waitFor } from '@testing-library/react'
+import { act, renderHook } from '@testing-library/react'
 
 describe('unit test for useDownloadSettings hook', () => {
   afterEach(() => {
