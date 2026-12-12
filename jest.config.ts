@@ -5,7 +5,7 @@ import ts from 'typescript'
 const tsConfig = ts.readConfigFile('./tsconfig.json', ts.sys.readFile)
 
 const jestConfig: JestConfigWithTsJest = {
-  workerIdleMemoryLimit: '256',
+  workerIdleMemoryLimit: '512MB',
   preset: 'ts-jest/presets/default-esm',
 
   verbose: false,
@@ -32,7 +32,8 @@ const jestConfig: JestConfigWithTsJest = {
       },
     ],
   },
-  transformIgnorePatterns: ['/!node_modules\\/@faker-js\\/faker/'],
+  // Only transform the ESM-only packages of node_modules.
+  transformIgnorePatterns: ['/node_modules/(?!(@faker-js/faker|select-dom)/)'],
   setupFiles: ['fake-indexeddb/auto', 'jest-webextension-mock'],
   setupFilesAfterEnv: ['./jest.setup.ts', 'jest-extended/all'],
   roots: ['<rootDir>'],
