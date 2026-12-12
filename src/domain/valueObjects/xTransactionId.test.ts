@@ -1,5 +1,5 @@
 import { isErrorResult, isSuccessResult } from '#utils/result'
-import { propsExtractor } from '#utils/valuObject'
+import { propsExtractor } from '#utils/valueObject'
 import { XTransactionId } from './xTransactionId'
 
 describe('XTransactionId', () => {

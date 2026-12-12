@@ -4,7 +4,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 import PatternToken from '#enums/patternToken'
-import { propsExtractor } from '#utils/valuObject'
+import { propsExtractor } from '#utils/valueObject'
 import { ValueObject } from './base'
 import { TweetMediaFile } from './tweetMediaFile'
 import { posix as path } from 'path'

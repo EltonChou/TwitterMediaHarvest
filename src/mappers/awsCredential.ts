@@ -5,7 +5,7 @@
  */
 import type { Factory } from '#domain/factories/base'
 import type { AWSCredential } from '#domain/valueObjects/awcCredential'
-import { propsExtractor } from '#utils/valuObject'
+import { propsExtractor } from '#utils/valueObject'
 import type { CognitoIdentityCredentials } from '@aws-sdk/credential-provider-cognito-identity'
 
 export const AWSCredentailToCognitoIdentityCredentials: Factory<

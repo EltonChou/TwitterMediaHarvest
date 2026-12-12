@@ -8,7 +8,7 @@ import type { IDownloadRecordRepository } from '#domain/repositories/downloadRec
 import type { ISettingsRepository } from '#domain/repositories/settings'
 import type { DownloadMediaFileUseCaseBuilder } from '#domain/useCases/downloadMediaFile'
 import type { DownloadSettings } from '#schema'
-import { propsExtractor } from '#utils/valuObject'
+import { propsExtractor } from '#utils/valueObject'
 
 export const retryFailedDownload =
   (
