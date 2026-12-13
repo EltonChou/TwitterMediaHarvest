@@ -4,7 +4,8 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 import type { Factory } from '#domain/factories/base'
-import { featureSettingsRepo } from '#provider'
+import { FeatureSettingsRepository } from '#infra/repositories/featureSettings'
+import { LocalExtensionStorageProxy } from '#infra/storageProxy'
 import type { FeatureSettings } from '#schema'
 import {
   KeyboardMonitor,
@@ -73,6 +74,11 @@ class ObserverManager {
   }
 }
 
+// Built here, not imported from `#provider`: that barrel pulls the AWS SDK into
+// the content script bundle.
+const featureSettingsRepo = new FeatureSettingsRepository(
+  new LocalExtensionStorageProxy()
+)
 const feature = await featureSettingsRepo.get()
 const observerManager = new ObserverManager(feature)
 observerManager.initialize()
