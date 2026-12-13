@@ -55,11 +55,17 @@ export class MessageRouter implements WebExtMessageRouter {
     if (__DEV__) console.debug('Received runtime message: ' + value.action)
     const handler = this.getHandlerByAction(value.action)
 
-    return handler
-      ? handler(ctx)
-      : ctx.response(
-          makeErrorResponse('Invalid action' + `(action: ${value.action})`)
-        )
+    if (!handler)
+      return ctx.response(
+        makeErrorResponse('Invalid action' + `(action: ${value.action})`)
+      )
+
+    try {
+      await handler(ctx)
+    } catch {
+      // The runtime listener keeps the channel open for an asynchronous reply.
+      ctx.response(makeErrorResponse('Failed to handle message.'))
+    }
   }
 
   route(action: WebExtAction, handler: MessageContextHandler): this {

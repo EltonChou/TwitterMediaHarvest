@@ -248,7 +248,11 @@ export class CaptureResponseAndCache implements AsyncUseCase<
 
       case ResponseType.HomeTimeline:
       case ResponseType.HomeLatestTimeline:
-        error = await this.processV2TimelineResponse(body, homeTimelineV2)
+        // X also serves __typename instructions under the legacy "home" key.
+        // The legacy parser accepts that envelope but silently drops all entries.
+        error = await this.processV2TimelineResponse(body, homeV2)
+        if (error instanceof Joi.ValidationError)
+          error = await this.processV2TimelineResponse(body, homeTimelineV2)
         if (error instanceof Joi.ValidationError)
           error = await this.processHomeTimelineResponse(body)
         break
@@ -545,6 +549,7 @@ const v2Timelines: Partial<Record<ResponseType, V2Timeline>> = {
   ),
 }
 
+const homeV2 = v2Timeline('data', 'home', 'home_timeline_urt')
 const homeTimelineV2 = v2Timeline('data', 'home_timeline', 'home_timeline_urt')
 
 const tweetDetailV2 = v2Timeline(

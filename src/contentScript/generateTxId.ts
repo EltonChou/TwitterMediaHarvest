@@ -1,43 +1,40 @@
 import { RequestTransactionIdMessage } from '#libs/webExtMessage/messages/requestTransactionId'
 import { isErrorResult } from '#utils/result'
 import { makePageScriptSharedObject } from './utils/runtime'
-import { Runtime, runtime } from 'webextension-polyfill'
+import { runtime } from 'webextension-polyfill'
 
-const requestTxId: ListenerOf<Runtime.Static['onMessage']> = (
-  message,
-  _sender,
-  sendResponse
-) => {
-  const messageResult = RequestTransactionIdMessage.validate(message)
-  if (isErrorResult(messageResult)) return true
+// The page may have no transaction ID generator. Native fetch can continue
+// without the optional header once we answer the worker.
+const TX_ID_TIMEOUT_MS = 1000
 
-  const txIdMessage = messageResult.value
-  const uuid = self.crypto.randomUUID()
-  const controller = new AbortController()
-  document.addEventListener(
-    'mh:tx-id:response',
-    function responseTxId(ev) {
-      const { uuid: respUUID, value } = ev.detail
-      if (respUUID !== uuid) return
+runtime.onMessage.addListener((message: unknown) => {
+  const result = RequestTransactionIdMessage.validate(message)
+  if (isErrorResult(result)) return
 
-      sendResponse(txIdMessage.makeResponse(true, { transactionId: value }))
+  const request = result.value
+  return new Promise(resolve => {
+    const uuid = self.crypto.randomUUID()
+    const controller = new AbortController()
+    const timeout = setTimeout(() => {
       controller.abort()
-    },
-    { signal: controller.signal }
-  )
+      resolve(request.makeResponse(false, 'Transaction ID unavailable'))
+    }, TX_ID_TIMEOUT_MS)
 
-  const { method, path } = txIdMessage.payload
-  document.dispatchEvent(
-    new CustomEvent<MediaHarvest.TxIdRequestDetail>('mh:tx-id:request', {
-      detail: makePageScriptSharedObject({
-        uuid,
-        method,
-        path,
-      }),
-    })
-  )
+    document.addEventListener(
+      'mh:tx-id:response',
+      ({ detail }) => {
+        if (detail.uuid !== uuid) return
+        clearTimeout(timeout)
+        controller.abort()
+        resolve(request.makeResponse(true, { transactionId: detail.value }))
+      },
+      { signal: controller.signal }
+    )
 
-  return true
-}
-
-runtime.onMessage.addListener(requestTxId)
+    document.dispatchEvent(
+      new CustomEvent<MediaHarvest.TxIdRequestDetail>('mh:tx-id:request', {
+        detail: makePageScriptSharedObject({ uuid, ...request.payload }),
+      })
+    )
+  })
+})

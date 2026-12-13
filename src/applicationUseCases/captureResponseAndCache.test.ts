@@ -513,6 +513,22 @@ describe('CaptureResponseAndCache', () => {
     }
   )
 
+  it.each([ResponseType.HomeTimeline, ResponseType.HomeLatestTimeline])(
+    'caches new-format %s entries served under data.home',
+    async type => {
+      const { data } = JSON.parse(readTestData(ResponseType.HomeTimeline))
+      mockSaveAll.mockResolvedValue(undefined)
+
+      const error = await useCase.process({
+        type,
+        body: JSON.stringify({ data: { home: data.home_timeline } }),
+      })
+
+      expect(error).toBeUndefined()
+      expect(mockSaveAll.mock.calls[0]).toHaveLength(34)
+    }
+  )
+
   it('should still cache media tweets from legacy-format home timeline', async () => {
     const { instructions } = JSON.parse(
       fs
