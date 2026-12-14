@@ -84,25 +84,18 @@ function mergeTranslationContexts(existingTranslations, templateTranslations) {
 
 /**
  * Merges messages within a context, preserving existing translations.
+ * Messages that are not in the template are dropped.
  * @param {Record<string, import('gettext-parser').GetTextTranslation>} existingMessages - Existing translated messages
  * @param {Record<string, import('gettext-parser').GetTextTranslation>} templateMessages - Template message structure
  * @returns {Record<string, import('gettext-parser').GetTextTranslation>} Merged messages with preserved translations
  */
 function mergeContextMessages(existingMessages, templateMessages) {
-  const preservedTranslations = Object.fromEntries(
-    Object.entries(existingMessages).map(([key, value]) => [
+  return Object.fromEntries(
+    Object.entries(templateMessages).map(([key, message]) => [
       key,
-      {
-        ...templateMessages[key],
-        msgstr: value.msgstr,
-      },
+      { ...message, msgstr: existingMessages[key]?.msgstr ?? message.msgstr },
     ])
   )
-
-  return {
-    ...templateMessages,
-    ...preservedTranslations,
-  }
 }
 
 /**
@@ -175,6 +168,7 @@ async function updateTranslations() {
     if (failedFiles.size > 0) process.exit(1)
   } catch (error) {
     console.error('💥 Error updating translations:', error)
+    process.exitCode = 1
   }
 }
 
