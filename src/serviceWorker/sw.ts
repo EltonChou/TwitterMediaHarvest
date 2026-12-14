@@ -38,9 +38,9 @@ Browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
   messageRouter.handle({
     message,
     sender,
-    response: (...args: unknown[]) => {
+    response: (resp: unknown) => {
       try {
-        sendResponse(args)
+        sendResponse(resp)
       } catch (error) {
         // eslint-disable-next-line no-console
         console.error(error)
