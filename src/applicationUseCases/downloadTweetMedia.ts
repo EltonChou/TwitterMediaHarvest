@@ -230,7 +230,7 @@ export class DownloadTweetMedia implements AsyncUseCase<
   private async reportSolutionStatistics(statistics: SolutionStatistics) {
     // TODO: report statistics
     // eslint-disable-next-line no-console
-    if (__DEV__) console.debug('Solution stats\n', JSON.stringify(statistics))
+    if (__DEV__) console.debug('Solution stats:', statistics)
   }
 }
 

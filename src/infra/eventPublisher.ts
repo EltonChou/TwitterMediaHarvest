@@ -86,8 +86,7 @@ export const getEventPublisher = (() => {
 
 /* eslint-disable no-console */
 const logEventInConsole: DomainEventHandler<IDomainEvent> = event => {
-  console.group('Event received')
-  console.info('Event name:', event.name)
+  console.groupCollapsed('Event received:', event.name)
   console.dir(event, { depth: null, colors: true })
   console.groupEnd()
 }
