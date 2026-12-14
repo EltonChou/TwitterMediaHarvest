@@ -1,10 +1,8 @@
 /**
  * @jest-environment jsdom
  */
-import {
-  AggregationToken,
-  FilenameSetting,
-} from '#domain/valueObjects/filenameSetting'
+import { FilenameSetting } from '#domain/valueObjects/filenameSetting'
+import AggregationToken from '#enums/AggregationToken'
 import PatternToken from '#enums/patternToken'
 import { MockFilenameSettingRepository } from '#mocks/repositories/filenameSetting'
 import { emitStorageChange } from '#mocks/storageOnChanged'

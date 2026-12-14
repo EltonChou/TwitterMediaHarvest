@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.14)\n"
-"POT-Creation-Date: 2026-12-10 17:05+0800\n"
+"POT-Creation-Date: 2026-12-15 00:30+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Elton Chou <plscd748@gmail.com>\n"
 "Language-Team: \n"
@@ -318,34 +318,34 @@ msgctxt "options:footBar:text"
 msgid "or"
 msgstr "それとも"
 
-#: src/pages/components/GeneralOptions.tsx:230
+#: src/pages/components/GeneralOptions.tsx:231
 msgctxt "options:general"
 msgid "Ask where to save files."
 msgstr "ファイルごとに保存先を指定します。"
 
-#: src/pages/components/GeneralOptions.tsx:280
+#: src/pages/components/GeneralOptions.tsx:281
 msgctxt "options:general"
 msgid "Create sub-directory"
 msgstr "サブディレクトリの作成"
 
-#: src/pages/components/GeneralOptions.tsx:282
+#: src/pages/components/GeneralOptions.tsx:283
 msgctxt "options:general"
 msgid ""
 "Create sub-directory under the default download directory. Sub-directory "
 "can be separated with \"/\"."
 msgstr "デフォルトのダウンロードディレクトリの下にサブディレクトリを作成します。「/」で階層を区切れます。"
 
-#: src/pages/components/GeneralOptions.tsx:247
+#: src/pages/components/GeneralOptions.tsx:248
 msgctxt "options:general"
 msgid "Filename pattern"
 msgstr "ファイルネームパターン"
 
-#: src/pages/components/GeneralOptions.tsx:321
+#: src/pages/components/GeneralOptions.tsx:323
 msgctxt "options:general"
 msgid "Group Files"
 msgstr "ファイルをグループ化"
 
-#: src/pages/components/GeneralOptions.tsx:322
+#: src/pages/components/GeneralOptions.tsx:324
 msgctxt "options:general"
 msgid "Group files by the selected attribute."
 msgstr "選択した属性でファイルをグループ化します。"
@@ -360,7 +360,7 @@ msgctxt "options:general"
 msgid "Invalid pattern. The pattern must include `Tweet ID` + `Serial` or `Hash`."
 msgstr "無効なパターンです。`ツイート ID` + `シリアル番号` または `ハッシュ` を含めてください。"
 
-#: src/pages/components/GeneralOptions.tsx:231
+#: src/pages/components/GeneralOptions.tsx:232
 msgctxt "options:general"
 msgid ""
 "Show the file chooser or not when download is triggered. Recommend to "
@@ -369,83 +369,84 @@ msgstr ""
 "ファイルごとに保存先を指定します。\n"
 "推奨：オフ"
 
-#: src/pages/components/GeneralOptions.tsx:248
+#: src/pages/components/GeneralOptions.tsx:249
 msgctxt "options:general"
 msgid "You can choose what info to be included in the filename."
 msgstr "ツイートの情報をファイルネームに含めます。"
 
-#: src/pages/components/GeneralOptions.tsx:405
+#: src/pages/components/GeneralOptions.tsx:415
 msgctxt "options:general:button"
 msgid "Reset"
 msgstr "リセット"
 
-#: src/pages/components/GeneralOptions.tsx:413
+#: src/pages/components/GeneralOptions.tsx:423
 msgctxt "options:general:button"
 msgid "Save"
 msgstr "保存"
 
-#: src/pages/components/GeneralOptions.tsx:330
-#: src/pages/components/GeneralOptions.tsx:55
+#: src/pages/components/GeneralOptions.tsx:336
+#: src/pages/components/GeneralOptions.tsx:56
 msgctxt "options:general:filenameToken"
 msgid "Account"
 msgstr "アカウント"
 
-#: src/pages/components/GeneralOptions.tsx:60
+#: src/pages/components/GeneralOptions.tsx:339
+#: src/pages/components/GeneralOptions.tsx:61
 msgctxt "options:general:filenameToken"
 msgid "Account ID"
 msgstr "アカウント ID"
 
-#: src/pages/components/GeneralOptions.tsx:80
+#: src/pages/components/GeneralOptions.tsx:81
 msgctxt "options:general:filenameToken"
 msgid "Download Date"
 msgstr "ダウンロード日付"
 
-#: src/pages/components/GeneralOptions.tsx:85
+#: src/pages/components/GeneralOptions.tsx:86
 msgctxt "options:general:filenameToken"
 msgid "Download Datetime"
 msgstr "ダウンロード時間"
 
-#: src/pages/components/GeneralOptions.tsx:95
+#: src/pages/components/GeneralOptions.tsx:96
 msgctxt "options:general:filenameToken"
 msgid "Download Timestamp"
 msgstr "ダウンロードタイムスタンプ"
 
-#: src/pages/components/GeneralOptions.tsx:90
+#: src/pages/components/GeneralOptions.tsx:91
 msgctxt "options:general:filenameToken"
 msgid "Download_Datetime"
 msgstr "ダウンロード_日付"
 
-#: src/pages/components/GeneralOptions.tsx:70
+#: src/pages/components/GeneralOptions.tsx:71
 msgctxt "options:general:filenameToken"
 msgid "Hash"
 msgstr "ハッシュ値"
 
-#: src/pages/components/GeneralOptions.tsx:75
+#: src/pages/components/GeneralOptions.tsx:76
 msgctxt "options:general:filenameToken"
 msgid "Serial"
 msgstr "シリアル番号"
 
-#: src/pages/components/GeneralOptions.tsx:100
+#: src/pages/components/GeneralOptions.tsx:101
 msgctxt "options:general:filenameToken"
 msgid "Tweet Date"
 msgstr "投稿日付"
 
-#: src/pages/components/GeneralOptions.tsx:105
+#: src/pages/components/GeneralOptions.tsx:106
 msgctxt "options:general:filenameToken"
 msgid "Tweet Datetime"
 msgstr "投稿時間"
 
-#: src/pages/components/GeneralOptions.tsx:65
+#: src/pages/components/GeneralOptions.tsx:66
 msgctxt "options:general:filenameToken"
 msgid "Tweet ID"
 msgstr "ツイート ID"
 
-#: src/pages/components/GeneralOptions.tsx:115
+#: src/pages/components/GeneralOptions.tsx:116
 msgctxt "options:general:filenameToken"
 msgid "Tweet Timestamp"
 msgstr "投稿タイムスタンプ"
 
-#: src/pages/components/GeneralOptions.tsx:110
+#: src/pages/components/GeneralOptions.tsx:111
 msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "投稿_時間"

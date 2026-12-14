@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.14)\n"
-"POT-Creation-Date: 2026-12-10 17:05+0800\n"
+"POT-Creation-Date: 2026-12-15 00:30+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -332,17 +332,17 @@ msgctxt "options:footBar:text"
 msgid "or"
 msgstr "ou"
 
-#: src/pages/components/GeneralOptions.tsx:230
+#: src/pages/components/GeneralOptions.tsx:231
 msgctxt "options:general"
 msgid "Ask where to save files."
 msgstr "Demander où enregistrer les fichiers."
 
-#: src/pages/components/GeneralOptions.tsx:280
+#: src/pages/components/GeneralOptions.tsx:281
 msgctxt "options:general"
 msgid "Create sub-directory"
 msgstr "Créer un sous-dossier"
 
-#: src/pages/components/GeneralOptions.tsx:282
+#: src/pages/components/GeneralOptions.tsx:283
 msgctxt "options:general"
 msgid ""
 "Create sub-directory under the default download directory. Sub-directory "
@@ -351,17 +351,17 @@ msgstr ""
 "Créer un sous-dossier dans le répertoire de téléchargement par défaut. Les "
 "sous-dossiers peuvent être séparés par '/'."
 
-#: src/pages/components/GeneralOptions.tsx:247
+#: src/pages/components/GeneralOptions.tsx:248
 msgctxt "options:general"
 msgid "Filename pattern"
 msgstr "Modèle de nom de fichier"
 
-#: src/pages/components/GeneralOptions.tsx:321
+#: src/pages/components/GeneralOptions.tsx:323
 msgctxt "options:general"
 msgid "Group Files"
 msgstr "Grouper les fichiers"
 
-#: src/pages/components/GeneralOptions.tsx:322
+#: src/pages/components/GeneralOptions.tsx:324
 msgctxt "options:general"
 msgid "Group files by the selected attribute."
 msgstr "Grouper les fichiers selon l'attribut sélectionné."
@@ -376,7 +376,7 @@ msgctxt "options:general"
 msgid "Invalid pattern. The pattern must include `Tweet ID` + `Serial` or `Hash`."
 msgstr "Modèle invalide. Le modèle doit inclure `Tweet ID` + `Serial` ou `Hash`."
 
-#: src/pages/components/GeneralOptions.tsx:231
+#: src/pages/components/GeneralOptions.tsx:232
 msgctxt "options:general"
 msgid ""
 "Show the file chooser or not when download is triggered. Recommend to "
@@ -385,83 +385,84 @@ msgstr ""
 "Afficher ou non le sélecteur de fichiers lors du déclenchement du "
 "téléchargement. Il est recommandé de désactiver cette option."
 
-#: src/pages/components/GeneralOptions.tsx:248
+#: src/pages/components/GeneralOptions.tsx:249
 msgctxt "options:general"
 msgid "You can choose what info to be included in the filename."
 msgstr "Vous pouvez choisir quelles informations inclure dans le nom de fichier."
 
-#: src/pages/components/GeneralOptions.tsx:405
+#: src/pages/components/GeneralOptions.tsx:415
 msgctxt "options:general:button"
 msgid "Reset"
 msgstr "Réinitialiser"
 
-#: src/pages/components/GeneralOptions.tsx:413
+#: src/pages/components/GeneralOptions.tsx:423
 msgctxt "options:general:button"
 msgid "Save"
 msgstr "Enregistrer"
 
-#: src/pages/components/GeneralOptions.tsx:330
-#: src/pages/components/GeneralOptions.tsx:55
+#: src/pages/components/GeneralOptions.tsx:336
+#: src/pages/components/GeneralOptions.tsx:56
 msgctxt "options:general:filenameToken"
 msgid "Account"
 msgstr "Compte"
 
-#: src/pages/components/GeneralOptions.tsx:60
+#: src/pages/components/GeneralOptions.tsx:339
+#: src/pages/components/GeneralOptions.tsx:61
 msgctxt "options:general:filenameToken"
 msgid "Account ID"
 msgstr "ID du compte"
 
-#: src/pages/components/GeneralOptions.tsx:80
+#: src/pages/components/GeneralOptions.tsx:81
 msgctxt "options:general:filenameToken"
 msgid "Download Date"
 msgstr "Date de téléchargement"
 
-#: src/pages/components/GeneralOptions.tsx:85
+#: src/pages/components/GeneralOptions.tsx:86
 msgctxt "options:general:filenameToken"
 msgid "Download Datetime"
 msgstr "Date/heure de téléchargement"
 
-#: src/pages/components/GeneralOptions.tsx:95
+#: src/pages/components/GeneralOptions.tsx:96
 msgctxt "options:general:filenameToken"
 msgid "Download Timestamp"
 msgstr "Horodatage du téléchargement"
 
-#: src/pages/components/GeneralOptions.tsx:90
+#: src/pages/components/GeneralOptions.tsx:91
 msgctxt "options:general:filenameToken"
 msgid "Download_Datetime"
 msgstr "Téléchargement_DateHeure"
 
-#: src/pages/components/GeneralOptions.tsx:70
+#: src/pages/components/GeneralOptions.tsx:71
 msgctxt "options:general:filenameToken"
 msgid "Hash"
 msgstr "Hash"
 
-#: src/pages/components/GeneralOptions.tsx:75
+#: src/pages/components/GeneralOptions.tsx:76
 msgctxt "options:general:filenameToken"
 msgid "Serial"
 msgstr "Numéro de série"
 
-#: src/pages/components/GeneralOptions.tsx:100
+#: src/pages/components/GeneralOptions.tsx:101
 msgctxt "options:general:filenameToken"
 msgid "Tweet Date"
 msgstr "Date du tweet"
 
-#: src/pages/components/GeneralOptions.tsx:105
+#: src/pages/components/GeneralOptions.tsx:106
 msgctxt "options:general:filenameToken"
 msgid "Tweet Datetime"
 msgstr "Date/heure du tweet"
 
-#: src/pages/components/GeneralOptions.tsx:65
+#: src/pages/components/GeneralOptions.tsx:66
 msgctxt "options:general:filenameToken"
 msgid "Tweet ID"
 msgstr "ID du tweet"
 
-#: src/pages/components/GeneralOptions.tsx:115
+#: src/pages/components/GeneralOptions.tsx:116
 msgctxt "options:general:filenameToken"
 msgid "Tweet Timestamp"
 msgstr "Horodatage du tweet"
 
-#: src/pages/components/GeneralOptions.tsx:110
+#: src/pages/components/GeneralOptions.tsx:111
 msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "Tweet_DateHeure"

@@ -34,7 +34,7 @@ type FeatureSettings = {
   keyboardShortcut: boolean
 }
 
-type AggregationToken = '{account}'
+type AggregationToken = '{account}' | '{accountId}'
 
 type V4FilenameSettings = {
   directory: string

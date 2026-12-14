@@ -3,16 +3,13 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
+import AggregationToken from '#enums/AggregationToken'
 import PatternToken from '#enums/patternToken'
 import { propsExtractor } from '#utils/valueObject'
 import { ValueObject } from './base'
 import { TweetMediaFile } from './tweetMediaFile'
 import { posix as path } from 'path'
 import sanitize from 'sanitize-filename'
-
-export const enum AggregationToken {
-  Account = '{account}',
-}
 
 type FilenameSettingProps = {
   directory: string
@@ -134,9 +131,15 @@ export class FilenameSetting extends ValueObject<FilenameSettingProps> {
       case AggregationToken.Account:
         return path.join(
           baseDir,
-          mediaFile.mapBy(props =>
-            props.tweetUser.mapBy(props => props.screenName)
-          )
+          mediaFile
+            .mapBy(props => props.tweetUser)
+            .mapBy(props => props.screenName)
+        )
+
+      case AggregationToken.AccountId:
+        return path.join(
+          baseDir,
+          mediaFile.mapBy(props => props.tweetUser).mapBy(props => props.userId)
         )
 
       // It shouldn't happen unless someone modified the settings manually.

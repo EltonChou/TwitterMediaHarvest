@@ -1,6 +1,7 @@
+import AggregationToken from '#enums/AggregationToken'
 import PatternToken from '#enums/patternToken'
 import { generateTweetMediaFile } from '#utils/test/tweetMediaFile'
-import { AggregationToken, FilenameSetting } from './filenameSetting'
+import { FilenameSetting } from './filenameSetting'
 import { faker } from '@faker-js/faker/locale/en'
 
 describe('unit test for filename settings', () => {
@@ -191,4 +192,34 @@ describe('unit test for filename settings', () => {
       "Filename pattern can't be empty."
     )
   })
+
+  it.each([
+    {
+      aggregationToken: AggregationToken.AccountId,
+      name: 'AccountId',
+      value: mediaFile
+        .mapBy(props => props.tweetUser)
+        .mapBy(props => props.userId),
+    },
+    {
+      aggregationToken: AggregationToken.Account,
+      name: 'Accout',
+      value: mediaFile
+        .mapBy(props => props.tweetUser)
+        .mapBy(props => props.screenName),
+    },
+  ])(
+    'can make aggregation directory by $name',
+    ({ aggregationToken, value }) => {
+      const filenameSetting = new FilenameSetting({
+        ...baseSettings,
+        fileAggregation: true,
+        groupBy: aggregationToken,
+      })
+
+      expect(filenameSetting.makeAggregationDirectory(mediaFile)).toStartWith(
+        baseSettings.directory + '/' + value
+      )
+    }
+  )
 })

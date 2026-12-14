@@ -1,6 +1,8 @@
 /**
  * @jest-environment jsdom
  */
+import { FilenameSetting } from '#domain/valueObjects/filenameSetting'
+import AggregationToken from '#enums/AggregationToken'
 import PatternToken from '#enums/patternToken'
 import { MockDownloadSettingsRepository } from '#mocks/repositories/downloadSettings'
 import { MockFilenameSettingRepository } from '#mocks/repositories/filenameSetting'
@@ -10,6 +12,7 @@ import GeneralOptions from './GeneralOptions'
 import {
   act,
   fireEvent,
+  getByRole,
   getByTestId,
   render,
   waitFor,
@@ -199,4 +202,63 @@ describe('unit test for GeneralOptions component', () => {
       unmount()
     })
   })
+
+  it.each([
+    {
+      name: 'account to account ID',
+      saved: AggregationToken.Account,
+      selected: AggregationToken.AccountId,
+    },
+    {
+      name: 'account ID to account',
+      saved: AggregationToken.AccountId,
+      selected: AggregationToken.Account,
+    },
+  ])(
+    'can change the file group from $name and keep grouping enabled',
+    async ({ saved, selected }) => {
+      const filenameSettingsRepo = new MockFilenameSettingRepository()
+      await filenameSettingsRepo.save(
+        new FilenameSetting({
+          ...filenameSettingsRepo.getDefault().mapBy(props => props),
+          fileAggregation: true,
+          groupBy: saved,
+        })
+      )
+      jest.spyOn(mockDownloadSettingsRepo, 'get').mockResolvedValue({
+        aggressiveMode: false,
+        askWhereToSave: false,
+        enableAria2: false,
+      })
+
+      const { container, unmount } = render(
+        <GeneralOptions
+          filenameSettingsRepo={filenameSettingsRepo}
+          downloadSettingsRepo={mockDownloadSettingsRepo}
+        />
+      )
+      const select = getByRole(container, 'combobox') as HTMLSelectElement
+
+      await waitFor(() => expect(select.disabled).toBe(false))
+      expect(select.value).toBe(saved)
+
+      const user = userEvent.setup({ delay: null })
+      await user.selectOptions(select, selected)
+
+      expect(select.value).toBe(selected)
+      expect(select.disabled).toBe(false)
+
+      await user.click(getByTestId(container, 'form-submit-button'))
+
+      await waitFor(async () => {
+        const settings = await filenameSettingsRepo.get()
+        expect(settings.mapBy(props => props)).toMatchObject({
+          fileAggregation: true,
+          groupBy: selected,
+        })
+      })
+
+      unmount()
+    }
+  )
 })

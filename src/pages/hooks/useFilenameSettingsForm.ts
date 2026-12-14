@@ -5,7 +5,7 @@
  */
 import type { ISettingsVORepository } from '#domain/repositories/settings'
 import { FilenameSetting } from '#domain/valueObjects/filenameSetting'
-import type { AggregationToken } from '#domain/valueObjects/filenameSetting'
+import AggregationToken from '#enums/AggregationToken'
 import type PatternToken from '#enums/patternToken'
 import { getText as i18n } from '#libs/i18n'
 import type { HelperMessage } from '#pages/components/controls/featureControls'
