@@ -35,7 +35,18 @@ const messageRouter = getMessageRouter()
 initMessageRouter(messageRouter)
 
 Browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  messageRouter.handle({ message, sender, response: sendResponse })
+  messageRouter.handle({
+    message,
+    sender,
+    response: (...args: unknown[]) => {
+      try {
+        sendResponse(args)
+      } catch (error) {
+        // eslint-disable-next-line no-console
+        console.error(error)
+      }
+    },
+  })
   return true
 })
 
