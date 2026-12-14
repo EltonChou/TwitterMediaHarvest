@@ -15,7 +15,7 @@ import {
 import { type MessageContextHandler, makeErrorResponse } from '../messageRouter'
 import { Runtime, Tabs } from 'webextension-polyfill'
 
-const isSenderTab = (
+const _isSenderTab = (
   sender: Runtime.MessageSender
 ): sender is Runtime.MessageSender & { tab: Tabs.Tab } =>
   sender.tab !== undefined
@@ -25,12 +25,12 @@ const xUrlPattern = /^https:\/\/(www\.)?x\.com\//
 const isXTab = (url: string | undefined): boolean =>
   typeof url === 'string' && xUrlPattern.test(url)
 
-const isTabTransactionIdProvider = (
+const _isTabTransactionIdProvider = (
   tab: Tabs.Tab
 ): tab is Tabs.Tab & { id: number; url: string } =>
   typeof tab.id === 'number' && isXTab(tab.url)
 
-const tabTransactionIdProvider =
+const _tabTransactionIdProvider =
   (tabId: number): TransactionIdProvider =>
   async (path, method) => {
     const response = await sendTabMessage(tabId)(
@@ -55,10 +55,7 @@ const downloadMessageHandler = (
 
     const isOk = await downloadTweetMedia.process({
       tweetInfo: new TweetInfo(message.payload),
-      xTransactionIdProvider:
-        isSenderTab(ctx.sender) && isTabTransactionIdProvider(ctx.sender.tab)
-          ? tabTransactionIdProvider(ctx.sender.tab.id)
-          : undefined,
+      xTransactionIdProvider: undefined,
     })
 
     return ctx.response(
