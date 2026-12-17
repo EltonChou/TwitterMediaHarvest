@@ -1,7 +1,7 @@
 /**
  * @jest-environment jsdom
  */
-import { revealGridTiles } from './helper'
+import { createElementFromHTML, revealGridTiles } from './helper'
 
 /** A tile of X's media grid (a `role="list"` inside one stream `li`). */
 const gridTile = (sensitive: boolean) => `
@@ -22,6 +22,38 @@ const makeGrid = (...tiles: boolean[]) => {
   li.innerHTML = `<div><div role="list">${tiles.map(gridTile).join('')}</div></div>`
   return li
 }
+
+describe('createElementFromHTML', () => {
+  it.each([
+    {
+      name: 'HTML with surrounding whitespace',
+      html: '\n  <div class="a b"><span></span></div>\n',
+      tag: 'DIV',
+      namespace: 'http://www.w3.org/1999/xhtml',
+    },
+    {
+      name: 'SVG',
+      html: '<svg viewBox="0 0 24 24"><g><path d="M0,0"/></g></svg>',
+      tag: 'svg',
+      namespace: 'http://www.w3.org/2000/svg',
+    },
+  ])('creates an element from $name', ({ html, tag, namespace }) => {
+    const element = createElementFromHTML(html)
+
+    expect(element.tagName).toBe(tag)
+    expect(element.namespaceURI).toBe(namespace)
+    expect(element.outerHTML).toBe(
+      html.trim().replace('<path d="M0,0"/>', '<path d="M0,0"></path>')
+    )
+  })
+
+  it('does not assign to innerHTML', () => {
+    const setter = jest.spyOn(Element.prototype, 'innerHTML', 'set')
+    createElementFromHTML('<div></div>')
+    expect(setter).not.toHaveBeenCalled()
+    setter.mockRestore()
+  })
+})
 
 describe('revealGridTiles', () => {
   it('unblurs sensitive tiles and hides their warning', () => {

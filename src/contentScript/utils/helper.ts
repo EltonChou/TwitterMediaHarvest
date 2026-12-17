@@ -12,9 +12,8 @@ import { $, $$ } from 'select-dom'
  * @param htmlString A valid html string.
  */
 export const createElementFromHTML = (htmlString: string): HTMLElement => {
-  const wrapper = document.createElement('div')
-  wrapper.innerHTML = htmlString.trim()
-  return wrapper.firstElementChild as HTMLElement
+  const { body } = new DOMParser().parseFromString(htmlString, 'text/html')
+  return body.firstElementChild as HTMLElement
 }
 /**
  * The media grid has no reveal button: a `blur-*` wrapper holds the image and
