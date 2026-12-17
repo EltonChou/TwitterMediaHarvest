@@ -4,8 +4,9 @@
 import { MockFeatureSettingsRepository } from '#mocks/repositories/fetureSettings'
 import { emitStorageChange } from '#mocks/storageOnChanged'
 import type { FeatureSettings } from '#schema'
+import { waitFor } from '#utils/test/waitFor'
 import useFeatureSettings from './useFeatureSettings'
-import { act, renderHook, waitFor } from '@testing-library/react'
+import { act, renderHook } from '@testing-library/react'
 
 describe('unit test for useFeatureSettings hook', () => {
   afterEach(() => {

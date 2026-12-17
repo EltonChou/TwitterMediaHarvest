@@ -7,10 +7,10 @@ import {
   TweetProcessingError,
 } from '#domain/useCases/fetchTweetSolution'
 import { FilenameSetting } from '#domain/valueObjects/filenameSetting'
-import { AggregationToken } from '#domain/valueObjects/filenameSetting'
 import { Tweet } from '#domain/valueObjects/tweet'
 import { TweetInfo } from '#domain/valueObjects/tweetInfo'
 import { TweetUser } from '#domain/valueObjects/tweetUser'
+import AggregationToken from '#enums/AggregationToken'
 import PatternToken from '#enums/patternToken'
 import { MockTweetResponseCache } from '#mocks/caches/tweetResponseCache'
 import { MockEventPublisher } from '#mocks/eventPublisher'

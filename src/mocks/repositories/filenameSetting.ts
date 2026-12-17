@@ -1,8 +1,6 @@
 import type { ISettingsVORepository } from '#domain/repositories/settings'
-import {
-  AggregationToken,
-  FilenameSetting,
-} from '#domain/valueObjects/filenameSetting'
+import { FilenameSetting } from '#domain/valueObjects/filenameSetting'
+import AggregationToken from '#enums/AggregationToken'
 import PatternToken from '#enums/patternToken'
 
 export class MockFilenameSettingRepository implements ISettingsVORepository<FilenameSetting> {

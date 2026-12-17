@@ -4,6 +4,7 @@ import injectionConfig from './webpack.injection.config.mjs'
 import serviceConfig from './webpack.service.config.mjs'
 import { shouldZIP } from './webpack/utils.mjs'
 import FileManagerPlugin from 'filemanager-webpack-plugin'
+import { rmSync } from 'fs'
 import path from 'path'
 
 /**
@@ -24,6 +25,11 @@ export default (env, argv) => {
     injectionConfig(env, argv),
     serviceConfig(env, argv),
   ]
+
+  // The configs share OUTPUT_DIR, so webpack's `output.clean` would let each
+  // compiler delete the others' files. Clean once up front instead.
+  // Partial builds (--config-name) keep the output of the other configs.
+  if (!argv.configName) rmSync(OUTPUT_DIR, { recursive: true, force: true })
 
   const filemanagerPlugin = new FileManagerPlugin({
     events: {

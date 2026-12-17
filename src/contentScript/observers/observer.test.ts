@@ -11,7 +11,7 @@ describe('unit test for observer utils', () => {
     document.body.innerHTML = ''
   })
 
-  it('can observe element by query sring', () => {
+  it('can observe element by query sring', async () => {
     document.body.innerHTML = '<div id="root" data-testid="root"></div>'
 
     const mutationCallback = jest.fn()
@@ -27,16 +27,16 @@ describe('unit test for observer utils', () => {
 
     // Trigger attributes mutation
     root.dataset['kappa'] = 'keepo'
-    waitFor(() => expect(mutationCallback).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(mutationCallback).toHaveBeenCalledTimes(1))
 
     // Trigger childlist mutation.
     const node = document.createElement('div')
     root.appendChild(node)
 
-    waitFor(() => expect(mutationCallback).toHaveBeenCalledTimes(2))
+    await waitFor(() => expect(mutationCallback).toHaveBeenCalledTimes(2))
   })
 
-  it('can observe element by element', () => {
+  it('can observe element by element', async () => {
     document.body.innerHTML = '<div id="root" data-testid="root"></div>'
 
     const mutationCallback = jest.fn()
@@ -57,13 +57,13 @@ describe('unit test for observer utils', () => {
 
     // Trigger attributes mutation
     root.dataset['kappa'] = 'keepo'
-    waitFor(() => expect(mutationCallback).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(mutationCallback).toHaveBeenCalledTimes(1))
 
     // Trigger childlist mutation.
     const node = document.createElement('div')
     root.appendChild(node)
 
-    waitFor(() => expect(mutationCallback).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(mutationCallback).toHaveBeenCalledTimes(2))
   })
 
   it('can ignore unexisting element', () => {

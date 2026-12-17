@@ -1,7 +1,5 @@
-import {
-  AggregationToken,
-  FilenameSetting,
-} from '#domain/valueObjects/filenameSetting'
+import { FilenameSetting } from '#domain/valueObjects/filenameSetting'
+import AggregationToken from '#enums/AggregationToken'
 import PatternToken from '#enums/patternToken'
 import { faker } from '@faker-js/faker/locale/en'
 

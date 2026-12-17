@@ -4,10 +4,8 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 import type { ISettingsVORepository } from '#domain/repositories/settings'
-import {
-  AggregationToken,
-  FilenameSetting,
-} from '#domain/valueObjects/filenameSetting'
+import { FilenameSetting } from '#domain/valueObjects/filenameSetting'
+import AggregationToken from '#enums/AggregationToken'
 import PatternToken from '#enums/patternToken'
 import { isProduction } from '#helpers/env'
 import type { IStorageProxy } from '#libs/storageProxy'

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.14)\n"
-"POT-Creation-Date: 2026-12-10 17:05+0800\n"
+"POT-Creation-Date: 2026-12-17 19:02+0800\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Contributors <>\n"
 "Language-Team: Portuguese (Brazil) <>\n"
@@ -201,32 +201,32 @@ msgctxt "notification:tweetFetch"
 msgid "Your login session might be expired, please refresh the session."
 msgstr "Sua sessão de login pode ter expirado; por favor, atualize a sessão."
 
-#: src/pages/components/About.tsx:84
+#: src/pages/components/About.tsx:85
 msgctxt "options:about"
 msgid "Changelog"
 msgstr "Registro de alterações"
 
-#: src/pages/components/About.tsx:137
+#: src/pages/components/About.tsx:138
 msgctxt "options:about"
 msgid "Clean Cache"
 msgstr "Limpar cache"
 
-#: src/pages/components/About.tsx:72
+#: src/pages/components/About.tsx:73
 msgctxt "options:about"
 msgid "Official website"
 msgstr "Site oficial"
 
-#: src/pages/components/About.tsx:76
+#: src/pages/components/About.tsx:77
 msgctxt "options:about"
 msgid "Privacy policy"
 msgstr "Política de privacidade"
 
-#: src/pages/components/About.tsx:80
+#: src/pages/components/About.tsx:81
 msgctxt "options:about"
 msgid "Report issues"
 msgstr "Reportar problemas"
 
-#: src/pages/components/About.tsx:42
+#: src/pages/components/About.tsx:43
 msgctxt "options:about"
 msgid "Version"
 msgstr "Versão"
@@ -332,17 +332,17 @@ msgctxt "options:footBar:text"
 msgid "or"
 msgstr "ou"
 
-#: src/pages/components/GeneralOptions.tsx:230
+#: src/pages/components/GeneralOptions.tsx:231
 msgctxt "options:general"
 msgid "Ask where to save files."
 msgstr "Perguntar onde salvar os arquivos."
 
-#: src/pages/components/GeneralOptions.tsx:280
+#: src/pages/components/GeneralOptions.tsx:281
 msgctxt "options:general"
 msgid "Create sub-directory"
 msgstr "Criar subdiretório"
 
-#: src/pages/components/GeneralOptions.tsx:282
+#: src/pages/components/GeneralOptions.tsx:283
 msgctxt "options:general"
 msgid ""
 "Create sub-directory under the default download directory. Sub-directory "
@@ -351,17 +351,17 @@ msgstr ""
 "Criar subdiretório dentro do diretório de download padrão. Os subdiretórios "
 "podem ser separados com \"/\"."
 
-#: src/pages/components/GeneralOptions.tsx:247
+#: src/pages/components/GeneralOptions.tsx:248
 msgctxt "options:general"
 msgid "Filename pattern"
 msgstr "Padrão de nome de arquivo"
 
-#: src/pages/components/GeneralOptions.tsx:321
+#: src/pages/components/GeneralOptions.tsx:323
 msgctxt "options:general"
 msgid "Group Files"
 msgstr "Agrupar arquivos"
 
-#: src/pages/components/GeneralOptions.tsx:322
+#: src/pages/components/GeneralOptions.tsx:324
 msgctxt "options:general"
 msgid "Group files by the selected attribute."
 msgstr "Agrupar arquivos pelo atributo selecionado."
@@ -376,7 +376,7 @@ msgctxt "options:general"
 msgid "Invalid pattern. The pattern must include `Tweet ID` + `Serial` or `Hash`."
 msgstr "Padrão inválido. O padrão deve incluir `Tweet ID` + `Serial` ou `Hash`."
 
-#: src/pages/components/GeneralOptions.tsx:231
+#: src/pages/components/GeneralOptions.tsx:232
 msgctxt "options:general"
 msgid ""
 "Show the file chooser or not when download is triggered. Recommend to "
@@ -385,93 +385,94 @@ msgstr ""
 "Exibir ou não o seletor de arquivos ao iniciar o download. Recomenda-se "
 "desativar esta opção."
 
-#: src/pages/components/GeneralOptions.tsx:248
+#: src/pages/components/GeneralOptions.tsx:249
 msgctxt "options:general"
 msgid "You can choose what info to be included in the filename."
 msgstr "Você pode escolher quais informações incluir no nome do arquivo."
 
-#: src/pages/components/GeneralOptions.tsx:405
+#: src/pages/components/GeneralOptions.tsx:415
 msgctxt "options:general:button"
 msgid "Reset"
 msgstr "Redefinir"
 
-#: src/pages/components/GeneralOptions.tsx:413
+#: src/pages/components/GeneralOptions.tsx:423
 msgctxt "options:general:button"
 msgid "Save"
 msgstr "Salvar"
 
-#: src/pages/components/GeneralOptions.tsx:330
-#: src/pages/components/GeneralOptions.tsx:55
+#: src/pages/components/GeneralOptions.tsx:336
+#: src/pages/components/GeneralOptions.tsx:56
 msgctxt "options:general:filenameToken"
 msgid "Account"
 msgstr "Conta"
 
-#: src/pages/components/GeneralOptions.tsx:60
+#: src/pages/components/GeneralOptions.tsx:339
+#: src/pages/components/GeneralOptions.tsx:61
 msgctxt "options:general:filenameToken"
 msgid "Account ID"
 msgstr "ID da conta"
 
-#: src/pages/components/GeneralOptions.tsx:80
+#: src/pages/components/GeneralOptions.tsx:81
 msgctxt "options:general:filenameToken"
 msgid "Download Date"
 msgstr "Data do download"
 
-#: src/pages/components/GeneralOptions.tsx:85
+#: src/pages/components/GeneralOptions.tsx:86
 msgctxt "options:general:filenameToken"
 msgid "Download Datetime"
 msgstr "Data e hora do download"
 
-#: src/pages/components/GeneralOptions.tsx:95
+#: src/pages/components/GeneralOptions.tsx:96
 msgctxt "options:general:filenameToken"
 msgid "Download Timestamp"
 msgstr "Timestamp do download"
 
-#: src/pages/components/GeneralOptions.tsx:90
+#: src/pages/components/GeneralOptions.tsx:91
 msgctxt "options:general:filenameToken"
 msgid "Download_Datetime"
 msgstr "Download_DataHora"
 
-#: src/pages/components/GeneralOptions.tsx:70
+#: src/pages/components/GeneralOptions.tsx:71
 msgctxt "options:general:filenameToken"
 msgid "Hash"
 msgstr "Hash"
 
-#: src/pages/components/GeneralOptions.tsx:75
+#: src/pages/components/GeneralOptions.tsx:76
 msgctxt "options:general:filenameToken"
 msgid "Serial"
 msgstr "Serial"
 
-#: src/pages/components/GeneralOptions.tsx:100
+#: src/pages/components/GeneralOptions.tsx:101
 msgctxt "options:general:filenameToken"
 msgid "Tweet Date"
 msgstr "Data do tweet"
 
-#: src/pages/components/GeneralOptions.tsx:105
+#: src/pages/components/GeneralOptions.tsx:106
 msgctxt "options:general:filenameToken"
 msgid "Tweet Datetime"
 msgstr "Data e hora do tweet"
 
-#: src/pages/components/GeneralOptions.tsx:65
+#: src/pages/components/GeneralOptions.tsx:66
 msgctxt "options:general:filenameToken"
 msgid "Tweet ID"
 msgstr "ID do tweet"
 
-#: src/pages/components/GeneralOptions.tsx:115
+#: src/pages/components/GeneralOptions.tsx:116
 msgctxt "options:general:filenameToken"
 msgid "Tweet Timestamp"
 msgstr "Timestamp do tweet"
 
-#: src/pages/components/GeneralOptions.tsx:110
+#: src/pages/components/GeneralOptions.tsx:111
 msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "Tweet_DataHora"
 
-#: src/pages/components/History.tsx:555
+#: src/pages/components/History.tsx:560
 msgctxt "options:history"
 msgid "Are you sure you want to import this history file?"
 msgstr "Tem certeza que deseja importar este arquivo de histórico?"
 
-#: src/pages/components/History.tsx:537
+#: src/pages/components/History.tsx:542
 msgctxt "options:history"
 msgid ""
 "Cannot access the selected file. Please grant permission to read the file "
@@ -480,125 +481,125 @@ msgstr ""
 "Não foi possível acessar o arquivo selecionado. Conceda permissão de "
 "leitura e tente novamente."
 
-#: src/pages/components/History.tsx:369
 #: src/pages/components/History.tsx:374
+#: src/pages/components/History.tsx:379
 msgctxt "options:history"
 msgid "Export"
 msgstr "Exportar"
 
-#: src/pages/components/History.tsx:687
+#: src/pages/components/History.tsx:692
 msgctxt "options:history"
 msgid "Failed to export file."
 msgstr "Falha ao exportar o arquivo."
 
-#: src/pages/components/History.tsx:568
+#: src/pages/components/History.tsx:573
 msgctxt "options:history"
 msgid "Failed to import file."
 msgstr "Falha ao importar o arquivo."
 
-#: src/pages/components/History.tsx:360
-#: src/pages/components/History.tsx:366
+#: src/pages/components/History.tsx:365
+#: src/pages/components/History.tsx:371
 msgctxt "options:history"
 msgid "Import"
 msgstr "Importar"
 
-#: src/pages/components/History.tsx:565
+#: src/pages/components/History.tsx:570
 msgctxt "options:history"
 msgid "Invalid format."
 msgstr "Formato inválido."
 
-#: src/pages/components/History.tsx:319
+#: src/pages/components/History.tsx:324
 msgctxt "options:history"
 msgid "Next page"
 msgstr "Próxima página"
 
-#: src/pages/components/History.tsx:303
+#: src/pages/components/History.tsx:308
 msgctxt "options:history"
 msgid "Previous page"
 msgstr "Página anterior"
 
-#: src/pages/components/History.tsx:341
+#: src/pages/components/History.tsx:346
 msgctxt "options:history"
 msgid "Refresh"
 msgstr "Atualizar"
 
-#: src/pages/components/History.tsx:573
+#: src/pages/components/History.tsx:578
 msgctxt "options:history"
 msgid "The history file has been imported successfully."
 msgstr "O arquivo de histórico foi importado com sucesso."
 
-#: src/pages/components/History.tsx:422
+#: src/pages/components/History.tsx:427
 msgctxt "options:history:input:placeholder"
 msgid "Username"
 msgstr "Nome de usuário"
 
-#: src/pages/components/History.tsx:154
+#: src/pages/components/History.tsx:159
 msgctxt "options:history:mediaType"
 msgid "Image"
 msgstr "Imagem"
 
-#: src/pages/components/History.tsx:160
-#: src/pages/components/History.tsx:163
+#: src/pages/components/History.tsx:165
+#: src/pages/components/History.tsx:168
 msgctxt "options:history:mediaType"
 msgid "Mixed"
 msgstr "Misto"
 
-#: src/pages/components/History.tsx:157
+#: src/pages/components/History.tsx:162
 msgctxt "options:history:mediaType"
 msgid "Video"
 msgstr "Vídeo"
 
-#: src/pages/components/History.tsx:437
+#: src/pages/components/History.tsx:442
 msgctxt "options:history:mediaType:option"
 msgid "All"
 msgstr "Todos"
 
-#: src/pages/components/History.tsx:440
+#: src/pages/components/History.tsx:445
 msgctxt "options:history:mediaType:option"
 msgid "Image"
 msgstr "Imagem"
 
-#: src/pages/components/History.tsx:446
+#: src/pages/components/History.tsx:451
 msgctxt "options:history:mediaType:option"
 msgid "Mixed"
 msgstr "Misto"
 
-#: src/pages/components/History.tsx:443
+#: src/pages/components/History.tsx:448
 msgctxt "options:history:mediaType:option"
 msgid "Video"
 msgstr "Vídeo"
 
-#: src/pages/components/History.tsx:429
+#: src/pages/components/History.tsx:434
 msgctxt "options:history:select"
 msgid "Select media type"
 msgstr "Selecionar tipo de mídia"
 
-#: src/pages/components/History.tsx:227
+#: src/pages/components/History.tsx:232
 msgctxt "options:history:table:head"
 msgid "actions"
 msgstr "ações"
 
-#: src/pages/components/History.tsx:226
+#: src/pages/components/History.tsx:231
 msgctxt "options:history:table:head"
 msgid "download time"
 msgstr "hora do download"
 
-#: src/pages/components/History.tsx:225
+#: src/pages/components/History.tsx:230
 msgctxt "options:history:table:head"
 msgid "post time"
 msgstr "hora da publicação"
 
-#: src/pages/components/History.tsx:222
+#: src/pages/components/History.tsx:227
 msgctxt "options:history:table:head"
 msgid "thumbnail"
 msgstr "miniatura"
 
-#: src/pages/components/History.tsx:224
+#: src/pages/components/History.tsx:229
 msgctxt "options:history:table:head"
 msgid "type"
 msgstr "tipo"
 
-#: src/pages/components/History.tsx:223
+#: src/pages/components/History.tsx:228
 msgctxt "options:history:table:head"
 msgid "user"
 msgstr "usuário"

@@ -31,7 +31,7 @@ describe('unit test for FeatureSwitch', () => {
 })
 
 describe('unit test for RichFeatureSwitch', () => {
-  it('can render properly with info message', () => {
+  it('can render properly with info message', async () => {
     const mockChange = jest.fn()
 
     const { container, unmount } = render(
@@ -49,12 +49,8 @@ describe('unit test for RichFeatureSwitch', () => {
     const label = screen.getByTestId('feature-switch-label')
     const switch_ = screen.getByTestId<HTMLInputElement>('feature-switch')
 
-    waitFor(() => {
-      expect(screen.getByTestId('feature-switch-helper-text')).toBeVisible()
-      expect(screen.getByTestId('kappa')).toBeVisible()
-      expect(screen.getByText('some information')).toBeVisible()
-      expect(label).toHaveStyle({ cursor: 'pointer' })
-    })
+    expect(screen.getByTestId('kappa')).toBeVisible()
+    expect(label).toHaveStyle({ cursor: 'pointer' })
 
     fireEvent(label, new MouseEvent('click'))
     expect(mockChange).toHaveBeenCalledTimes(1)
@@ -63,10 +59,15 @@ describe('unit test for RichFeatureSwitch', () => {
 
     expect(container).toMatchSnapshot()
 
+    // The helper text fades in.
+    const helperText = screen.getByTestId('feature-switch-helper-text')
+    expect(helperText).toHaveTextContent('some information')
+    await waitFor(() => expect(helperText).toBeVisible())
+
     unmount()
   })
 
-  it('can render properly with error message', () => {
+  it('can render properly with error message', async () => {
     const mockChange = jest.fn()
 
     const { container, unmount } = render(
@@ -84,12 +85,8 @@ describe('unit test for RichFeatureSwitch', () => {
     const label = screen.getByTestId('feature-switch-label')
     const switch_ = screen.getByTestId<HTMLInputElement>('feature-switch')
 
-    waitFor(() => {
-      expect(screen.getByTestId('feature-switch-helper-text')).toBeVisible()
-      expect(screen.getByTestId('kappa')).toBeVisible()
-      expect(screen.getByText('some information')).toBeVisible()
-      expect(label).toHaveStyle({ cursor: 'pointer' })
-    })
+    expect(screen.getByTestId('kappa')).toBeVisible()
+    expect(label).toHaveStyle({ cursor: 'pointer' })
 
     fireEvent(label, new MouseEvent('click'))
     expect(mockChange).toHaveBeenCalledTimes(1)
@@ -97,6 +94,11 @@ describe('unit test for RichFeatureSwitch', () => {
     expect(mockChange).toHaveBeenCalledTimes(2)
 
     expect(container).toMatchSnapshot()
+
+    // The helper text fades in.
+    const helperText = screen.getByTestId('feature-switch-helper-text')
+    expect(helperText).toHaveTextContent('some information')
+    await waitFor(() => expect(helperText).toBeVisible())
 
     unmount()
   })
@@ -118,11 +120,11 @@ describe('unit test for RichFeatureSwitch', () => {
     const label = screen.getByTestId('feature-switch-label')
     const switch_ = screen.getByTestId<HTMLInputElement>('feature-switch')
 
-    waitFor(() => {
-      expect(screen.getByTestId('feature-switch-helper-text')).not.toBeVisible()
-      expect(screen.getByTestId('kappa')).toBeVisible()
-      expect(label).toHaveStyle({ cursor: 'default' })
-    })
+    expect(
+      screen.queryByTestId('feature-switch-helper-text')
+    ).not.toBeInTheDocument()
+    expect(screen.getByTestId('kappa')).toBeVisible()
+    expect(label).toHaveStyle({ cursor: 'default' })
 
     fireEvent(label, new MouseEvent('click'))
     expect(mockChange).toHaveBeenCalledTimes(1)
@@ -152,10 +154,8 @@ describe('unit test for RichFeatureSwitch', () => {
     const label = screen.getByTestId('feature-switch-label')
     const switch_ = screen.getByTestId<HTMLInputElement>('feature-switch')
 
-    waitFor(() => {
-      expect(screen.getByTestId('kappa')).toBeVisible()
-      expect(label).toHaveStyle({ cursor: 'not-allowed' })
-    })
+    expect(screen.getByTestId('kappa')).toBeVisible()
+    expect(label).toHaveStyle({ cursor: 'not-allowed' })
 
     fireEvent(label, new MouseEvent('click'))
     expect(mockChange).not.toHaveBeenCalled()

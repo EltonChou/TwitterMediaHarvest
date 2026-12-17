@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Add `Account ID` option to `Group Files`, so downloads can be grouped into directories named by the account's user ID, which stays the same when the account changes its username.
+
+### Fixed
+
+- Fix downloads of some tweets that are not cached yet getting stuck without any response (introduced in v4.5.3).
+
 ## [4.5.14] - 2026-12-10
 
 ### Fixed

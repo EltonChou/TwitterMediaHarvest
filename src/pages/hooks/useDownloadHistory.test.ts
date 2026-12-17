@@ -8,13 +8,14 @@ import { MockSearchDownloadHistory } from '#mocks/useCases/searchDownloadHistory
 import { MockSearchTweetIdsByHashTags } from '#mocks/useCases/searchTweetIdsByHashtags'
 import { toErrorResult, toSuccessResult } from '#utils/result'
 import { generatePortableV5DownloadHistory } from '#utils/test/v5PortableDownloadHistory'
+import { waitFor } from '#utils/test/waitFor'
 import type {
   DownloadHistoryQueryResponse,
   SearchDownloadHistoryUseCase,
 } from '../../applicationUseCases/searchDownloadHistory'
 import useDownloadHistory from './useDownloadHistory'
 import { faker } from '@faker-js/faker'
-import { act, renderHook, waitFor } from '@testing-library/react'
+import { act, renderHook } from '@testing-library/react'
 
 describe('unit test for useDownloadHistory hook', () => {
   const mockSearchDownloadHistoryUseCase = new MockSearchDownloadHistoryUseCase(
@@ -357,7 +358,7 @@ describe('unit test for useDownloadHistory hook', () => {
         })
       )
 
-      waitFor(() => expect(mockSearch).toHaveBeenCalledOnce())
+      expect(mockSearch).toHaveBeenCalledOnce()
 
       const importError = await result.current.handler.import(
         data as string | ArrayBuffer
@@ -488,9 +489,7 @@ describe('unit test for useDownloadHistory hook', () => {
         await result.current.handler.clear()
       })
 
-      waitFor(() => {
-        expect(mockClear).toHaveBeenCalledOnce()
-      })
+      expect(mockClear).toHaveBeenCalledOnce()
     })
 
     it('can delete history item by id', async () => {
@@ -511,9 +510,7 @@ describe('unit test for useDownloadHistory hook', () => {
         await result.current.handler.deleteItemById('1')
       })
 
-      waitFor(() => {
-        expect(mockRemove).toHaveBeenCalledOnce()
-      })
+      expect(mockRemove).toHaveBeenCalledOnce()
     })
   })
 

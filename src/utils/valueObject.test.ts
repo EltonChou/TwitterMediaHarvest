@@ -1,5 +1,5 @@
 import { ValueObject } from '../domain/valueObjects/base'
-import { propsExtractor } from './valuObject'
+import { propsExtractor } from './valueObject'
 
 describe('propExtractor', () => {
   it('should extract specified properties from an object', () => {

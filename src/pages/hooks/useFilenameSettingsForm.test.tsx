@@ -1,13 +1,12 @@
 /**
  * @jest-environment jsdom
  */
-import {
-  AggregationToken,
-  FilenameSetting,
-} from '#domain/valueObjects/filenameSetting'
+import { FilenameSetting } from '#domain/valueObjects/filenameSetting'
+import AggregationToken from '#enums/AggregationToken'
 import PatternToken from '#enums/patternToken'
 import { MockFilenameSettingRepository } from '#mocks/repositories/filenameSetting'
 import { emitStorageChange } from '#mocks/storageOnChanged'
+import { waitFor } from '#utils/test/waitFor'
 import useFilenameSettingsForm from './useFilenameSettingsForm'
 import { faker } from '@faker-js/faker/locale/en'
 import {
@@ -17,7 +16,6 @@ import {
   render,
   renderHook,
   screen,
-  waitFor,
 } from '@testing-library/react'
 import React from 'react'
 

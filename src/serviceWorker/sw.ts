@@ -45,7 +45,18 @@ Browser.runtime.onConnect.addListener(port => {
 })
 
 Browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  messageRouter.handle({ message, sender, response: sendResponse })
+  messageRouter.handle({
+    message,
+    sender,
+    response: (resp: unknown) => {
+      try {
+        sendResponse(resp)
+      } catch (error) {
+        // eslint-disable-next-line no-console
+        console.error(error)
+      }
+    },
+  })
   return true
 })
 

@@ -7,9 +7,10 @@ import type {
   ISettingsRepository,
   ISettingsVORepository,
 } from '#domain/repositories/settings'
-import type { FilenameSetting } from '#domain/valueObjects/filenameSetting'
+import { type FilenameSetting } from '#domain/valueObjects/filenameSetting'
 import { TweetMediaFile } from '#domain/valueObjects/tweetMediaFile'
 import { TweetUser } from '#domain/valueObjects/tweetUser'
+import AggregationToken from '#enums/AggregationToken'
 import PatternToken from '#enums/patternToken'
 import { getText as i18n } from '#libs/i18n'
 import useDownloadSettings from '#pages/hooks/useDownloadSettings'
@@ -313,7 +314,8 @@ interface FileAggregationFeatureProps extends Pick<
   'isOn' | 'handleClick'
 > {
   isDisabled: boolean
-  toggle: () => void
+  groupBy: AggregationToken
+  setGroupBy: (token: AggregationToken) => void
 }
 
 const FileAggregationFeature = (props: FileAggregationFeatureProps) => (
@@ -325,9 +327,16 @@ const FileAggregationFeature = (props: FileAggregationFeatureProps) => (
     cursor="pointer"
     testId="fileAggregation-feature-switch"
   >
-    <Select isDisabled={props.isDisabled} onChange={props.toggle}>
-      <option value="{account}">
+    <Select
+      isDisabled={props.isDisabled}
+      value={props.groupBy}
+      onChange={e => props.setGroupBy(e.target.value as AggregationToken)}
+    >
+      <option value={AggregationToken.Account}>
         {i18n('Account', 'options:general:filenameToken')}
+      </option>
+      <option value={AggregationToken.AccountId}>
+        {i18n('Account ID', 'options:general:filenameToken')}
       </option>
     </Select>
   </RichFeatureSwitch>
@@ -391,7 +400,8 @@ const GeneralOptions = (props: GeneralOptionsProps) => {
           />
           <FileAggregationFeature
             isDisabled={!filenameSetting.mapBy(props => props.fileAggregation)}
-            toggle={formHandler.toggleAggregationToken}
+            groupBy={filenameSetting.mapBy(props => props.groupBy)}
+            setGroupBy={formHandler.setAggregationToken}
             isOn={filenameSetting.mapBy(props => props.fileAggregation)}
             handleClick={formHandler.toggleAggregationToken}
           />

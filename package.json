@@ -192,9 +192,10 @@
     "check:flags": "cross-env ./utils/check-flags.mjs",
     "check:bundle": "cross-env ./utils/check-bundle.mjs",
     "check:all": "yarn check:envfile && yarn locale:extract --check && yarn locale:check && yarn check:changelog && yarn check:translations && yarn check:flags && yarn typecheck",
-    "test:e2e": "playwright test",
-    "test:e2e:chrome": "playwright test --project=chrome-extension",
-    "test:e2e:ui": "playwright test --ui"
+    "test:e2e": "bddgen && playwright test",
+    "test:e2e:chrome": "bddgen && playwright test --project=chrome-extension",
+    "test:e2e:smoke": "bddgen && playwright test --grep @smoke",
+    "test:e2e:ui": "bddgen && playwright test --ui"
   },
   "repository": {
     "type": "git",

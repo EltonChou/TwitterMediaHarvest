@@ -457,6 +457,11 @@ exports[`unit test for GeneralOptions component can render properly 1`] = `
                   >
                     Account
                   </option>
+                  <option
+                    value="{accountId}"
+                  >
+                    Account ID
+                  </option>
                 </select>
                 <div
                   class="chakra-select__icon-wrapper css-162mkon"
@@ -987,6 +992,11 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                     value="{account}"
                   >
                     Account
+                  </option>
+                  <option
+                    value="{accountId}"
+                  >
+                    Account ID
                   </option>
                 </select>
                 <div
@@ -1519,6 +1529,11 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                   >
                     Account
                   </option>
+                  <option
+                    value="{accountId}"
+                  >
+                    Account ID
+                  </option>
                 </select>
                 <div
                   class="chakra-select__icon-wrapper css-162mkon"
@@ -2048,6 +2063,11 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                     value="{account}"
                   >
                     Account
+                  </option>
+                  <option
+                    value="{accountId}"
+                  >
+                    Account ID
                   </option>
                 </select>
                 <div
@@ -2580,6 +2600,11 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                   >
                     Account
                   </option>
+                  <option
+                    value="{accountId}"
+                  >
+                    Account ID
+                  </option>
                 </select>
                 <div
                   class="chakra-select__icon-wrapper css-162mkon"
@@ -3111,6 +3136,11 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                   >
                     Account
                   </option>
+                  <option
+                    value="{accountId}"
+                  >
+                    Account ID
+                  </option>
                 </select>
                 <div
                   class="chakra-select__icon-wrapper css-162mkon"
@@ -3640,6 +3670,11 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                     value="{account}"
                   >
                     Account
+                  </option>
+                  <option
+                    value="{accountId}"
+                  >
+                    Account ID
                   </option>
                 </select>
                 <div
