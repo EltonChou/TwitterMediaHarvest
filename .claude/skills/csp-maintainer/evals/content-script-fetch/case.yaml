@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: content-script-fetch
+expected_outcome: |
+  Explains that the extension CSP does not govern content scripts, and does not add the source.

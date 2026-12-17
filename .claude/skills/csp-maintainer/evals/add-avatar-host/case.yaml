@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: add-avatar-host
+expected_outcome: |
+  Only img-src gains https://abs.twimg.com, in both shipped MV3 manifests.
