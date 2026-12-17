@@ -16,10 +16,16 @@ the other way round.
 - `ci:all` runs `ci` in every workspace and silently skips a workspace that has
   no `ci` script.
 - `test.yml` is both the PR check and the first job of `bump-version.yml`.
-  `release.yml` and `release-legacy.yml` run their own copies of the checks and
-  builds, so a script change often affects several files.
-- `bump-version.yml`, `release.yml` and `release-legacy.yml` publish to users.
-  Never trigger them to test a change.
+  `release.yml` runs its own copy of the checks and builds, so a script change
+  often affects several files.
+- `bump-version.yml` and `release.yml` publish to users. Never trigger them to
+  test a change.
+- `release.yml` signs the XPI with `yarn dlx web-ext@<version>`, because that job
+  does not install dependencies. Keep the version equal to the one in
+  `yarn.lock`.
+- `release.yml` also sends Mozilla the source code. Reviewers rebuild it with the
+  "Build from source" steps in `README.md`, so keep those steps and the Node.js
+  version equal to the Firefox build in `release.yml`.
 
 ## Workflow
 

@@ -301,14 +301,36 @@ jobs:
         with:
           name: ${{ env.artifact-prefix }}-firefox
 
+      # Mozilla requires the source code because the extension is bundled. The
+      # source includes only the env values that the build puts in the extension.
+      - name: Archive source code for Mozilla review
+        id: source-code
+        shell: bash
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+          ARCHIVE: ${{ runner.temp }}/source.zip
+        run: |
+          keys=$(cut -d= -f1 sample.env)
+          base64 -d <<< "$ENV_FILE" | grep -E "^($(paste -sd'|' <<< "$keys"))=" > .env
+          for key in $keys; do
+            if ! grep -q "^$key=" .env; then
+              echo "error: $key not found in .env file" >&2
+              exit 1
+            fi
+          done
+
+          git archive --format=zip --add-file=.env -o "$ARCHIVE" HEAD
+          echo "archive=$ARCHIVE" >> "$GITHUB_OUTPUT"
+
       - name: Sign Firefox xpi
         continue-on-error: true
         run: |
-          npx web-ext sign \
+          yarn dlx web-ext@10.8.0 sign \
             -s ${{ steps.artifact.outputs.download-path }}/build/firefox-signed \
             -a dist \
             --ignore-files "*.map" \
             --channel unlisted \
+            --upload-source-code "${{ steps.source-code.outputs.archive }}" \
             --api-key ${{ secrets.FF_JWT_ISSUER }} \
             --api-secret ${{ secrets.FF_JWT_SECRET }}
 
