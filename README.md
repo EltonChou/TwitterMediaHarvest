@@ -41,7 +41,7 @@ No sign-in required. No third-party services. Works directly in your browser.
 
 These steps build the signed Firefox version on Linux, macOS or Windows. They need Node.js 26 and Corepack (`npm install -g corepack`). Corepack provides the Yarn version set in `package.json`.
 
-1. Get the `.env` file. The source archive sent to Mozilla already has it. In a clone of this repository, run `cp sample.env .env` instead. The output then has placeholder values.
+1. Run `cp sample.env .env`. The output then has placeholder values.
 
 2. Build the extension:
 
@@ -49,10 +49,10 @@ These steps build the signed Firefox version on Linux, macOS or Windows. They ne
    corepack enable
    yarn install --immutable
    yarn build:tools
-   yarn build:firefox:all:self-sign
+   yarn build:chrome:all:dev
    ```
 
-The output is in `build/firefox-signed/`. The source maps (`*.map`) are not part of the published extension.
+The output is in `build/chrome/`. The source maps (`*.map`) are not part of the published extension.
 
 ## Contributing
 
