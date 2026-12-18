@@ -3,10 +3,10 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
-import { CaptureResponseMessage } from '#libs/webExtMessage'
+import { CaptureResponseMessage, makeErrorResponse } from '#libs/webExtMessage'
 import { CaptureResponseAndCache } from '../../applicationUseCases/captureResponseAndCache'
 import type { InfraProvider } from '../../applicationUseCases/captureResponseAndCache'
-import { type MessageContextHandler, makeErrorResponse } from '../messageRouter'
+import type { MessageContextHandler } from '../messageRouter'
 
 const captureResponseHandler = (
   infra: InfraProvider

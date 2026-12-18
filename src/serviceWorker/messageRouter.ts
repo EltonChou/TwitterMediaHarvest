@@ -5,10 +5,9 @@
  */
 import {
   WebExtAction,
-  WebExtMessageErrorResponse,
   WebExtMessageObject,
+  makeErrorResponse,
 } from '#libs/webExtMessage'
-import { ensureError } from '#utils/error'
 import Joi from 'joi'
 import type { Runtime } from 'webextension-polyfill'
 
@@ -29,13 +28,6 @@ const messageSchema: Joi.ObjectSchema<WebExtMessageObject<WebExtAction>> =
   Joi.object({
     action: Joi.string().required(),
   }).unknown(true)
-
-export const makeErrorResponse = (
-  reason: string
-): WebExtMessageErrorResponse => ({
-  status: 'error',
-  reason,
-})
 
 export class MessageRouter implements WebExtMessageRouter {
   private routeMap: Map<WebExtAction, MessageContextHandler>
@@ -58,10 +50,7 @@ export class MessageRouter implements WebExtMessageRouter {
 
     try {
       if (handler) await handler(ctx)
-      else
-        ctx.response(
-          makeErrorResponse('Invalid action' + `(action: ${value.action})`)
-        )
+      else ctx.response(makeErrorResponse(`Invalid action: ${value.action}`))
     } catch (error) {
       /* eslint-disable no-console */
       console.groupCollapsed('Failed to handle action:', value.action)
@@ -69,11 +58,7 @@ export class MessageRouter implements WebExtMessageRouter {
       console.groupEnd()
       /* eslint-enable no-console */
       ctx.response(
-        makeErrorResponse(
-          new Error(`Failed to handle action (${value.action}).`, {
-            cause: ensureError(error),
-          }).message
-        )
+        makeErrorResponse(`Failed to handle action: ${value.action}.`)
       )
     }
   }

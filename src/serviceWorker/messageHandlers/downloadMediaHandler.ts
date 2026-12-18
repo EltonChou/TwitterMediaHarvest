@@ -5,14 +5,18 @@
  */
 import { TransactionIdProvider } from '#domain/useCases/fetchTweetSolution'
 import { TweetInfo } from '#domain/valueObjects/tweetInfo'
-import { DownloadTweetMediaMessage, sendTabMessage } from '#libs/webExtMessage'
+import {
+  DownloadTweetMediaMessage,
+  makeErrorResponse,
+  sendTabMessage,
+} from '#libs/webExtMessage'
 import { RequestTransactionIdMessage } from '#libs/webExtMessage/messages/requestTransactionId'
 import { toErrorResult, toSuccessResult } from '#utils/result'
 import {
   DownloadTweetMedia,
   type InfraProvider,
 } from '../../applicationUseCases/downloadTweetMedia'
-import { type MessageContextHandler, makeErrorResponse } from '../messageRouter'
+import type { MessageContextHandler } from '../messageRouter'
 import { Runtime, Tabs } from 'webextension-polyfill'
 
 const _isSenderTab = (
