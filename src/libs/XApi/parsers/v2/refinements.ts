@@ -31,8 +31,8 @@ export const isTimelineTimelineModule = (
   content.__typename === 'TimelineTimelineModule'
 
 export const isTimelineTweet = (
-  content: XApi.V2.ItemContent
-): content is XApi.V2.TimelineTweet => content.__typename === 'TimelineTweet'
+  content: XApi.V2.ItemContent | undefined
+): content is XApi.V2.TimelineTweet => content?.__typename === 'TimelineTweet'
 
 export const isTweetWithVisibilityResults = (
   item: { __typename: string } | undefined

@@ -33,7 +33,7 @@ declare namespace XApi.V2 {
     __typename: 'TimelineAddToModule'
     module_items: {
       entry_id: string
-      item: { content: ItemContent }
+      item: ItemContentHolder
     }[]
   }
 
@@ -47,16 +47,21 @@ declare namespace XApi.V2 {
     __typename: string
   }
 
-  interface TimelineTimelineItem extends EntryContent {
+  /** X serves the item under either key, depending on the response. */
+  interface ItemContentHolder {
+    content?: ItemContent
+    itemContent?: ItemContent
+  }
+
+  interface TimelineTimelineItem extends EntryContent, ItemContentHolder {
     __typename: 'TimelineTimelineItem'
-    content: ItemContent
   }
 
   interface TimelineTimelineModule extends EntryContent {
     __typename: 'TimelineTimelineModule'
     items: {
       entry_id: string
-      item: { content: ItemContent }
+      item: ItemContentHolder
     }[]
   }
 
