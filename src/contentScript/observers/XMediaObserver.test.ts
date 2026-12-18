@@ -80,6 +80,68 @@ it('should handle every article in a thread item', async () => {
   await waitFor(() => expect(makeHarvester).toHaveBeenCalledTimes(2))
 })
 
+describe('articles changing inside a mounted list item', () => {
+  const photo = '<a href="/someone/status/1/photo/1"></a>'
+  const post = (media: string) => `
+    <div><a href="/someone/status/1"></a><article>
+      <a href="/someone/status/1"></a>${media}
+    </article></div>`
+  const repost = (media: string) => `
+    <div><a href="/someone/status/1"></a><article>
+      <article>
+        <a href="/someone/status/1"></a><div class="media">${media}</div>
+      </article>
+    </article></div>`
+  const item = () => document.querySelector('li')!
+  const replaceContent = (html: string) => () => {
+    item().innerHTML = html
+  }
+
+  it.each([
+    {
+      name: 'a post is replaced',
+      initial: post(photo),
+      change: replaceContent(post(photo)),
+    },
+    {
+      name: 'a repost is replaced',
+      initial: repost(photo),
+      change: replaceContent(repost(photo)),
+    },
+    {
+      name: 'an empty item is filled',
+      initial: '',
+      change: replaceContent(repost(photo)),
+    },
+    {
+      name: 'the video of a repost mounts later',
+      initial: repost(''),
+      change: () =>
+        item().querySelector('.media')!.append(document.createElement('video')),
+    },
+  ])(
+    'should handle the outer article when $name',
+    async ({ initial, change }) => {
+      document.body.innerHTML = `
+    <main><section><div><ul>
+      <li>${initial}</li><li><article></article></li>
+    </ul></div></section></main>`
+      const observer = new XMediaObserver()
+      observer.observeRoot()
+      observer.observeStream()
+      await flush()
+      expect(makeHarvester).not.toHaveBeenCalled()
+
+      change()
+
+      await waitFor(() => expect(makeHarvester).toHaveBeenCalledTimes(1))
+      expect(makeHarvester).toHaveBeenCalledWith(
+        item().querySelector('article')
+      )
+    }
+  )
+})
+
 const viewerBar = `
   <div id="viewer-bar"><div role="group">
     <button data-engagement-action="share"></button>

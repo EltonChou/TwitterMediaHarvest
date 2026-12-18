@@ -45,6 +45,12 @@ const isOwnMutation = (mutations: MutationRecord[]) =>
       )
   )
 
+/** A repost nests the original article inside its own; the outer one gets the button. */
+const getOutermostArticle = (article: HTMLElement): HTMLElement => {
+  const outer = article.parentElement?.closest<HTMLElement>('article')
+  return outer ? getOutermostArticle(outer) : article
+}
+
 const isMediaViewerLoaded = () => Boolean(getMediaViewer())
 
 /** Failed media unmounts the viewer's action bar; its thread still shows. */
@@ -91,7 +97,8 @@ export default class XMediaObserver implements IHarvestObserver {
     }
 
     // Only a new stream needs a full scan. Otherwise check the touched articles:
-    // media such as videos mounts after its article.
+    // media such as videos mounts after its article, and the virtualized stream
+    // swaps articles inside list items that stay mounted.
     const rootMutationCallback: MutationCallback = mutations => {
       if (isOwnMutation(mutations)) return
       if ((isStreamLoaded() && !isStreamObserved()) || isMediaViewerLoaded()) {
@@ -102,11 +109,20 @@ export default class XMediaObserver implements IHarvestObserver {
 
       const articles = new Set<HTMLElement>()
       const grids = new Set<HTMLElement>()
+      const addArticle = (touched: HTMLElement) => {
+        const article = getOutermostArticle(touched)
+        if (canArticleBeAppended(article)) articles.add(article)
+      }
       for (const { target, addedNodes } of mutations) {
         if (!(target instanceof Element)) continue
-        const article = target.closest('article')
-        if (article instanceof HTMLElement && canArticleBeAppended(article))
-          articles.add(article)
+        const touched = target.closest<HTMLElement>('article')
+        if (touched) addArticle(touched)
+        else
+          for (const node of addedNodes) {
+            if (!(node instanceof HTMLElement)) continue
+            if (node.matches('article')) addArticle(node)
+            else $$('article', node).forEach(addArticle)
+          }
         if (!this.options.autoRevealNsfw) continue
         // Tiles append inside the grid.
         const grid = target.closest<HTMLElement>(Grid)

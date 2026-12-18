@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - Fix downloads of some tweets that are not cached yet getting stuck without any response (introduced in v4.5.3).
 - Fix tweets in the profile Articles tab not being cached after X changed its response format, so downloads from that page use the cached tweet data again.
+- Fix download buttons disappearing or not showing up when more posts load while scrolling, such as in the profile Reposts tab.
 
 ## [4.5.14] - 2026-12-10
 
