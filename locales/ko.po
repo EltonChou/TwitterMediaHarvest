@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.14)\n"
-"POT-Creation-Date: 2026-12-18 13:42+0800\n"
+"POT-Creation-Date: 2026-12-18 18:31+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -298,22 +298,22 @@ msgid ""
 "blurred content automatically."
 msgstr "트윗이 민감한 콘텐츠로 표시되었을 때 이 기능은 흐린 콘텐츠를 자동으로 표시할 수 있습니다."
 
-#: src/pages/components/FootBar.tsx:64
+#: src/pages/components/FootBar.tsx:60
 msgctxt "options:footBar:button"
 msgid "Buy me a coffee"
 msgstr "소주 한잔 사주기"
 
-#: src/pages/components/FootBar.tsx:46
+#: src/pages/components/FootBar.tsx:42
 msgctxt "options:footBar:button"
 msgid "Rate it"
 msgstr "평가하기"
 
-#: src/pages/components/FootBar.tsx:30
+#: src/pages/components/FootBar.tsx:26
 msgctxt "options:footBar:text"
 msgid "Do you like Media Harvest?"
 msgstr "Media Harvest가 마음에 드시나요?"
 
-#: src/pages/components/FootBar.tsx:49
+#: src/pages/components/FootBar.tsx:45
 msgctxt "options:footBar:text"
 msgid "or"
 msgstr "또는"
@@ -584,34 +584,34 @@ msgctxt "options:history:table:head"
 msgid "user"
 msgstr "사용자"
 
-#: src/pages/components/IntegrationOptions.tsx:24
+#: src/pages/components/IntegrationOptions.tsx:20
 msgctxt "options:integrations"
 msgid "Aria2-Explorer"
 msgstr "Aria2-Explorer"
 
-#: src/pages/components/IntegrationOptions.tsx:95
+#: src/pages/components/IntegrationOptions.tsx:91
 msgctxt "options:integrations"
 msgid "Dispatch download to Aria2"
 msgstr "다운로드를 Aria2로 전달"
 
-#: src/pages/components/IntegrationOptions.tsx:83
+#: src/pages/components/IntegrationOptions.tsx:79
 msgctxt "options:integrations"
 msgid "Filename Detector"
 msgstr "파일명 감지기"
 
-#: src/pages/components/IntegrationOptions.tsx:84
+#: src/pages/components/IntegrationOptions.tsx:80
 msgctxt "options:integrations"
 msgid ""
 "The detector can notify user when the filename is modified by other "
 "extensions."
 msgstr "감지기는 파일명이 다른 확장 프로그램에 의해 수정될 때 사용자에게 알릴 수 있습니다."
 
-#: src/pages/components/IntegrationOptions.tsx:72
+#: src/pages/components/IntegrationOptions.tsx:68
 msgctxt "options:integrations"
 msgid "This integration is not compatible with {{platform}}"
 msgstr "이 통합은 {{platform}}과(와) 호환되지 않습니다"
 
-#: src/pages/components/IntegrationOptions.tsx:25
+#: src/pages/components/IntegrationOptions.tsx:21
 msgctxt "options:integrations"
 msgid "Transfer the download to Aria2 via {{aria2-extension}}."
 msgstr "{{aria2-extension}}을(를) 통해 다운로드를 Aria2로 전달합니다."
@@ -657,22 +657,22 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "민감 미디어 자동 표시"
 
-#: src/pages/app/Popup.tsx:211
+#: src/pages/app/Popup.tsx:207
 msgctxt "popup"
 msgid "Buy me a coffee!"
 msgstr "소주 한잔 사주세요!"
 
-#: src/pages/app/Popup.tsx:193
+#: src/pages/app/Popup.tsx:189
 msgctxt "popup"
 msgid "Changelog"
 msgstr "변경 기록"
 
-#: src/pages/app/Popup.tsx:123
+#: src/pages/app/Popup.tsx:119
 msgctxt "popup"
 msgid "Rate it"
 msgstr "평가하기"
 
-#: src/pages/app/Popup.tsx:130
+#: src/pages/app/Popup.tsx:126
 msgctxt "popup"
 msgid "Report issues"
 msgstr "문제 보고"
