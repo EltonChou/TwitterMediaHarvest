@@ -40,11 +40,21 @@ describe('createElementFromHTML', () => {
   ])('creates an element from $name', ({ html, tag, namespace }) => {
     const element = createElementFromHTML(html)
 
-    expect(element.tagName).toBe(tag)
-    expect(element.namespaceURI).toBe(namespace)
-    expect(element.outerHTML).toBe(
+    expect(element?.tagName).toBe(tag)
+    expect(element?.namespaceURI).toBe(namespace)
+    expect(element?.outerHTML).toBe(
       html.trim().replace('<path d="M0,0"/>', '<path d="M0,0"></path>')
     )
+  })
+
+  it.each([
+    { name: 'an empty string', html: '' },
+    { name: 'whitespace only', html: '  \n ' },
+    { name: 'plain text', html: 'not html' },
+    { name: 'a comment', html: '<!-- comment -->' },
+    { name: 'a stray closing tag', html: '</div>' },
+  ])('returns null for $name', ({ html }) => {
+    expect(createElementFromHTML(html)).toBeNull()
   })
 
   it('does not assign to innerHTML', () => {

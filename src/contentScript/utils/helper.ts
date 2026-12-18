@@ -7,13 +7,14 @@ import { isBusinessRelatedTweet } from './checker'
 import { $, $$ } from 'select-dom'
 
 /**
- * Create HTMLElement from html string.
+ * Create an element from html string.
  *
- * @param htmlString A valid html string.
+ * @param htmlString An html string.
+ * @returns The first element, or `null` when the string has none.
  */
-export const createElementFromHTML = (htmlString: string): HTMLElement => {
+export const createElementFromHTML = (htmlString: string): Element | null => {
   const { body } = new DOMParser().parseFromString(htmlString, 'text/html')
-  return body.firstElementChild as HTMLElement
+  return body.firstElementChild
 }
 /**
  * The media grid has no reveal button: a `blur-*` wrapper holds the image and

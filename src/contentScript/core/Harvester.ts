@@ -58,7 +58,7 @@ const getIconStyle = <T extends HTMLElement>(icon: T) =>
 const swapIcon = <T extends HTMLElement>(icon: T) =>
   pipe(
     E.of(icon),
-    E.flatMap(flow(getIconStyle, makeButtonIcon, E.of)),
+    E.flatMap(flow(getIconStyle, makeButtonIcon)),
     E.tap(buttonIcon => pipe(icon.replaceWith(buttonIcon), E.of))
   )
 
@@ -119,14 +119,17 @@ export const makeHarvestButton = (article: HTMLElement) =>
 
 const wrapButton = (mode: TweetMode) => (button: HTMLElement) =>
   pipe(
-    E.of({
-      wrapper: createElementFromHTML(`
+    createElementFromHTML(`
       <div class="harvester ${mode} ${isX() ? 'x' : ''}" data-testid="harvester-button" data-harvest-ref="U2FsdGVkX18434vXoO+1oS21I0YQm8zFX6xy775AvdCpmSEOQHO9ns7wa518zD8t">
         <div aria-haspopup="true" aria-label="Media Harvest" role="button" data-focusable="true" tabindex="0" \
         style="display: flex;justify-content: center;"></div>
       </div>
       `),
-    }),
+    E.fromPredicate(
+      (el): el is HTMLElement => el instanceof HTMLElement,
+      () => 'Failed to create button wrapper.'
+    ),
+    E.bindTo('wrapper'),
     E.tap(({ wrapper }) =>
       pipe(
         wrapper.querySelector('.harvester > div'),
@@ -137,10 +140,14 @@ const wrapButton = (mode: TweetMode) => (button: HTMLElement) =>
     E.map(ctx => ctx.wrapper)
   )
 
-const makeButtonIcon = (svgStyle: string) => {
-  const icon = createElementFromHTML(downloadButtonSVG)
-  icon.setAttribute('class', svgStyle)
-  // this style can prevent the appearance changed when the reply is restricted.
-  icon.setAttribute('style', 'opacity: unset !important;')
-  return icon
-}
+const makeButtonIcon = (svgStyle: string) =>
+  pipe(
+    createElementFromHTML(downloadButtonSVG),
+    E.fromNullable('Failed to create button icon.'),
+    E.tap(icon => {
+      icon.setAttribute('class', svgStyle)
+      // this style can prevent the appearance changed when the reply is restricted.
+      icon.setAttribute('style', 'opacity: unset !important;')
+      return E.right(icon)
+    })
+  )
