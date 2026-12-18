@@ -8,6 +8,7 @@ import {
   WebExtMessageErrorResponse,
   WebExtMessageObject,
 } from '#libs/webExtMessage'
+import { ensureError } from '#utils/error'
 import Joi from 'joi'
 import type { Runtime } from 'webextension-polyfill'
 
@@ -55,11 +56,26 @@ export class MessageRouter implements WebExtMessageRouter {
     if (__DEV__) console.debug('Received runtime message: ' + value.action)
     const handler = this.getHandlerByAction(value.action)
 
-    return handler
-      ? handler(ctx)
-      : ctx.response(
+    try {
+      if (handler) await handler(ctx)
+      else
+        ctx.response(
           makeErrorResponse('Invalid action' + `(action: ${value.action})`)
         )
+    } catch (error) {
+      /* eslint-disable no-console */
+      console.groupCollapsed('Failed to handle action:', value.action)
+      console.error(error, ctx)
+      console.groupEnd()
+      /* eslint-enable no-console */
+      ctx.response(
+        makeErrorResponse(
+          new Error(`Failed to handle action (${value.action}).`, {
+            cause: ensureError(error),
+          }).message
+        )
+      )
+    }
   }
 
   route(action: WebExtAction, handler: MessageContextHandler): this {

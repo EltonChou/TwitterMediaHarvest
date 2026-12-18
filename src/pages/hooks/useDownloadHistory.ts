@@ -11,6 +11,7 @@ import {
 } from '#domain/valueObjects/portableDownloadHistory'
 import { V5PortableDownloadHistoryItemProps } from '#domain/valueObjects/portableDownloadHistoryItem'
 import MediaType from '#enums/mediaType'
+import { ensureError } from '#utils/error'
 import { toErrorResult, toSuccessResult } from '#utils/result'
 import type { ObjectUrl } from '#utils/url'
 import type {
@@ -19,7 +20,6 @@ import type {
 } from '../../applicationUseCases/searchDownloadHistory'
 import { SearchDownloadHistoryUseCase } from '../../applicationUseCases/searchDownloadHistory'
 import { v5PortableDownloadHistoryToDownloadHistories } from '../../mappers/portableDownloadHistory'
-import { toError } from 'fp-ts/lib/Either'
 import Joi from 'joi'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import semver from 'semver'
@@ -317,7 +317,7 @@ const parseJson = (data: string) => {
     const dataJson = JSON.parse(data)
     return toSuccessResult(dataJson)
   } catch (error) {
-    return toErrorResult(toError(error))
+    return toErrorResult(ensureError(error))
   }
 }
 

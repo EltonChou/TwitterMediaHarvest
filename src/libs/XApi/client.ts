@@ -3,6 +3,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
+import { ensureError } from '#utils/error'
 import { toErrorResult, toSuccessResult } from '#utils/result'
 import type {
   FetchTweetCommandInput,
@@ -95,7 +96,7 @@ export class ApiClient implements Client<CommandInputs, CommandOutputs> {
         ? this.makeCacheResult(output)
         : toSuccessResult(output)
     } catch (error) {
-      return toErrorResult(error as Error)
+      return toErrorResult(ensureError(error))
     }
   }
 }

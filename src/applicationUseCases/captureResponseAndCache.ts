@@ -28,6 +28,7 @@ import {
   withRetweetedTweet,
 } from '#libs/XApi/parsers/v2/tweet'
 import { ResponseType } from '#libs/webExtMessage'
+import { ensureError } from '#utils/error'
 import { isErrorResult, toErrorResult, toSuccessResult } from '#utils/result'
 import Joi from 'joi'
 
@@ -324,9 +325,7 @@ const parseJSON = (body: string) => {
     const content = JSON.parse(body)
     return toSuccessResult(content)
   } catch (error) {
-    return toErrorResult(
-      error instanceof Error ? error : new Error(String(error))
-    )
+    return toErrorResult(ensureError(error))
   }
 }
 

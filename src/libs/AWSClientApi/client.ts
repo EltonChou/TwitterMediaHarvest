@@ -4,6 +4,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 import { TimeHelper } from '#helpers/time'
+import { ensureError } from '#utils/error'
 import { toErrorResult, toSuccessResult } from '#utils/result'
 import type {
   CreateClientCommandInput,
@@ -90,7 +91,7 @@ export class ApiClient implements Client<CommandInputs, CommandOutputs> {
 
       return toSuccessResult(output)
     } catch (error) {
-      return toErrorResult(error as Error)
+      return toErrorResult(ensureError(error))
     } finally {
       handler?.destroy()
     }
