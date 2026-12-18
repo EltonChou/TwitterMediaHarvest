@@ -35,21 +35,31 @@ export const enum UtmSource {
   MediaHarvest = 'media-harvest',
 }
 
+export const enum UtmMedium {
+  Extension = 'extension',
+}
+
 export const enum UtmContent {
   RateButton = 'rate-btn',
   SupportButton = 'support-btn',
   IntegrationLink = 'integration-link',
 }
 
+export interface UtmParams {
+  source: UtmSource
+  /** @default UtmMedium.Extension */
+  medium?: UtmMedium
+  content: UtmContent
+}
+
 /** Tag owned destinations (store, Ko-fi) for GA attribution; extension pages send no useful referrer. */
 export const withUtm = (
   url: string,
-  source: UtmSource,
-  content: UtmContent
+  { source, medium = UtmMedium.Extension, content }: UtmParams
 ) => {
   const u = new URL(url)
   u.searchParams.set('utm_source', source)
-  u.searchParams.set('utm_medium', 'extension')
+  u.searchParams.set('utm_medium', medium)
   u.searchParams.set('utm_content', content)
   return u.href
 }

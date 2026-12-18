@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.14)\n"
-"POT-Creation-Date: 2026-12-15 00:30+0800\n"
+"POT-Creation-Date: 2026-12-18 13:42+0800\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Translators <>\n"
 "Language-Team: Turkish\n"
@@ -306,22 +306,22 @@ msgstr ""
 "Tweet hassas içerik olarak işaretlendiğinde, bu özellik bulanık içeriği "
 "otomatik olarak gösterir."
 
-#: src/pages/components/FootBar.tsx:58
+#: src/pages/components/FootBar.tsx:64
 msgctxt "options:footBar:button"
 msgid "Buy me a coffee"
 msgstr "Bana bir çay ısmarla"
 
-#: src/pages/components/FootBar.tsx:39
+#: src/pages/components/FootBar.tsx:46
 msgctxt "options:footBar:button"
 msgid "Rate it"
 msgstr "Derecelendir"
 
-#: src/pages/components/FootBar.tsx:26
+#: src/pages/components/FootBar.tsx:30
 msgctxt "options:footBar:text"
 msgid "Do you like Media Harvest?"
 msgstr "Media Harvest'i beğeniyor musunuz?"
 
-#: src/pages/components/FootBar.tsx:42
+#: src/pages/components/FootBar.tsx:49
 msgctxt "options:footBar:text"
 msgid "or"
 msgstr "veya"
@@ -598,22 +598,22 @@ msgctxt "options:history:table:head"
 msgid "user"
 msgstr "kullanıcı"
 
-#: src/pages/components/IntegrationOptions.tsx:20
+#: src/pages/components/IntegrationOptions.tsx:24
 msgctxt "options:integrations"
 msgid "Aria2-Explorer"
 msgstr "Aria2-Explorer"
 
-#: src/pages/components/IntegrationOptions.tsx:92
+#: src/pages/components/IntegrationOptions.tsx:95
 msgctxt "options:integrations"
 msgid "Dispatch download to Aria2"
 msgstr "İndirmeyi Aria2'ye yönlendir"
 
-#: src/pages/components/IntegrationOptions.tsx:80
+#: src/pages/components/IntegrationOptions.tsx:83
 msgctxt "options:integrations"
 msgid "Filename Detector"
 msgstr "Dosya Adı Dedektörü"
 
-#: src/pages/components/IntegrationOptions.tsx:81
+#: src/pages/components/IntegrationOptions.tsx:84
 msgctxt "options:integrations"
 msgid ""
 "The detector can notify user when the filename is modified by other "
@@ -622,12 +622,12 @@ msgstr ""
 "Dedektör, dosya adı başka uzantılar tarafından değiştirildiğinde "
 "kullanıcıyı bilgilendirir."
 
-#: src/pages/components/IntegrationOptions.tsx:69
+#: src/pages/components/IntegrationOptions.tsx:72
 msgctxt "options:integrations"
 msgid "This integration is not compatible with {{platform}}"
 msgstr "Bu entegrasyon {{platform}} ile uyumlu değil"
 
-#: src/pages/components/IntegrationOptions.tsx:21
+#: src/pages/components/IntegrationOptions.tsx:25
 msgctxt "options:integrations"
 msgid "Transfer the download to Aria2 via {{aria2-extension}}."
 msgstr "İndirmeyi {{aria2-extension}} aracılığıyla Aria2'ye aktar."
@@ -673,22 +673,22 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "Oto. hassas göster"
 
-#: src/pages/app/Popup.tsx:204
+#: src/pages/app/Popup.tsx:211
 msgctxt "popup"
 msgid "Buy me a coffee!"
 msgstr "Bana bir çay ısmarla!"
 
-#: src/pages/app/Popup.tsx:186
+#: src/pages/app/Popup.tsx:193
 msgctxt "popup"
 msgid "Changelog"
 msgstr "Değişiklik Günlüğü"
 
-#: src/pages/app/Popup.tsx:116
+#: src/pages/app/Popup.tsx:123
 msgctxt "popup"
 msgid "Rate it"
 msgstr "Derecelendir"
 
-#: src/pages/app/Popup.tsx:123
+#: src/pages/app/Popup.tsx:130
 msgctxt "popup"
 msgid "Report issues"
 msgstr "Sorun bildir"

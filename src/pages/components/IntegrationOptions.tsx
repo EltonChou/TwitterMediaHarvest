@@ -31,11 +31,10 @@ const Aria2Description = () => {
     <>
       {prefix}
       <Link
-        href={withUtm(
-          Links.aria2Explorer,
-          UtmSource.MediaHarvest,
-          UtmContent.IntegrationLink
-        )}
+        href={withUtm(Links.aria2Explorer, {
+          source: UtmSource.MediaHarvest,
+          content: UtmContent.IntegrationLink,
+        })}
         target="_blank"
         color={'blue.400'}
         {...testIdProps('aria2-ext-link')}
