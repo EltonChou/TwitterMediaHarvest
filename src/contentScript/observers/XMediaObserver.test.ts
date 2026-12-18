@@ -41,9 +41,7 @@ it('should check an article again when its video mounts later', async () => {
   </main>
   `
   const observer = new XMediaObserver()
-  observer.observeRoot()
-  // Mark the stream as observed so only the touched article is handled.
-  observer.observeStream()
+  observer.observeContentSection()
   await flush()
   expect(makeHarvester).not.toHaveBeenCalled()
 
@@ -63,7 +61,7 @@ it('should handle every article in a thread item', async () => {
   </main>
   `
   const observer = new XMediaObserver()
-  observer.observeStream()
+  observer.observeContentSection()
 
   const item = document.createElement('li')
   item.innerHTML = [1, 2]
@@ -127,8 +125,7 @@ describe('articles changing inside a mounted list item', () => {
       <li>${initial}</li><li><article></article></li>
     </ul></div></section></main>`
       const observer = new XMediaObserver()
-      observer.observeRoot()
-      observer.observeStream()
+      observer.observeContentSection()
       await flush()
       expect(makeHarvester).not.toHaveBeenCalled()
 
@@ -140,6 +137,98 @@ describe('articles changing inside a mounted list item', () => {
       )
     }
   )
+})
+
+describe('full scans', () => {
+  const article = `<article>
+    <a href="/someone/status/1"><time></time></a>
+    <a href="/someone/status/1/photo/1"></a>
+  </article>`
+
+  beforeEach(() => {
+    document.head.innerHTML = '<title>Home</title>'
+    document.body.innerHTML = `<main><section><ul><li>${article}</li></ul></section></main>`
+  })
+
+  afterEach(() => {
+    document.head.innerHTML = ''
+  })
+
+  it('should handle articles rendered before observing', async () => {
+    new XMediaObserver().observe()
+
+    await waitFor(() =>
+      expect(makeHarvester).toHaveBeenCalledWith(
+        document.querySelector('article')
+      )
+    )
+  })
+
+  it('should keep following the title after X replaces its node', async () => {
+    new XMediaObserver().observe()
+    await waitFor(() => expect(makeHarvester).toHaveBeenCalled())
+
+    document.head.innerHTML = '<title>Profile</title>'
+    jest.mocked(makeHarvester).mockClear()
+    // Any change in `main` finds the new title.
+    document.querySelector('main')!.append(document.createElement('div'))
+    await waitFor(() => expect(makeHarvester).toHaveBeenCalledTimes(1))
+
+    document.title = 'Post'
+    await waitFor(() => expect(makeHarvester).toHaveBeenCalledTimes(2))
+  })
+})
+
+it('should follow a stream that replaces the old one', async () => {
+  const stream = (id: number) => `<section><ul><li><article>
+    <a href="/someone/status/${id}"><time></time></a>
+    <a href="/someone/status/${id}/photo/1"></a>
+  </article></li></ul></section>`
+  const main = document.createElement('main')
+  main.innerHTML = stream(1)
+  document.body.append(main)
+  new XMediaObserver().observe()
+  await waitFor(() => expect(makeHarvester).toHaveBeenCalledTimes(1))
+
+  main.innerHTML = stream(2)
+  await waitFor(() => expect(makeHarvester).toHaveBeenCalledTimes(2))
+
+  // The new stream is observed too, not only scanned.
+  const article = document.querySelector('article')!
+  article.replaceWith(article.cloneNode(true))
+  await waitFor(() => expect(makeHarvester).toHaveBeenCalledTimes(3))
+})
+
+it('should not check articles for changes outside the stream', async () => {
+  document.body.innerHTML = `<main><div id="header"></div><section><ul><li><article>
+    <a href="/someone/status/1"><time></time></a>
+    <a href="/someone/status/1/photo/1"></a>
+  </article></li></ul></section></main>`
+  new XMediaObserver().observe()
+  await waitFor(() => expect(makeHarvester).toHaveBeenCalledTimes(1))
+
+  document.getElementById('header')!.append(document.createElement('div'))
+
+  // A full scan would run in the next animation frame.
+  await sleep(50)
+  expect(makeHarvester).toHaveBeenCalledTimes(1)
+})
+
+it('should reveal a sensitive quoted article in a new item', async () => {
+  document.body.innerHTML = '<main><section><ul></ul></section></main>'
+  const onClick = jest.fn()
+  document.body.addEventListener('click', e => {
+    onClick()
+    // X unmounts the button once clicked.
+    if (e.target instanceof Element) e.target.remove()
+  })
+  new XMediaObserver({ autoRevealNsfw: true }).observeContentSection()
+
+  const button = '<div role="button" style="filter: blur(1px)"></div>'
+  document.querySelector('ul')!.innerHTML =
+    `<li><article>${button}<article>${button}</article></article></li>`
+
+  await waitFor(() => expect(onClick).toHaveBeenCalledTimes(2))
 })
 
 const viewerBar = `
@@ -157,6 +246,39 @@ const mountViewerPortal = (content: string) => {
 
 it('should handle the media viewer bar when its thread is collapsed', async () => {
   new XMediaObserver().observePortal()
+
+  mountViewerPortal(viewerBar)
+
+  await waitFor(() =>
+    expect(makeHarvester).toHaveBeenCalledWith(
+      document.getElementById('viewer-bar')
+    )
+  )
+})
+
+it('should only check the touched article when the media viewer is open', async () => {
+  const article = (id: number) => `
+    <li><article>
+      <a href="/someone/status/${id}"><time></time></a>
+      <a href="/someone/status/${id}/photo/1"></a>
+    </article></li>`
+  document.body.innerHTML = `
+  <main><section><div><ul>${article(1)}${article(2)}</ul></div></section></main>`
+  mountViewerPortal(viewerBar)
+  const observer = new XMediaObserver()
+  observer.observeContentSection()
+
+  const touched = document.querySelector('article')!
+  touched.append(document.createElement('div'))
+
+  await waitFor(() => expect(makeHarvester).toHaveBeenCalledWith(touched))
+  // A full scan would run in the next animation frame.
+  await sleep(50)
+  expect(makeHarvester).toHaveBeenCalledTimes(1)
+})
+
+it('should watch for the media viewer before any stream loads', async () => {
+  new XMediaObserver().observe()
 
   mountViewerPortal(viewerBar)
 
@@ -239,7 +361,7 @@ describe('media grid with auto reveal', () => {
       },
     },
   ])('should reveal $name', async ({ grow }) => {
-    new XMediaObserver({ autoRevealNsfw: true }).observeRoot()
+    new XMediaObserver({ autoRevealNsfw: true }).observeContentSection()
 
     await grow()
 
