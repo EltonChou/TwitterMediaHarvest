@@ -6,6 +6,21 @@ describe('unit test for message router', () => {
 
   afterEach(() => jest.resetAllMocks())
 
+  it('answers the sender when the download handler rejects', async () => {
+    const response = jest.fn()
+    router.route(WebExtAction.DownloadMedia, async () => {
+      throw new Error('Download failed')
+    })
+    await router.handle({
+      message: { action: WebExtAction.DownloadMedia },
+      sender: {},
+      response,
+    })
+    expect(response).toHaveBeenCalledWith(
+      expect.objectContaining({ status: 'error' })
+    )
+  })
+
   it('can route valid message', async () => {
     const mockHandler = jest.fn()
 
