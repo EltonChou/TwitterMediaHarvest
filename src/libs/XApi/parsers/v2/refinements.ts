@@ -83,6 +83,24 @@ const tweetSchema: Joi.ObjectSchema<XApi.V2.Tweet> = Joi.object({
 export const isTweet = (item: unknown): item is XApi.V2.Tweet =>
   tweetSchema.validate(item).error === undefined
 
+const restIdTweetBodySchema: Joi.ObjectSchema<XApi.V2.TweetResultByRestIdBody> =
+  Joi.object({
+    data: Joi.object({
+      tweet_result_by_rest_id: Joi.object({
+        result: Joi.object().required().unknown(true),
+      })
+        .required()
+        .unknown(true),
+    })
+      .required()
+      .unknown(true),
+  }).unknown(true)
+
+export const isRestIdTweetBody = (
+  body: unknown
+): body is XApi.V2.TweetResultByRestIdBody =>
+  restIdTweetBodySchema.validate(body).error === undefined
+
 // Accept only MediaGrid tweets whose media are all photos: grid gifs and
 // videos carry no variants, and a partly cached tweet would lose them.
 const mediaGridTweetSchema: Joi.ObjectSchema<XApi.V2.MediaGridTweet> =

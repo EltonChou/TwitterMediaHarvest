@@ -184,6 +184,8 @@ export class DownloadTweetMedia implements AsyncUseCase<
           new TweetApiFailed(tweetInfo, 429)
         )
     } else if (error instanceof TweetProcessingError) {
+      // eslint-disable-next-line no-console
+      console.error(error)
       await this.infra.eventPublisher.publish(new TweetParsingFailed(tweetInfo))
     } else {
       // TODO: Handle other errors
