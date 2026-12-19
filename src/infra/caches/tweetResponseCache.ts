@@ -45,16 +45,25 @@ const tweetPropsSchema: Joi.ObjectSchema<TweetSchema> = Joi.object({
 })
 
 // ponytail: entries saved before content moved into Tweet are
-// `{ tweet, content }`. Remove once those have expired (CACHE_TIME).
+// `{ tweet, content }`. Remove once those have expired (DEFAULT_LIFETIME).
 const flattenLegacy = (data: Record<string, unknown>) =>
   'tweet' in data ? { ...(data.tweet as object), content: data.content } : data
 
-const CACHE_TIME = 86400 as const // 24 hours
-const CACHE_NAME = 'tweet-response' as const
+const DEFAULT_LIFETIME = 86400 as const // 24 hours, in seconds
+const DEFAULT_CACHE_NAME = 'tweet-response' as const
 
 export class TweetResponseCache implements ITweetCache, IExpirableCache<Tweet> {
   private cache?: Promise<Cache>
-  constructor() {}
+
+  /**
+   * @param lifetime how long entries saved by this instance stay fresh, in
+   * seconds. Entries already cached keep the lifetime they were saved with.
+   * @param cacheName name of the cache to open in CacheStorage
+   */
+  constructor(
+    private readonly lifetime: number = DEFAULT_LIFETIME,
+    private readonly cacheName: string = DEFAULT_CACHE_NAME
+  ) {}
 
   /**
    * Shares one pending open across concurrent callers, so a broken
@@ -62,7 +71,7 @@ export class TweetResponseCache implements ITweetCache, IExpirableCache<Tweet> {
    * on the next call.
    */
   protected getCache(): Promise<Cache> {
-    return (this.cache ??= caches.open(CACHE_NAME).catch(error => {
+    return (this.cache ??= caches.open(this.cacheName).catch(error => {
       this.cache = undefined
       throw error
     }))
@@ -106,10 +115,11 @@ export class TweetResponseCache implements ITweetCache, IExpirableCache<Tweet> {
       // https://chromium.googlesource.com/chromium/src/+/refs/tags/153.0.8010.55/content/browser/cache_storage/cache_storage_cache.cc
       // Unverified: DeleteImpl and its callbacks were only seen as a summary.
       const cached = await cache.match(makeRequest(item.id))
-      if (cached && !isExpired(cached, Date.now())) return undefined
+      if (cached && !this.isExpired(cached)) return undefined
 
       const payload = JSON.stringify(item)
-      const put = () => cache.put(makeRequest(item.id), makeResponse(payload))
+      const put = () =>
+        cache.put(makeRequest(item.id), makeResponse(payload, this.lifetime))
 
       // Chromium's put returns kErrorExists for any OpenOrCreateEntry failure,
       // so "Entry already exists." may not mean the entry exists.
@@ -153,7 +163,7 @@ export class TweetResponseCache implements ITweetCache, IExpirableCache<Tweet> {
    */
   async clean(): Promise<UnsafeTask> {
     try {
-      await caches.delete(CACHE_NAME)
+      await caches.delete(this.cacheName)
       this.cache = undefined
       return undefined
     } catch (error) {
@@ -169,7 +179,8 @@ export class TweetResponseCache implements ITweetCache, IExpirableCache<Tweet> {
       await Promise.all(
         requests.map(async request => {
           const response = await cache.match(request)
-          if (!response || isExpired(response, now)) await cache.delete(request)
+          if (!response || this.isExpired(response, now))
+            await cache.delete(request)
         })
       )
       return undefined
@@ -177,15 +188,20 @@ export class TweetResponseCache implements ITweetCache, IExpirableCache<Tweet> {
       return ensureError(error)
     }
   }
-}
 
-/**
- * Past TTL, or without a parseable timestamp (e.g. entries written before the
- * `Date` header was added).
- */
-const isExpired = (response: Response, now: number): boolean => {
-  const cachedAt = Date.parse(response.headers.get('Date') ?? '')
-  return Number.isNaN(cachedAt) || now - cachedAt > CACHE_TIME * 1000
+  /**
+   * Past the lifetime the entry was saved with (`max-age`), or without a
+   * parseable timestamp (e.g. entries written before the `Date` header was
+   * added). Entries without `max-age` use the lifetime of this instance.
+   */
+  private isExpired(response: Response, now: number = Date.now()): boolean {
+    const cachedAt = Date.parse(response.headers.get('Date') ?? '')
+    const maxAge = /max-age=(\d+)/.exec(
+      response.headers.get('Cache-Control') ?? ''
+    )?.[1]
+    const lifetime = maxAge ? Number(maxAge) : this.lifetime
+    return Number.isNaN(cachedAt) || now - cachedAt > lifetime * 1000
+  }
 }
 
 const makeRequest = (tweetId: string): Request => {
@@ -195,7 +211,7 @@ const makeRequest = (tweetId: string): Request => {
 const makeFakeTweetUrl = (tweetId: string) =>
   `http://mediaharvest.local/tweets/${tweetId}`
 
-const makeResponse = (payload: string) => {
+const makeResponse = (payload: string, lifetime: number) => {
   return new Response(payload, {
     status: 200,
     headers: {
@@ -203,7 +219,7 @@ const makeResponse = (payload: string) => {
       'Content-Length': new TextEncoder()
         .encode(payload)
         .buffer.byteLength.toString(),
-      'Cache-Control': `max-age=${CACHE_TIME}`,
+      'Cache-Control': `max-age=${lifetime}`,
       Date: new Date().toUTCString(),
     },
   })
