@@ -106,12 +106,16 @@ export const withRetweetedTweet = (tweet: XApi.V2.Tweet): XApi.V2.Tweet[] => {
   return isSuccessResult(result) ? [tweet, result.value] : [tweet]
 }
 
+const itemContentOf = (
+  holder: XApi.V2.ItemContentHolder
+): XApi.V2.ItemContent | undefined => holder.content ?? holder.itemContent
+
 const itemContentsOf = (
   content: XApi.V2.EntryContent
-): XApi.V2.ItemContent[] => {
-  if (isTimelineTimelineItem(content)) return [content.content]
+): (XApi.V2.ItemContent | undefined)[] => {
+  if (isTimelineTimelineItem(content)) return [itemContentOf(content)]
   if (isTimelineTimelineModule(content))
-    return content.items.map(({ item }) => item.content)
+    return content.items.map(({ item }) => itemContentOf(item))
   return []
 }
 
@@ -132,7 +136,7 @@ export const tweetNodesFromInstruction = (
   instruction: XApi.V2.Instruction
 ): unknown[] => {
   const contents = isTimelineAddToModule(instruction)
-    ? instruction.module_items.map(({ item }) => item.content)
+    ? instruction.module_items.map(({ item }) => itemContentOf(item))
     : isTimelineAddEntries(instruction)
       ? instruction.entries.flatMap(entry => itemContentsOf(entry.content))
       : isTimelinePinEntry(instruction)

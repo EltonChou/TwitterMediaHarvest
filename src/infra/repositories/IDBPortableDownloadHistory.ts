@@ -7,12 +7,12 @@ import { DownloadHistory } from '#domain/entities/downloadHistory'
 import type { IPortableDownloadHistoryRepository } from '#domain/repositories/portableDownloadHistory'
 import { V5PortableHistory } from '#domain/valueObjects/portableDownloadHistory'
 import { DownloadIDB } from '#libs/idb/download/db'
+import { ensureError } from '#utils/error'
 import { toErrorResult, toSuccessResult } from '#utils/result'
 import {
   downloadHistoryDBItemToProtableHistoryItem,
   downloadHistoryToIDBItem,
 } from '../../mappers/downloadHistory'
-import { toError } from 'fp-ts/lib/Either'
 
 export class IDBPortableDownloadHistoryRepository implements IPortableDownloadHistoryRepository {
   constructor(readonly downloadIDB: DownloadIDB) {}
@@ -38,7 +38,7 @@ export class IDBPortableDownloadHistoryRepository implements IPortableDownloadHi
 
       return toSuccessResult(convertBlob ? await convertBlob(blob) : blob)
     } catch (error) {
-      return toErrorResult(toError(error))
+      return toErrorResult(ensureError(error))
     }
   }
 
@@ -83,7 +83,7 @@ export class IDBPortableDownloadHistoryRepository implements IPortableDownloadHi
       await context.completeTx()
     } catch (error) {
       await context?.abortTx()
-      return toError(error)
+      return ensureError(error)
     }
   }
 }

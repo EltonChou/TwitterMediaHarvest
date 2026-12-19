@@ -26,7 +26,10 @@ const FootBar = () => {
           {i18n('Do you like Media Harvest?', 'options:footBar:text')}
         </Text>
         <Link
-          href={withUtm(Links.store, UtmSource.Options, UtmContent.RateButton)}
+          href={withUtm(Links.store, {
+            source: UtmSource.Options,
+            content: UtmContent.RateButton,
+          })}
           _hover={{ textDecoration: 'none' }}
           isExternal
         >
@@ -41,11 +44,10 @@ const FootBar = () => {
         </Link>
         <Text>{i18n('or', 'options:footBar:text')}</Text>
         <Link
-          href={withUtm(
-            Links.koFi,
-            UtmSource.Options,
-            UtmContent.SupportButton
-          )}
+          href={withUtm(Links.koFi, {
+            source: UtmSource.Options,
+            content: UtmContent.SupportButton,
+          })}
           _hover={{ textDecoration: 'none' }}
           isExternal
         >

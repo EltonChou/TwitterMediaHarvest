@@ -14,8 +14,8 @@ import type {
   DownloadDBSchema,
   DownloadRecordItem,
 } from '#libs/idb/download/schema'
+import { ensureError } from '#utils/error'
 import { toErrorResult, toSuccessResult } from '#utils/result'
-import { toError } from 'fp-ts/lib/Either'
 import type { IDBPDatabase } from 'idb'
 
 export class IDBDownloadRecordRepository implements IDownloadRecordRepository {
@@ -31,7 +31,7 @@ export class IDBDownloadRecordRepository implements IDownloadRecordRepository {
         return toErrorResult(new DownloadRecordNotFound(downloadItemId))
       return toSuccessResult(itemToDownloadRecord(item))
     } catch (error) {
-      return toErrorResult(toError(error))
+      return toErrorResult(ensureError(error))
     }
   }
 
@@ -42,7 +42,7 @@ export class IDBDownloadRecordRepository implements IDownloadRecordRepository {
     try {
       await client.put('record', downloadRecordToItem(downloadRecord))
     } catch (error) {
-      return toError(error)
+      return ensureError(error)
     }
   }
 
@@ -53,7 +53,7 @@ export class IDBDownloadRecordRepository implements IDownloadRecordRepository {
     try {
       await client.delete('record', IDBKeyRange.only(downloadItemId))
     } catch (error) {
-      return toError(error)
+      return ensureError(error)
     }
   }
 
@@ -62,7 +62,7 @@ export class IDBDownloadRecordRepository implements IDownloadRecordRepository {
       const client = await this.idb.connect()
       return toSuccessResult(client)
     } catch (error) {
-      return toErrorResult(toError(error))
+      return toErrorResult(ensureError(error))
     }
   }
 }

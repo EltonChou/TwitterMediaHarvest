@@ -6,8 +6,8 @@
 import { topicLogger } from '#libs/loggers'
 import {
   WebExtAction,
-  WebExtMessageErrorResponse,
   WebExtMessageObject,
+  makeErrorResponse,
 } from '#libs/webExtMessage'
 import { MessagePortName } from '#libs/webExtMessage/port'
 import { getPortRegistry } from './portRegistry'
@@ -48,14 +48,6 @@ const messageSchema: Joi.ObjectSchema<WebExtMessageObject<WebExtAction>> =
     action: Joi.string().required(),
   }).unknown(true)
 
-export const makeErrorResponse = (
-  reason: string
-): WebExtMessageErrorResponse => ({
-  isResponse: true,
-  status: 'error',
-  reason,
-})
-
 export class MessageRouter implements WebExtMessageRouter {
   private routeMap: Map<WebExtAction, RouteEntry>
 
@@ -84,9 +76,7 @@ export class MessageRouter implements WebExtMessageRouter {
         logger.debug('no handler for action', {
           action: value.action,
         })
-      return ctx.response(
-        makeErrorResponse('Invalid action' + `(action: ${value.action})`)
-      )
+      return ctx.response(makeErrorResponse(`Invalid action: ${value.action}`))
     }
 
     const resolvedCtx = entry.options?.broadcast
@@ -102,7 +92,19 @@ export class MessageRouter implements WebExtMessageRouter {
         }
       : ctx
 
-    return entry.handler(resolvedCtx)
+    try {
+      await entry.handler(resolvedCtx)
+    } catch (error) {
+      /* eslint-disable no-console */
+      console.groupCollapsed('Failed to handle action:', value.action)
+      console.error(error, ctx)
+      console.groupEnd()
+      /* eslint-enable no-console */
+      // Only the requester needs to know, so bypass the broadcast.
+      ctx.response(
+        makeErrorResponse(`Failed to handle action: ${value.action}.`)
+      )
+    }
   }
 
   async handlePortMessage({

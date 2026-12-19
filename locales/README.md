@@ -36,10 +36,18 @@ yarn locale:update-translations
 
 ### 3. Check locale completeness
 
-Diffs each `.po` file against the template and reports missing or extra contexts/msgIds.
+Updates the template if needed, then diffs each `.po` file against it and reports missing or extra contexts/msgIds.
 
 ```sh
 yarn locale:check
+```
+
+### 4. Check for empty translations
+
+Reports every entry with an empty `msgstr`. It does not detect text left in English.
+
+```sh
+yarn check:translations
 ```
 
 ### Sync version + update in one step
@@ -59,10 +67,12 @@ This avoids unnecessary file changes (e.g. timestamp-only diffs) on every run.
 
 ## Adding a new locale
 
-1. Copy an existing `.po` file and rename it to `<locale>.po`.
-2. Update the headers inside the file.
-3. Translate the `msgstr` fields.
-4. Run `yarn locale:check` to verify completeness.
+1. Pick a locale code that Chrome supports for `_locales` (e.g. `pt_BR`, not `pt-BR`).
+2. Copy `en.po` to `<locale>.po` and update its headers, `Language` in particular.
+3. Run `yarn locale:extract`, then `yarn locale:update-translations`.
+4. Translate every `msgstr`, keeping `{{placeholder}}` tokens verbatim.
+5. Choose a donate drink and add it to [docs/drink.md](docs/drink.md). Update `useLocaleVariables.ts` and `useDrinkIcon.ts` in `src/pages/hooks/` if the locale needs its own icon.
+6. Run `yarn locale:check` and `yarn check:translations`.
 
 ## Previewing a locale
 

@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [4.5.15] - 2026-12-18
 
 ### Added
 
@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - Fix downloads of some tweets that are not cached yet getting stuck without any response (introduced in v4.5.3).
+- Fix tweets in the profile Articles tab not being cached after X changed its response format, so downloads from that page use the cached tweet data again.
+- Fix tweets on some timelines not being cached after X changed its response format again, so downloads from those pages use the cached tweet data.
+- Fix download buttons disappearing or not showing up when more posts load while scrolling, such as in the profile Reposts tab.
 
 ## [4.5.14] - 2026-12-10
 
@@ -476,6 +479,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Fixed download button color in reply-restricted tweet.
 - Fixed media checking in embed tweet.
 
+[4.5.15]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.14...v4.5.15
 [4.5.14]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.13...v4.5.14
 [4.5.13]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.12...v4.5.13
 [4.5.12]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.11...v4.5.12

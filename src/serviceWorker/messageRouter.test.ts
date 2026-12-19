@@ -147,6 +147,31 @@ describe('MessageRouter broadcast actions', () => {
     expect(mockResponse).toHaveBeenCalled()
     expect(port1.postMessage).not.toHaveBeenCalled()
   })
+
+  it('reports a handler failure only to the requester', async () => {
+    jest.spyOn(console, 'groupCollapsed').mockImplementation()
+    jest.spyOn(console, 'error').mockImplementation()
+    const mockResponse = jest.fn()
+    router.route(
+      WebExtAction.DownloadMedia,
+      jest.fn().mockRejectedValue(new Error('boom')),
+      broadcastToContentScript
+    )
+
+    const port = makeMockPort(MessagePortName.ContentScript)
+    portRegistry.register(port)
+
+    await router.handle({
+      message: { action: WebExtAction.DownloadMedia },
+      sender: {},
+      response: mockResponse,
+    })
+
+    expect(mockResponse).toHaveBeenCalledWith(
+      expect.objectContaining({ isResponse: true, status: 'error' })
+    )
+    expect(port.postMessage).not.toHaveBeenCalled()
+  })
 })
 
 describe('MessageRouter.handlePortMessage', () => {

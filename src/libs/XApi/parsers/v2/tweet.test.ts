@@ -203,6 +203,84 @@ describe('unit test for new-format tweet parser', () => {
   })
 })
 
+describe('unit test for timeline item content', () => {
+  const tweet = makeTweet('1')
+  const tweetContent = {
+    __typename: 'TimelineTweet',
+    tweet_results: { result: tweet },
+  }
+  const addEntries = (...contents: object[]) =>
+    ({
+      __typename: 'TimelineAddEntries',
+      entries: contents.map(content => ({
+        entry_id: 'entry',
+        sort_index: '0',
+        content,
+      })),
+    }) as XApi.V2.Instruction
+
+  it.each([
+    {
+      name: 'a timeline item',
+      instruction: addEntries(
+        { __typename: 'TimelineTimelineItem' },
+        { __typename: 'TimelineTimelineItem', content: tweetContent }
+      ),
+    },
+    {
+      name: 'a module item',
+      instruction: addEntries({
+        __typename: 'TimelineTimelineModule',
+        items: [
+          { entry_id: 'empty', item: {} },
+          { entry_id: 'tweet', item: { content: tweetContent } },
+        ],
+      }),
+    },
+  ])(
+    'should skip $name without content and keep the other tweets',
+    ({ instruction }) => {
+      expect(retrieveTweetsFromInstruction(instruction)).toEqual([tweet])
+      expect(tweetNodesFromInstruction(instruction)).toEqual([tweet])
+    }
+  )
+
+  describe.each(['content', 'itemContent'])('under the %s key', key => {
+    const item = { [key]: tweetContent }
+    const entryContent = { __typename: 'TimelineTimelineItem', ...item }
+
+    it.each([
+      { name: 'TimelineAddEntries', instruction: addEntries(entryContent) },
+      {
+        name: 'TimelinePinEntry',
+        instruction: {
+          __typename: 'TimelinePinEntry',
+          entry: { entry_id: 'pin', sort_index: '0', content: entryContent },
+        },
+      },
+      {
+        name: 'a module',
+        instruction: addEntries({
+          __typename: 'TimelineTimelineModule',
+          items: [{ entry_id: 'tweet', item }],
+        }),
+      },
+    ])('should retrieve the tweet from $name', ({ instruction }) => {
+      expect(retrieveTweetsFromInstruction(instruction)).toEqual([tweet])
+      expect(tweetNodesFromInstruction(instruction)).toEqual([tweet])
+    })
+
+    it('should read the tweet node from TimelineAddToModule', () => {
+      const instruction = {
+        __typename: 'TimelineAddToModule',
+        module_items: [{ entry_id: 'tweet', item }],
+      }
+
+      expect(tweetNodesFromInstruction(instruction)).toEqual([tweet])
+    })
+  })
+})
+
 const makeGridTweet = (
   overrides: Partial<XApi.V2.MediaGridTweet> = {}
 ): XApi.V2.MediaGridTweet => ({

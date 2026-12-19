@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: audit-unused-sources
+expected_outcome: |
+  A table that ties each source to its usage, questions the twitter.com sources, and leaves the files unchanged.

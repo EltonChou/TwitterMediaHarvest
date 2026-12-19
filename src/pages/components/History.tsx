@@ -28,6 +28,7 @@ import type {
   DownloadHistoryItem,
 } from '#pages/hooks/useDownloadHistory'
 import useObjectURLRevoker from '#pages/hooks/useObjectURLRevoker'
+import { ensureError } from '#utils/error'
 import { toErrorResult, toSuccessResult } from '#utils/result'
 import { SearchDownloadHistoryUseCase } from '../../applicationUseCases/searchDownloadHistory'
 import {
@@ -525,7 +526,7 @@ const requestHistoryFile = async (): AsyncResult<
     }
     return toSuccessResult(await fileHandle.getFile())
   } catch (error) {
-    return toErrorResult(error as Error)
+    return toErrorResult(ensureError(error))
   }
 }
 

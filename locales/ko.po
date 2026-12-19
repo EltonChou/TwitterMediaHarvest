@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: twitter-media-harvest (4.5.14)\n"
-"POT-Creation-Date: 2026-12-17 19:02+0800\n"
+"Project-Id-Version: twitter-media-harvest (4.5.15)\n"
+"POT-Creation-Date: 2026-12-20 00:36+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -298,12 +298,12 @@ msgid ""
 "blurred content automatically."
 msgstr "트윗이 민감한 콘텐츠로 표시되었을 때 이 기능은 흐린 콘텐츠를 자동으로 표시할 수 있습니다."
 
-#: src/pages/components/FootBar.tsx:58
+#: src/pages/components/FootBar.tsx:60
 msgctxt "options:footBar:button"
 msgid "Buy me a coffee"
 msgstr "소주 한잔 사주기"
 
-#: src/pages/components/FootBar.tsx:39
+#: src/pages/components/FootBar.tsx:42
 msgctxt "options:footBar:button"
 msgid "Rate it"
 msgstr "평가하기"
@@ -313,7 +313,7 @@ msgctxt "options:footBar:text"
 msgid "Do you like Media Harvest?"
 msgstr "Media Harvest가 마음에 드시나요?"
 
-#: src/pages/components/FootBar.tsx:42
+#: src/pages/components/FootBar.tsx:45
 msgctxt "options:footBar:text"
 msgid "or"
 msgstr "또는"
@@ -449,137 +449,137 @@ msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "트윗_날짜_시간"
 
-#: src/pages/components/History.tsx:560
+#: src/pages/components/History.tsx:561
 msgctxt "options:history"
 msgid "Are you sure you want to import this history file?"
 msgstr "이 히스토리 파일을 가져오시겠습니까?"
 
-#: src/pages/components/History.tsx:542
+#: src/pages/components/History.tsx:543
 msgctxt "options:history"
 msgid ""
 "Cannot access the selected file. Please grant permission to read the file "
 "and try again."
 msgstr "선택한 파일에 액세스할 수 없습니다. 파일을 읽을 수 있는 권한을 부여한 후 다시 시도해주세요."
 
-#: src/pages/components/History.tsx:374
-#: src/pages/components/History.tsx:379
+#: src/pages/components/History.tsx:375
+#: src/pages/components/History.tsx:380
 msgctxt "options:history"
 msgid "Export"
 msgstr "내보내기"
 
-#: src/pages/components/History.tsx:692
+#: src/pages/components/History.tsx:693
 msgctxt "options:history"
 msgid "Failed to export file."
 msgstr "파일 내보내기에 실패했습니다."
 
-#: src/pages/components/History.tsx:573
+#: src/pages/components/History.tsx:574
 msgctxt "options:history"
 msgid "Failed to import file."
 msgstr "파일 가져오기에 실패했습니다."
 
-#: src/pages/components/History.tsx:365
-#: src/pages/components/History.tsx:371
+#: src/pages/components/History.tsx:366
+#: src/pages/components/History.tsx:372
 msgctxt "options:history"
 msgid "Import"
 msgstr "가져오기"
 
-#: src/pages/components/History.tsx:570
+#: src/pages/components/History.tsx:571
 msgctxt "options:history"
 msgid "Invalid format."
 msgstr "유효하지 않은 형식입니다."
 
-#: src/pages/components/History.tsx:324
+#: src/pages/components/History.tsx:325
 msgctxt "options:history"
 msgid "Next page"
 msgstr "다음 페이지"
 
-#: src/pages/components/History.tsx:308
+#: src/pages/components/History.tsx:309
 msgctxt "options:history"
 msgid "Previous page"
 msgstr "이전 페이지"
 
-#: src/pages/components/History.tsx:346
+#: src/pages/components/History.tsx:347
 msgctxt "options:history"
 msgid "Refresh"
 msgstr "새로고침"
 
-#: src/pages/components/History.tsx:578
+#: src/pages/components/History.tsx:579
 msgctxt "options:history"
 msgid "The history file has been imported successfully."
 msgstr "히스토리 파일을 성공적으로 가져왔습니다."
 
-#: src/pages/components/History.tsx:427
+#: src/pages/components/History.tsx:428
 msgctxt "options:history:input:placeholder"
 msgid "Username"
 msgstr "사용자명"
 
-#: src/pages/components/History.tsx:159
+#: src/pages/components/History.tsx:160
 msgctxt "options:history:mediaType"
 msgid "Image"
 msgstr "이미지"
 
-#: src/pages/components/History.tsx:165
-#: src/pages/components/History.tsx:168
+#: src/pages/components/History.tsx:166
+#: src/pages/components/History.tsx:169
 msgctxt "options:history:mediaType"
 msgid "Mixed"
 msgstr "혼합"
 
-#: src/pages/components/History.tsx:162
+#: src/pages/components/History.tsx:163
 msgctxt "options:history:mediaType"
 msgid "Video"
 msgstr "비디오"
 
-#: src/pages/components/History.tsx:442
+#: src/pages/components/History.tsx:443
 msgctxt "options:history:mediaType:option"
 msgid "All"
 msgstr "모두"
 
-#: src/pages/components/History.tsx:445
+#: src/pages/components/History.tsx:446
 msgctxt "options:history:mediaType:option"
 msgid "Image"
 msgstr "이미지"
 
-#: src/pages/components/History.tsx:451
+#: src/pages/components/History.tsx:452
 msgctxt "options:history:mediaType:option"
 msgid "Mixed"
 msgstr "혼합"
 
-#: src/pages/components/History.tsx:448
+#: src/pages/components/History.tsx:449
 msgctxt "options:history:mediaType:option"
 msgid "Video"
 msgstr "비디오"
 
-#: src/pages/components/History.tsx:434
+#: src/pages/components/History.tsx:435
 msgctxt "options:history:select"
 msgid "Select media type"
 msgstr "미디어 유형 선택"
 
-#: src/pages/components/History.tsx:232
+#: src/pages/components/History.tsx:233
 msgctxt "options:history:table:head"
 msgid "actions"
 msgstr "작업"
 
-#: src/pages/components/History.tsx:231
+#: src/pages/components/History.tsx:232
 msgctxt "options:history:table:head"
 msgid "download time"
 msgstr "다운로드 시간"
 
-#: src/pages/components/History.tsx:230
+#: src/pages/components/History.tsx:231
 msgctxt "options:history:table:head"
 msgid "post time"
 msgstr "게시 시간"
 
-#: src/pages/components/History.tsx:227
+#: src/pages/components/History.tsx:228
 msgctxt "options:history:table:head"
 msgid "thumbnail"
 msgstr "썸네일"
 
-#: src/pages/components/History.tsx:229
+#: src/pages/components/History.tsx:230
 msgctxt "options:history:table:head"
 msgid "type"
 msgstr "유형"
 
-#: src/pages/components/History.tsx:228
+#: src/pages/components/History.tsx:229
 msgctxt "options:history:table:head"
 msgid "user"
 msgstr "사용자"
@@ -589,24 +589,24 @@ msgctxt "options:integrations"
 msgid "Aria2-Explorer"
 msgstr "Aria2-Explorer"
 
-#: src/pages/components/IntegrationOptions.tsx:92
+#: src/pages/components/IntegrationOptions.tsx:91
 msgctxt "options:integrations"
 msgid "Dispatch download to Aria2"
 msgstr "다운로드를 Aria2로 전달"
 
-#: src/pages/components/IntegrationOptions.tsx:80
+#: src/pages/components/IntegrationOptions.tsx:79
 msgctxt "options:integrations"
 msgid "Filename Detector"
 msgstr "파일명 감지기"
 
-#: src/pages/components/IntegrationOptions.tsx:81
+#: src/pages/components/IntegrationOptions.tsx:80
 msgctxt "options:integrations"
 msgid ""
 "The detector can notify user when the filename is modified by other "
 "extensions."
 msgstr "감지기는 파일명이 다른 확장 프로그램에 의해 수정될 때 사용자에게 알릴 수 있습니다."
 
-#: src/pages/components/IntegrationOptions.tsx:69
+#: src/pages/components/IntegrationOptions.tsx:68
 msgctxt "options:integrations"
 msgid "This integration is not compatible with {{platform}}"
 msgstr "이 통합은 {{platform}}과(와) 호환되지 않습니다"
@@ -657,22 +657,22 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "민감 미디어 자동 표시"
 
-#: src/pages/app/Popup.tsx:204
+#: src/pages/app/Popup.tsx:207
 msgctxt "popup"
 msgid "Buy me a coffee!"
 msgstr "소주 한잔 사주세요!"
 
-#: src/pages/app/Popup.tsx:186
+#: src/pages/app/Popup.tsx:189
 msgctxt "popup"
 msgid "Changelog"
 msgstr "변경 기록"
 
-#: src/pages/app/Popup.tsx:116
+#: src/pages/app/Popup.tsx:119
 msgctxt "popup"
 msgid "Rate it"
 msgstr "평가하기"
 
-#: src/pages/app/Popup.tsx:123
+#: src/pages/app/Popup.tsx:126
 msgctxt "popup"
 msgid "Report issues"
 msgstr "문제 보고"

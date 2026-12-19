@@ -6,8 +6,9 @@
 import type { ICache } from '#domain/repositories/cache'
 import { XTransactionId } from '#domain/valueObjects/xTransactionId'
 import { topicLogger } from '#libs/loggers'
+import { makeErrorResponse } from '#libs/webExtMessage'
 import { RequestTransactionIdMessage } from '#libs/webExtMessage/messages/requestTransactionId'
-import { type MessageContextHandler, makeErrorResponse } from '../messageRouter'
+import type { MessageContextHandler } from '../messageRouter'
 
 export type RequestTransactionIdInfra = {
   xTransactionIdCache: ICache<XTransactionId, [path: string, method: string]>

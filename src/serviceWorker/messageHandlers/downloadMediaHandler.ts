@@ -4,12 +4,15 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 import { TweetInfo } from '#domain/valueObjects/tweetInfo'
-import { DownloadTweetMediaMessage } from '#libs/webExtMessage'
+import {
+  DownloadTweetMediaMessage,
+  makeErrorResponse,
+} from '#libs/webExtMessage'
 import {
   DownloadTweetMedia,
   type InfraProvider,
 } from '../../applicationUseCases/downloadTweetMedia'
-import { type MessageContextHandler, makeErrorResponse } from '../messageRouter'
+import type { MessageContextHandler } from '../messageRouter'
 
 const downloadMessageHandler = (
   infraProvider: InfraProvider

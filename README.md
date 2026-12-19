@@ -37,6 +37,23 @@ No sign-in required. No third-party services. Works directly in your browser.
 
 [![Support me on ko-fi](assets/ko-fi-badge.png)](https://ko-fi.com/eltonhy?utm_source=readme&utm_medium=docs&utm_content=support)
 
+## Build from source
+
+These steps build the signed Firefox version on Linux, macOS or Windows. They need Node.js 26 and Corepack (`npm install -g corepack`). Corepack provides the Yarn version set in `package.json`.
+
+1. Run `cp sample.env .env`. The output then has placeholder values.
+
+2. Build the extension:
+
+   ```sh
+   corepack enable
+   yarn install --immutable
+   yarn build:tools
+   yarn build:chrome:all:dev
+   ```
+
+The output is in `build/chrome/`. The source maps (`*.map`) are not part of the published extension.
+
 ## Contributing
 
 See [CONTRIBUTING.md](.github/CONTRIBUTING.md).

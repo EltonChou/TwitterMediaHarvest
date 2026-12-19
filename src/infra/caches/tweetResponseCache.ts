@@ -9,6 +9,7 @@ import type { PropsOf } from '#domain/valueObjects/base'
 import { Tweet } from '#domain/valueObjects/tweet'
 import { TweetMedia } from '#domain/valueObjects/tweetMedia'
 import { TweetUser } from '#domain/valueObjects/tweetUser'
+import { ensureError } from '#utils/error'
 import { toErrorResult, toSuccessResult } from '#utils/result'
 import Joi from 'joi'
 
@@ -90,7 +91,7 @@ export class TweetResponseCache implements ITweetCache, IExpirableCache<Tweet> {
         })
       )
     } catch (error) {
-      return toErrorResult(error as Error)
+      return toErrorResult(ensureError(error))
     }
   }
 
@@ -121,7 +122,7 @@ export class TweetResponseCache implements ITweetCache, IExpirableCache<Tweet> {
       await put().catch(put)
       return undefined
     } catch (error) {
-      return error as Error
+      return ensureError(error)
     }
   }
 
@@ -130,7 +131,7 @@ export class TweetResponseCache implements ITweetCache, IExpirableCache<Tweet> {
     try {
       await this.getCache()
     } catch (error) {
-      return error as Error
+      return ensureError(error)
     }
 
     // A response can repeat a tweet (e.g. quoted and shown in full). Saving
@@ -156,7 +157,7 @@ export class TweetResponseCache implements ITweetCache, IExpirableCache<Tweet> {
       this.cache = undefined
       return undefined
     } catch (error) {
-      return error as Error
+      return ensureError(error)
     }
   }
 
@@ -173,7 +174,7 @@ export class TweetResponseCache implements ITweetCache, IExpirableCache<Tweet> {
       )
       return undefined
     } catch (error) {
-      return error as Error
+      return ensureError(error)
     }
   }
 }

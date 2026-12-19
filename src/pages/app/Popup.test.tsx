@@ -45,7 +45,10 @@ describe('unit test for Popup app component', () => {
     // Check reaction link.
     expect(screen.getByTestId('reaction-rate')).toHaveAttribute(
       'href',
-      withUtm(Links.store, UtmSource.Popup, UtmContent.RateButton)
+      withUtm(Links.store, {
+        source: UtmSource.Popup,
+        content: UtmContent.RateButton,
+      })
     )
     expect(screen.getByTestId('reaction-report')).toHaveAttribute(
       'href',
@@ -73,7 +76,10 @@ describe('unit test for Popup app component', () => {
     })
     expect(tabs.create).toHaveBeenLastCalledWith({
       active: true,
-      url: withUtm(Links.koFi, UtmSource.Popup, UtmContent.SupportButton),
+      url: withUtm(Links.koFi, {
+        source: UtmSource.Popup,
+        content: UtmContent.SupportButton,
+      }),
     })
     expect(screen.getByTestId('footer-info')).toHaveTextContent(
       new RegExp('coffee', 'i')
