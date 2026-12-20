@@ -41,7 +41,7 @@ No sign-in required. No third-party services. Works directly in your browser.
 
 These steps build the signed Firefox version on Linux, macOS or Windows. They need Node.js 26 and Corepack (`npm install -g corepack`). Corepack provides the Yarn version set in `package.json`.
 
-1. Run `cp sample.env .env`. The output then has placeholder values.
+1. Run `cp sample.env dev.env`. The output then has placeholder values.
 
 2. Build the extension:
 
