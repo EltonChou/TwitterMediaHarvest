@@ -110,7 +110,7 @@ exports[`unit test for GeneralOptions component can render properly 1`] = `
                 dir="ltr"
               >
                 <span
-                  aria-describedby="DndDescribedBy-2"
+                  aria-describedby="DndDescribedBy-5"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-1qhvhw"
@@ -153,7 +153,7 @@ exports[`unit test for GeneralOptions component can render properly 1`] = `
                   </button>
                 </span>
                 <span
-                  aria-describedby="DndDescribedBy-2"
+                  aria-describedby="DndDescribedBy-5"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-1qhvhw"
@@ -196,7 +196,7 @@ exports[`unit test for GeneralOptions component can render properly 1`] = `
                   </button>
                 </span>
                 <span
-                  aria-describedby="DndDescribedBy-2"
+                  aria-describedby="DndDescribedBy-5"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-1qhvhw"
@@ -240,7 +240,7 @@ exports[`unit test for GeneralOptions component can render properly 1`] = `
                 </span>
               </div>
               <div
-                id="DndDescribedBy-2"
+                id="DndDescribedBy-5"
                 style="display: none;"
               >
                 
@@ -252,126 +252,170 @@ exports[`unit test for GeneralOptions component can render properly 1`] = `
               <div
                 aria-atomic="true"
                 aria-live="assertive"
-                id="DndLiveRegion-2"
+                id="DndLiveRegion-5"
                 role="status"
                 style="position: fixed; top: 0px; left: 0px; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
               />
               <div
-                class="css-1ouhky6"
+                aria-labelledby="pattern-token-group-tweet-info"
+                class="css-cet0rr"
+                role="group"
               >
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-account"
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-tweet-info"
                 >
-                  Translated&lt;options:general:filenameToken_Account&gt;
+                  Translated&lt;options:general:filenameTokenGroup_Tweet info&gt;
+                </p>
+                <div
+                  class="css-1ouhky6"
+                >
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-account"
+                  >
+                    Translated&lt;options:general:filenameToken_Account&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-account-id"
+                  >
+                    Translated&lt;options:general:filenameToken_Account ID&gt;
+                  </div>
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-token-id"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet ID&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-hash"
+                  >
+                    Translated&lt;options:general:filenameToken_Hash&gt;
+                  </div>
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-serial"
+                  >
+                    Translated&lt;options:general:filenameToken_Serial&gt;
+                  </div>
                 </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-account-id"
+              </div>
+              <div
+                aria-labelledby="pattern-token-group-tweet-time"
+                class="css-cet0rr"
+                role="group"
+              >
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-tweet-time"
                 >
-                  Translated&lt;options:general:filenameToken_Account ID&gt;
+                  Translated&lt;options:general:filenameTokenGroup_Tweet time&gt;
+                </p>
+                <div
+                  class="css-1ouhky6"
+                >
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Date&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-underscore-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet_Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-timestamp"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-tweet-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-underscore-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                  </div>
                 </div>
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-token-id"
+              </div>
+              <div
+                aria-labelledby="pattern-token-group-download-time"
+                class="css-cet0rr"
+                role="group"
+              >
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-download-time"
                 >
-                  Translated&lt;options:general:filenameToken_Tweet ID&gt;
-                </div>
+                  Translated&lt;options:general:filenameTokenGroup_Download time&gt;
+                </p>
                 <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-hash"
+                  class="css-1ouhky6"
                 >
-                  Translated&lt;options:general:filenameToken_Hash&gt;
-                </div>
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-serial"
-                >
-                  Translated&lt;options:general:filenameToken_Serial&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-date"
-                >
-                  Translated&lt;options:general:filenameToken_Download Date&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-underscore-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download_Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-timestamp"
-                >
-                  Translated&lt;options:general:filenameToken_Download Timestamp&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-date"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Date&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-underscore-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet_Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-timestamp"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-date"
-                >
-                  Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-underscore-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-tweet-date"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-underscore-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Date&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-underscore-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download_Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-timestamp"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Timestamp&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-underscore-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
+                  </div>
                 </div>
               </div>
             </div>
@@ -682,7 +726,7 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                 dir="ltr"
               >
                 <span
-                  aria-describedby="DndDescribedBy-3"
+                  aria-describedby="DndDescribedBy-6"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-1qhvhw"
@@ -725,7 +769,7 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                   </button>
                 </span>
                 <span
-                  aria-describedby="DndDescribedBy-3"
+                  aria-describedby="DndDescribedBy-6"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-1qhvhw"
@@ -768,7 +812,7 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                   </button>
                 </span>
                 <span
-                  aria-describedby="DndDescribedBy-3"
+                  aria-describedby="DndDescribedBy-6"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-1qhvhw"
@@ -812,7 +856,7 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                 </span>
               </div>
               <div
-                id="DndDescribedBy-3"
+                id="DndDescribedBy-6"
                 style="display: none;"
               >
                 
@@ -824,126 +868,170 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
               <div
                 aria-atomic="true"
                 aria-live="assertive"
-                id="DndLiveRegion-3"
+                id="DndLiveRegion-6"
                 role="status"
                 style="position: fixed; top: 0px; left: 0px; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
               />
               <div
-                class="css-1ouhky6"
+                aria-labelledby="pattern-token-group-tweet-info"
+                class="css-cet0rr"
+                role="group"
               >
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-account"
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-tweet-info"
                 >
-                  Translated&lt;options:general:filenameToken_Account&gt;
+                  Translated&lt;options:general:filenameTokenGroup_Tweet info&gt;
+                </p>
+                <div
+                  class="css-1ouhky6"
+                >
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-account"
+                  >
+                    Translated&lt;options:general:filenameToken_Account&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-account-id"
+                  >
+                    Translated&lt;options:general:filenameToken_Account ID&gt;
+                  </div>
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-token-id"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet ID&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-hash"
+                  >
+                    Translated&lt;options:general:filenameToken_Hash&gt;
+                  </div>
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-serial"
+                  >
+                    Translated&lt;options:general:filenameToken_Serial&gt;
+                  </div>
                 </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-account-id"
+              </div>
+              <div
+                aria-labelledby="pattern-token-group-tweet-time"
+                class="css-cet0rr"
+                role="group"
+              >
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-tweet-time"
                 >
-                  Translated&lt;options:general:filenameToken_Account ID&gt;
+                  Translated&lt;options:general:filenameTokenGroup_Tweet time&gt;
+                </p>
+                <div
+                  class="css-1ouhky6"
+                >
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Date&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-underscore-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet_Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-timestamp"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-tweet-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-underscore-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                  </div>
                 </div>
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-token-id"
+              </div>
+              <div
+                aria-labelledby="pattern-token-group-download-time"
+                class="css-cet0rr"
+                role="group"
+              >
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-download-time"
                 >
-                  Translated&lt;options:general:filenameToken_Tweet ID&gt;
-                </div>
+                  Translated&lt;options:general:filenameTokenGroup_Download time&gt;
+                </p>
                 <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-hash"
+                  class="css-1ouhky6"
                 >
-                  Translated&lt;options:general:filenameToken_Hash&gt;
-                </div>
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-serial"
-                >
-                  Translated&lt;options:general:filenameToken_Serial&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-date"
-                >
-                  Translated&lt;options:general:filenameToken_Download Date&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-underscore-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download_Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-timestamp"
-                >
-                  Translated&lt;options:general:filenameToken_Download Timestamp&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-date"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Date&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-underscore-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet_Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-timestamp"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-date"
-                >
-                  Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-underscore-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-tweet-date"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-underscore-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Date&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-underscore-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download_Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-timestamp"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Timestamp&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-underscore-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
+                  </div>
                 </div>
               </div>
             </div>
@@ -1254,7 +1342,7 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                 dir="ltr"
               >
                 <span
-                  aria-describedby="DndDescribedBy-3"
+                  aria-describedby="DndDescribedBy-6"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-s1m2am"
@@ -1297,7 +1385,7 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                   </button>
                 </span>
                 <span
-                  aria-describedby="DndDescribedBy-3"
+                  aria-describedby="DndDescribedBy-6"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-s1m2am"
@@ -1340,7 +1428,7 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                   </button>
                 </span>
                 <span
-                  aria-describedby="DndDescribedBy-3"
+                  aria-describedby="DndDescribedBy-6"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-s1m2am"
@@ -1384,7 +1472,7 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                 </span>
               </div>
               <div
-                id="DndDescribedBy-3"
+                id="DndDescribedBy-6"
                 style="display: none;"
               >
                 
@@ -1396,126 +1484,170 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
               <div
                 aria-atomic="true"
                 aria-live="assertive"
-                id="DndLiveRegion-3"
+                id="DndLiveRegion-6"
                 role="status"
                 style="position: fixed; top: 0px; left: 0px; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
               />
               <div
-                class="css-1ouhky6"
+                aria-labelledby="pattern-token-group-tweet-info"
+                class="css-cet0rr"
+                role="group"
               >
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-account"
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-tweet-info"
                 >
-                  Translated&lt;options:general:filenameToken_Account&gt;
+                  Translated&lt;options:general:filenameTokenGroup_Tweet info&gt;
+                </p>
+                <div
+                  class="css-1ouhky6"
+                >
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-account"
+                  >
+                    Translated&lt;options:general:filenameToken_Account&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-account-id"
+                  >
+                    Translated&lt;options:general:filenameToken_Account ID&gt;
+                  </div>
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-token-id"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet ID&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-hash"
+                  >
+                    Translated&lt;options:general:filenameToken_Hash&gt;
+                  </div>
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-serial"
+                  >
+                    Translated&lt;options:general:filenameToken_Serial&gt;
+                  </div>
                 </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-account-id"
+              </div>
+              <div
+                aria-labelledby="pattern-token-group-tweet-time"
+                class="css-cet0rr"
+                role="group"
+              >
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-tweet-time"
                 >
-                  Translated&lt;options:general:filenameToken_Account ID&gt;
+                  Translated&lt;options:general:filenameTokenGroup_Tweet time&gt;
+                </p>
+                <div
+                  class="css-1ouhky6"
+                >
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Date&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-underscore-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet_Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-timestamp"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-tweet-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-underscore-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                  </div>
                 </div>
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-token-id"
+              </div>
+              <div
+                aria-labelledby="pattern-token-group-download-time"
+                class="css-cet0rr"
+                role="group"
+              >
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-download-time"
                 >
-                  Translated&lt;options:general:filenameToken_Tweet ID&gt;
-                </div>
+                  Translated&lt;options:general:filenameTokenGroup_Download time&gt;
+                </p>
                 <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-hash"
+                  class="css-1ouhky6"
                 >
-                  Translated&lt;options:general:filenameToken_Hash&gt;
-                </div>
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-serial"
-                >
-                  Translated&lt;options:general:filenameToken_Serial&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-date"
-                >
-                  Translated&lt;options:general:filenameToken_Download Date&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-underscore-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download_Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-timestamp"
-                >
-                  Translated&lt;options:general:filenameToken_Download Timestamp&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-date"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Date&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-underscore-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet_Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-timestamp"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-date"
-                >
-                  Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-underscore-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-tweet-date"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-underscore-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Date&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-underscore-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download_Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-timestamp"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Timestamp&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-underscore-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
+                  </div>
                 </div>
               </div>
             </div>
@@ -1825,7 +1957,7 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                 dir="ltr"
               >
                 <span
-                  aria-describedby="DndDescribedBy-3"
+                  aria-describedby="DndDescribedBy-6"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-s1m2am"
@@ -1868,7 +2000,7 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                   </button>
                 </span>
                 <span
-                  aria-describedby="DndDescribedBy-3"
+                  aria-describedby="DndDescribedBy-6"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-s1m2am"
@@ -1911,7 +2043,7 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                   </button>
                 </span>
                 <span
-                  aria-describedby="DndDescribedBy-3"
+                  aria-describedby="DndDescribedBy-6"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-s1m2am"
@@ -1955,7 +2087,7 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                 </span>
               </div>
               <div
-                id="DndDescribedBy-3"
+                id="DndDescribedBy-6"
                 style="display: none;"
               >
                 
@@ -1967,126 +2099,170 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
               <div
                 aria-atomic="true"
                 aria-live="assertive"
-                id="DndLiveRegion-3"
+                id="DndLiveRegion-6"
                 role="status"
                 style="position: fixed; top: 0px; left: 0px; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
               />
               <div
-                class="css-1ouhky6"
+                aria-labelledby="pattern-token-group-tweet-info"
+                class="css-cet0rr"
+                role="group"
               >
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-account"
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-tweet-info"
                 >
-                  Translated&lt;options:general:filenameToken_Account&gt;
+                  Translated&lt;options:general:filenameTokenGroup_Tweet info&gt;
+                </p>
+                <div
+                  class="css-1ouhky6"
+                >
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-account"
+                  >
+                    Translated&lt;options:general:filenameToken_Account&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-account-id"
+                  >
+                    Translated&lt;options:general:filenameToken_Account ID&gt;
+                  </div>
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-token-id"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet ID&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-hash"
+                  >
+                    Translated&lt;options:general:filenameToken_Hash&gt;
+                  </div>
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-serial"
+                  >
+                    Translated&lt;options:general:filenameToken_Serial&gt;
+                  </div>
                 </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-account-id"
+              </div>
+              <div
+                aria-labelledby="pattern-token-group-tweet-time"
+                class="css-cet0rr"
+                role="group"
+              >
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-tweet-time"
                 >
-                  Translated&lt;options:general:filenameToken_Account ID&gt;
+                  Translated&lt;options:general:filenameTokenGroup_Tweet time&gt;
+                </p>
+                <div
+                  class="css-1ouhky6"
+                >
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Date&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-underscore-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet_Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-timestamp"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-tweet-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-underscore-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                  </div>
                 </div>
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-token-id"
+              </div>
+              <div
+                aria-labelledby="pattern-token-group-download-time"
+                class="css-cet0rr"
+                role="group"
+              >
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-download-time"
                 >
-                  Translated&lt;options:general:filenameToken_Tweet ID&gt;
-                </div>
+                  Translated&lt;options:general:filenameTokenGroup_Download time&gt;
+                </p>
                 <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-hash"
+                  class="css-1ouhky6"
                 >
-                  Translated&lt;options:general:filenameToken_Hash&gt;
-                </div>
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-serial"
-                >
-                  Translated&lt;options:general:filenameToken_Serial&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-date"
-                >
-                  Translated&lt;options:general:filenameToken_Download Date&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-underscore-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download_Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-timestamp"
-                >
-                  Translated&lt;options:general:filenameToken_Download Timestamp&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-date"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Date&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-underscore-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet_Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-timestamp"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-date"
-                >
-                  Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-underscore-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-tweet-date"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-underscore-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Date&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-underscore-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download_Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-timestamp"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Timestamp&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-underscore-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
+                  </div>
                 </div>
               </div>
             </div>
@@ -2397,7 +2573,7 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                 dir="ltr"
               >
                 <span
-                  aria-describedby="DndDescribedBy-4"
+                  aria-describedby="DndDescribedBy-7"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-1qhvhw"
@@ -2440,7 +2616,7 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                   </button>
                 </span>
                 <span
-                  aria-describedby="DndDescribedBy-4"
+                  aria-describedby="DndDescribedBy-7"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-1qhvhw"
@@ -2483,7 +2659,7 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                   </button>
                 </span>
                 <span
-                  aria-describedby="DndDescribedBy-4"
+                  aria-describedby="DndDescribedBy-7"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-1qhvhw"
@@ -2527,7 +2703,7 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                 </span>
               </div>
               <div
-                id="DndDescribedBy-4"
+                id="DndDescribedBy-7"
                 style="display: none;"
               >
                 
@@ -2539,126 +2715,170 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
               <div
                 aria-atomic="true"
                 aria-live="assertive"
-                id="DndLiveRegion-4"
+                id="DndLiveRegion-7"
                 role="status"
                 style="position: fixed; top: 0px; left: 0px; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
               />
               <div
-                class="css-1ouhky6"
+                aria-labelledby="pattern-token-group-tweet-info"
+                class="css-cet0rr"
+                role="group"
               >
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-account"
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-tweet-info"
                 >
-                  Translated&lt;options:general:filenameToken_Account&gt;
+                  Translated&lt;options:general:filenameTokenGroup_Tweet info&gt;
+                </p>
+                <div
+                  class="css-1ouhky6"
+                >
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-account"
+                  >
+                    Translated&lt;options:general:filenameToken_Account&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-account-id"
+                  >
+                    Translated&lt;options:general:filenameToken_Account ID&gt;
+                  </div>
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-token-id"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet ID&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-hash"
+                  >
+                    Translated&lt;options:general:filenameToken_Hash&gt;
+                  </div>
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-serial"
+                  >
+                    Translated&lt;options:general:filenameToken_Serial&gt;
+                  </div>
                 </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-account-id"
+              </div>
+              <div
+                aria-labelledby="pattern-token-group-tweet-time"
+                class="css-cet0rr"
+                role="group"
+              >
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-tweet-time"
                 >
-                  Translated&lt;options:general:filenameToken_Account ID&gt;
+                  Translated&lt;options:general:filenameTokenGroup_Tweet time&gt;
+                </p>
+                <div
+                  class="css-1ouhky6"
+                >
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Date&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-underscore-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet_Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-timestamp"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-tweet-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-underscore-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                  </div>
                 </div>
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-token-id"
+              </div>
+              <div
+                aria-labelledby="pattern-token-group-download-time"
+                class="css-cet0rr"
+                role="group"
+              >
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-download-time"
                 >
-                  Translated&lt;options:general:filenameToken_Tweet ID&gt;
-                </div>
+                  Translated&lt;options:general:filenameTokenGroup_Download time&gt;
+                </p>
                 <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-hash"
+                  class="css-1ouhky6"
                 >
-                  Translated&lt;options:general:filenameToken_Hash&gt;
-                </div>
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-serial"
-                >
-                  Translated&lt;options:general:filenameToken_Serial&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-date"
-                >
-                  Translated&lt;options:general:filenameToken_Download Date&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-underscore-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download_Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-timestamp"
-                >
-                  Translated&lt;options:general:filenameToken_Download Timestamp&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-date"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Date&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-underscore-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet_Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-timestamp"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-date"
-                >
-                  Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-underscore-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-tweet-date"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-underscore-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Date&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-underscore-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download_Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-timestamp"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Timestamp&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-underscore-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
+                  </div>
                 </div>
               </div>
             </div>
@@ -2969,7 +3189,7 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                 dir="ltr"
               >
                 <span
-                  aria-describedby="DndDescribedBy-4"
+                  aria-describedby="DndDescribedBy-7"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-s1m2am"
@@ -3012,7 +3232,7 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                   </button>
                 </span>
                 <span
-                  aria-describedby="DndDescribedBy-4"
+                  aria-describedby="DndDescribedBy-7"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-s1m2am"
@@ -3055,7 +3275,7 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                   </button>
                 </span>
                 <span
-                  aria-describedby="DndDescribedBy-4"
+                  aria-describedby="DndDescribedBy-7"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-s1m2am"
@@ -3099,7 +3319,7 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                 </span>
               </div>
               <div
-                id="DndDescribedBy-4"
+                id="DndDescribedBy-7"
                 style="display: none;"
               >
                 
@@ -3111,126 +3331,170 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
               <div
                 aria-atomic="true"
                 aria-live="assertive"
-                id="DndLiveRegion-4"
+                id="DndLiveRegion-7"
                 role="status"
                 style="position: fixed; top: 0px; left: 0px; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
               />
               <div
-                class="css-1ouhky6"
+                aria-labelledby="pattern-token-group-tweet-info"
+                class="css-cet0rr"
+                role="group"
               >
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-account"
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-tweet-info"
                 >
-                  Translated&lt;options:general:filenameToken_Account&gt;
+                  Translated&lt;options:general:filenameTokenGroup_Tweet info&gt;
+                </p>
+                <div
+                  class="css-1ouhky6"
+                >
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-account"
+                  >
+                    Translated&lt;options:general:filenameToken_Account&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-account-id"
+                  >
+                    Translated&lt;options:general:filenameToken_Account ID&gt;
+                  </div>
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-token-id"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet ID&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-hash"
+                  >
+                    Translated&lt;options:general:filenameToken_Hash&gt;
+                  </div>
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-serial"
+                  >
+                    Translated&lt;options:general:filenameToken_Serial&gt;
+                  </div>
                 </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-account-id"
+              </div>
+              <div
+                aria-labelledby="pattern-token-group-tweet-time"
+                class="css-cet0rr"
+                role="group"
+              >
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-tweet-time"
                 >
-                  Translated&lt;options:general:filenameToken_Account ID&gt;
+                  Translated&lt;options:general:filenameTokenGroup_Tweet time&gt;
+                </p>
+                <div
+                  class="css-1ouhky6"
+                >
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Date&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-underscore-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet_Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-timestamp"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-tweet-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-underscore-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                  </div>
                 </div>
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-token-id"
+              </div>
+              <div
+                aria-labelledby="pattern-token-group-download-time"
+                class="css-cet0rr"
+                role="group"
+              >
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-download-time"
                 >
-                  Translated&lt;options:general:filenameToken_Tweet ID&gt;
-                </div>
+                  Translated&lt;options:general:filenameTokenGroup_Download time&gt;
+                </p>
                 <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-hash"
+                  class="css-1ouhky6"
                 >
-                  Translated&lt;options:general:filenameToken_Hash&gt;
-                </div>
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-serial"
-                >
-                  Translated&lt;options:general:filenameToken_Serial&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-date"
-                >
-                  Translated&lt;options:general:filenameToken_Download Date&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-underscore-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download_Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-timestamp"
-                >
-                  Translated&lt;options:general:filenameToken_Download Timestamp&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-date"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Date&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-underscore-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet_Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-timestamp"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-date"
-                >
-                  Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-underscore-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-tweet-date"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-underscore-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Date&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-underscore-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download_Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-timestamp"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Timestamp&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-underscore-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
+                  </div>
                 </div>
               </div>
             </div>
@@ -3540,7 +3804,7 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                 dir="ltr"
               >
                 <span
-                  aria-describedby="DndDescribedBy-4"
+                  aria-describedby="DndDescribedBy-7"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-s1m2am"
@@ -3583,7 +3847,7 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                   </button>
                 </span>
                 <span
-                  aria-describedby="DndDescribedBy-4"
+                  aria-describedby="DndDescribedBy-7"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-s1m2am"
@@ -3626,7 +3890,7 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                   </button>
                 </span>
                 <span
-                  aria-describedby="DndDescribedBy-4"
+                  aria-describedby="DndDescribedBy-7"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="css-s1m2am"
@@ -3670,7 +3934,7 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                 </span>
               </div>
               <div
-                id="DndDescribedBy-4"
+                id="DndDescribedBy-7"
                 style="display: none;"
               >
                 
@@ -3682,126 +3946,170 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
               <div
                 aria-atomic="true"
                 aria-live="assertive"
-                id="DndLiveRegion-4"
+                id="DndLiveRegion-7"
                 role="status"
                 style="position: fixed; top: 0px; left: 0px; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
               />
               <div
-                class="css-1ouhky6"
+                aria-labelledby="pattern-token-group-tweet-info"
+                class="css-cet0rr"
+                role="group"
               >
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-account"
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-tweet-info"
                 >
-                  Translated&lt;options:general:filenameToken_Account&gt;
+                  Translated&lt;options:general:filenameTokenGroup_Tweet info&gt;
+                </p>
+                <div
+                  class="css-1ouhky6"
+                >
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-account"
+                  >
+                    Translated&lt;options:general:filenameToken_Account&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-account-id"
+                  >
+                    Translated&lt;options:general:filenameToken_Account ID&gt;
+                  </div>
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-token-id"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet ID&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-hash"
+                  >
+                    Translated&lt;options:general:filenameToken_Hash&gt;
+                  </div>
+                  <div
+                    class="css-83xyci"
+                    data-testid="pattern-token-serial"
+                  >
+                    Translated&lt;options:general:filenameToken_Serial&gt;
+                  </div>
                 </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-account-id"
+              </div>
+              <div
+                aria-labelledby="pattern-token-group-tweet-time"
+                class="css-cet0rr"
+                role="group"
+              >
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-tweet-time"
                 >
-                  Translated&lt;options:general:filenameToken_Account ID&gt;
+                  Translated&lt;options:general:filenameTokenGroup_Tweet time&gt;
+                </p>
+                <div
+                  class="css-1ouhky6"
+                >
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Date&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-underscore-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet_Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-tweet-timestamp"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-tweet-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-underscore-tweet-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                  </div>
                 </div>
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-token-id"
+              </div>
+              <div
+                aria-labelledby="pattern-token-group-download-time"
+                class="css-cet0rr"
+                role="group"
+              >
+                <p
+                  class="chakra-text css-1w0hslh"
+                  id="pattern-token-group-download-time"
                 >
-                  Translated&lt;options:general:filenameToken_Tweet ID&gt;
-                </div>
+                  Translated&lt;options:general:filenameTokenGroup_Download time&gt;
+                </p>
                 <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-hash"
+                  class="css-1ouhky6"
                 >
-                  Translated&lt;options:general:filenameToken_Hash&gt;
-                </div>
-                <div
-                  class="css-83xyci"
-                  data-testid="pattern-token-serial"
-                >
-                  Translated&lt;options:general:filenameToken_Serial&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-date"
-                >
-                  Translated&lt;options:general:filenameToken_Download Date&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-underscore-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download_Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-timestamp"
-                >
-                  Translated&lt;options:general:filenameToken_Download Timestamp&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-date"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Date&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-underscore-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet_Datetime&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-tweet-timestamp"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-date"
-                >
-                  Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-underscore-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-tweet-date"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
-                </div>
-                <div
-                  class="css-1a5orfg"
-                  data-testid="pattern-token-utc-underscore-tweet-datetime"
-                >
-                  Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Date&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-underscore-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download_Datetime&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-timestamp"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Timestamp&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-date"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
+                  </div>
+                  <div
+                    class="css-1a5orfg"
+                    data-testid="pattern-token-utc-underscore-datetime"
+                  >
+                    Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
+                  </div>
                 </div>
               </div>
             </div>
@@ -4165,25 +4473,37 @@ exports[`unit test for TokenPanel component can drag & drop sortable token 1`] =
     style="position: fixed; top: 0px; left: 0px; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
   />
   <div
-    class="css-1ouhky6"
+    aria-labelledby="pattern-token-group-tweet-info"
+    class="css-cet0rr"
+    role="group"
   >
-    <div
-      class="css-83xyci"
-      data-testid="token-account"
+    <p
+      class="chakra-text css-1w0hslh"
+      id="pattern-token-group-tweet-info"
     >
-      account
-    </div>
+      Translated&lt;options:general:filenameTokenGroup_Tweet info&gt;
+    </p>
     <div
-      class="css-83xyci"
-      data-testid="token-account-id"
+      class="css-1ouhky6"
     >
-      account-id
-    </div>
-    <div
-      class="css-83xyci"
-      data-testid="token-hash"
-    >
-      hash
+      <div
+        class="css-83xyci"
+        data-testid="token-account"
+      >
+        account
+      </div>
+      <div
+        class="css-83xyci"
+        data-testid="token-account-id"
+      >
+        account-id
+      </div>
+      <div
+        class="css-83xyci"
+        data-testid="token-hash"
+      >
+        hash
+      </div>
     </div>
   </div>
 </div>
@@ -4352,25 +4672,37 @@ exports[`unit test for TokenPanel component can toggle token: after-enable 1`] =
     style="position: fixed; top: 0px; left: 0px; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
   />
   <div
-    class="css-1ouhky6"
+    aria-labelledby="pattern-token-group-tweet-info"
+    class="css-cet0rr"
+    role="group"
   >
-    <div
-      class="css-83xyci"
-      data-testid="token-account"
+    <p
+      class="chakra-text css-1w0hslh"
+      id="pattern-token-group-tweet-info"
     >
-      account
-    </div>
+      Translated&lt;options:general:filenameTokenGroup_Tweet info&gt;
+    </p>
     <div
-      class="css-83xyci"
-      data-testid="token-account-id"
+      class="css-1ouhky6"
     >
-      account-id
-    </div>
-    <div
-      class="css-83xyci"
-      data-testid="token-hash"
-    >
-      hash
+      <div
+        class="css-83xyci"
+        data-testid="token-account"
+      >
+        account
+      </div>
+      <div
+        class="css-83xyci"
+        data-testid="token-account-id"
+      >
+        account-id
+      </div>
+      <div
+        class="css-83xyci"
+        data-testid="token-hash"
+      >
+        hash
+      </div>
     </div>
   </div>
 </div>
@@ -4539,25 +4871,37 @@ exports[`unit test for TokenPanel component can toggle token: before-toggle 1`] 
     style="position: fixed; top: 0px; left: 0px; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
   />
   <div
-    class="css-1ouhky6"
+    aria-labelledby="pattern-token-group-tweet-info"
+    class="css-cet0rr"
+    role="group"
   >
-    <div
-      class="css-83xyci"
-      data-testid="token-account"
+    <p
+      class="chakra-text css-1w0hslh"
+      id="pattern-token-group-tweet-info"
     >
-      account
-    </div>
+      Translated&lt;options:general:filenameTokenGroup_Tweet info&gt;
+    </p>
     <div
-      class="css-83xyci"
-      data-testid="token-account-id"
+      class="css-1ouhky6"
     >
-      account-id
-    </div>
-    <div
-      class="css-83xyci"
-      data-testid="token-hash"
-    >
-      hash
+      <div
+        class="css-83xyci"
+        data-testid="token-account"
+      >
+        account
+      </div>
+      <div
+        class="css-83xyci"
+        data-testid="token-account-id"
+      >
+        account-id
+      </div>
+      <div
+        class="css-83xyci"
+        data-testid="token-hash"
+      >
+        hash
+      </div>
     </div>
   </div>
 </div>
@@ -4726,25 +5070,37 @@ exports[`unit test for TokenPanel component can toggle token: before-toggle 2`] 
     style="position: fixed; top: 0px; left: 0px; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
   />
   <div
-    class="css-1ouhky6"
+    aria-labelledby="pattern-token-group-tweet-info"
+    class="css-cet0rr"
+    role="group"
   >
-    <div
-      class="css-83xyci"
-      data-testid="token-account"
+    <p
+      class="chakra-text css-1w0hslh"
+      id="pattern-token-group-tweet-info"
     >
-      account
-    </div>
+      Translated&lt;options:general:filenameTokenGroup_Tweet info&gt;
+    </p>
     <div
-      class="css-83xyci"
-      data-testid="token-account-id"
+      class="css-1ouhky6"
     >
-      account-id
-    </div>
-    <div
-      class="css-83xyci"
-      data-testid="token-hash"
-    >
-      hash
+      <div
+        class="css-83xyci"
+        data-testid="token-account"
+      >
+        account
+      </div>
+      <div
+        class="css-83xyci"
+        data-testid="token-account-id"
+      >
+        account-id
+      </div>
+      <div
+        class="css-83xyci"
+        data-testid="token-hash"
+      >
+        hash
+      </div>
     </div>
   </div>
 </div>

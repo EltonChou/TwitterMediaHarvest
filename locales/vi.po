@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-20 17:58+0800\n"
+"POT-Creation-Date: 2026-12-20 18:12+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -329,17 +329,17 @@ msgctxt "options:footBar:text"
 msgid "or"
 msgstr "hoặc"
 
-#: src/pages/components/GeneralOptions.tsx:273
+#: src/pages/components/GeneralOptions.tsx:349
 msgctxt "options:general"
 msgid "Ask where to save files."
 msgstr "Hỏi nơi lưu tệp."
 
-#: src/pages/components/GeneralOptions.tsx:323
+#: src/pages/components/GeneralOptions.tsx:399
 msgctxt "options:general"
 msgid "Create sub-directory"
 msgstr "Tạo thư mục con"
 
-#: src/pages/components/GeneralOptions.tsx:325
+#: src/pages/components/GeneralOptions.tsx:401
 msgctxt "options:general"
 msgid ""
 "Create sub-directory under the default download directory. Sub-directory "
@@ -348,17 +348,17 @@ msgstr ""
 "Tạo thư mục con trong thư mục tải xuống mặc định. Các thư mục con có thể "
 "phân tách bằng \"/\"."
 
-#: src/pages/components/GeneralOptions.tsx:290
+#: src/pages/components/GeneralOptions.tsx:366
 msgctxt "options:general"
 msgid "Filename pattern"
 msgstr "Mẫu tên tệp"
 
-#: src/pages/components/GeneralOptions.tsx:365
+#: src/pages/components/GeneralOptions.tsx:441
 msgctxt "options:general"
 msgid "Group Files"
 msgstr "Nhóm tệp"
 
-#: src/pages/components/GeneralOptions.tsx:366
+#: src/pages/components/GeneralOptions.tsx:442
 msgctxt "options:general"
 msgid "Group files by the selected attribute."
 msgstr "Nhóm tệp theo thuộc tính đã chọn."
@@ -373,7 +373,7 @@ msgctxt "options:general"
 msgid "Invalid pattern. The pattern must include `Tweet ID` + `Serial` or `Hash`."
 msgstr "Mẫu không hợp lệ. Mẫu phải bao gồm `ID Tweet` + `Số thứ tự` hoặc `Hash`."
 
-#: src/pages/components/GeneralOptions.tsx:274
+#: src/pages/components/GeneralOptions.tsx:350
 msgctxt "options:general"
 msgid ""
 "Show the file chooser or not when download is triggered. Recommend to "
@@ -382,117 +382,132 @@ msgstr ""
 "Có hiện hộp chọn tệp khi bắt đầu tải xuống hay không. Khuyến nghị tắt tùy "
 "chọn này."
 
-#: src/pages/components/GeneralOptions.tsx:291
+#: src/pages/components/GeneralOptions.tsx:367
 msgctxt "options:general"
 msgid "You can choose what info to be included in the filename."
 msgstr "Bạn có thể chọn thông tin nào được đưa vào tên tệp."
 
-#: src/pages/components/GeneralOptions.tsx:457
+#: src/pages/components/GeneralOptions.tsx:533
 msgctxt "options:general:button"
 msgid "Reset"
 msgstr "Đặt lại"
 
-#: src/pages/components/GeneralOptions.tsx:465
+#: src/pages/components/GeneralOptions.tsx:541
 msgctxt "options:general:button"
 msgid "Save"
 msgstr "Lưu"
 
-#: src/pages/components/GeneralOptions.tsx:378
-#: src/pages/components/GeneralOptions.tsx:56
+#: src/pages/components/GeneralOptions.tsx:454
+#: src/pages/components/GeneralOptions.tsx:72
 msgctxt "options:general:filenameToken"
 msgid "Account"
 msgstr "Tài khoản"
 
-#: src/pages/components/GeneralOptions.tsx:381
-#: src/pages/components/GeneralOptions.tsx:61
+#: src/pages/components/GeneralOptions.tsx:457
+#: src/pages/components/GeneralOptions.tsx:78
 msgctxt "options:general:filenameToken"
 msgid "Account ID"
 msgstr "ID tài khoản"
 
-#: src/pages/components/GeneralOptions.tsx:81
+#: src/pages/components/GeneralOptions.tsx:102
 msgctxt "options:general:filenameToken"
 msgid "Download Date"
 msgstr "Ngày tải"
 
-#: src/pages/components/GeneralOptions.tsx:121
+#: src/pages/components/GeneralOptions.tsx:150
 msgctxt "options:general:filenameToken"
 msgid "Download Date (UTC)"
 msgstr "Ngày tải (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:86
+#: src/pages/components/GeneralOptions.tsx:108
 msgctxt "options:general:filenameToken"
 msgid "Download Datetime"
 msgstr "Thời gian tải"
 
-#: src/pages/components/GeneralOptions.tsx:126
+#: src/pages/components/GeneralOptions.tsx:156
 msgctxt "options:general:filenameToken"
 msgid "Download Datetime (UTC)"
 msgstr "Thời gian tải (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:96
+#: src/pages/components/GeneralOptions.tsx:120
 msgctxt "options:general:filenameToken"
 msgid "Download Timestamp"
 msgstr "Dấu thời gian tải"
 
-#: src/pages/components/GeneralOptions.tsx:91
+#: src/pages/components/GeneralOptions.tsx:114
 msgctxt "options:general:filenameToken"
 msgid "Download_Datetime"
 msgstr "Thời_gian_tải"
 
-#: src/pages/components/GeneralOptions.tsx:134
+#: src/pages/components/GeneralOptions.tsx:165
 msgctxt "options:general:filenameToken"
 msgid "Download_Datetime (UTC)"
 msgstr "Thời_gian_tải (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:71
+#: src/pages/components/GeneralOptions.tsx:90
 msgctxt "options:general:filenameToken"
 msgid "Hash"
 msgstr "Hash"
 
-#: src/pages/components/GeneralOptions.tsx:76
+#: src/pages/components/GeneralOptions.tsx:96
 msgctxt "options:general:filenameToken"
 msgid "Serial"
 msgstr "Số thứ tự"
 
-#: src/pages/components/GeneralOptions.tsx:101
+#: src/pages/components/GeneralOptions.tsx:126
 msgctxt "options:general:filenameToken"
 msgid "Tweet Date"
 msgstr "Ngày đăng tweet"
 
-#: src/pages/components/GeneralOptions.tsx:142
+#: src/pages/components/GeneralOptions.tsx:174
 msgctxt "options:general:filenameToken"
 msgid "Tweet Date (UTC)"
 msgstr "Ngày đăng tweet (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:106
+#: src/pages/components/GeneralOptions.tsx:132
 msgctxt "options:general:filenameToken"
 msgid "Tweet Datetime"
 msgstr "Thời gian đăng tweet"
 
-#: src/pages/components/GeneralOptions.tsx:147
+#: src/pages/components/GeneralOptions.tsx:180
 msgctxt "options:general:filenameToken"
 msgid "Tweet Datetime (UTC)"
 msgstr "Thời gian đăng tweet (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:66
+#: src/pages/components/GeneralOptions.tsx:84
 msgctxt "options:general:filenameToken"
 msgid "Tweet ID"
 msgstr "ID Tweet"
 
-#: src/pages/components/GeneralOptions.tsx:116
+#: src/pages/components/GeneralOptions.tsx:144
 msgctxt "options:general:filenameToken"
 msgid "Tweet Timestamp"
 msgstr "Dấu thời gian tweet"
 
-#: src/pages/components/GeneralOptions.tsx:111
+#: src/pages/components/GeneralOptions.tsx:138
 msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "Thời_gian_tweet"
 
-#: src/pages/components/GeneralOptions.tsx:155
+#: src/pages/components/GeneralOptions.tsx:189
 msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime (UTC)"
 msgstr "Thời_gian_tweet (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:213
+msgctxt "options:general:filenameTokenGroup"
+msgid "Download time"
+msgstr "Thời gian tải"
+
+#: src/pages/components/GeneralOptions.tsx:205
+msgctxt "options:general:filenameTokenGroup"
+msgid "Tweet info"
+msgstr "Thông tin tweet"
+
+#: src/pages/components/GeneralOptions.tsx:209
+msgctxt "options:general:filenameTokenGroup"
+msgid "Tweet time"
+msgstr "Thời gian đăng tweet"
 
 #: src/pages/components/History.tsx:556
 msgctxt "options:history"

@@ -25,7 +25,16 @@ import {
   PatternToken as PatternTokenComponent,
   SortablePatternToken,
 } from './controls/filenameControls'
-import { Button, Flex, HStack, Input, Select, VStack } from '@chakra-ui/react'
+import {
+  Box,
+  Button,
+  Flex,
+  HStack,
+  Input,
+  Select,
+  Text,
+  VStack,
+} from '@chakra-ui/react'
 import {
   DndContext,
   KeyboardSensor,
@@ -45,8 +54,15 @@ type TokenPanelProps = {
   previewFilename: string
 }
 
+export const enum PatternTokenGroup {
+  TweetInfo = 'tweet-info',
+  TweetTime = 'tweet-time',
+  DownloadTime = 'download-time',
+}
+
 type PatternTokenRecord = {
   token: PatternToken
+  group: PatternTokenGroup
   testId: string
   localizedName: string
 }
@@ -55,71 +71,85 @@ const filenameTokenRecords: ReadonlyArray<PatternTokenRecord> = [
   {
     localizedName: i18n('Account', 'options:general:filenameToken'),
     token: PatternToken.Account,
+    group: PatternTokenGroup.TweetInfo,
     testId: 'pattern-token-account',
   },
   {
     localizedName: i18n('Account ID', 'options:general:filenameToken'),
     token: PatternToken.AccountId,
+    group: PatternTokenGroup.TweetInfo,
     testId: 'pattern-token-account-id',
   },
   {
     localizedName: i18n('Tweet ID', 'options:general:filenameToken'),
     token: PatternToken.TweetId,
+    group: PatternTokenGroup.TweetInfo,
     testId: 'pattern-token-token-id',
   },
   {
     localizedName: i18n('Hash', 'options:general:filenameToken'),
     token: PatternToken.Hash,
+    group: PatternTokenGroup.TweetInfo,
     testId: 'pattern-token-hash',
   },
   {
     localizedName: i18n('Serial', 'options:general:filenameToken'),
     token: PatternToken.Serial,
+    group: PatternTokenGroup.TweetInfo,
     testId: 'pattern-token-serial',
   },
   {
     localizedName: i18n('Download Date', 'options:general:filenameToken'),
     token: PatternToken.Date,
+    group: PatternTokenGroup.DownloadTime,
     testId: 'pattern-token-date',
   },
   {
     localizedName: i18n('Download Datetime', 'options:general:filenameToken'),
     token: PatternToken.Datetime,
+    group: PatternTokenGroup.DownloadTime,
     testId: 'pattern-token-datetime',
   },
   {
     localizedName: i18n('Download_Datetime', 'options:general:filenameToken'),
     token: PatternToken.UnderscoreDateTime,
+    group: PatternTokenGroup.DownloadTime,
     testId: 'pattern-token-underscore-datetime',
   },
   {
     localizedName: i18n('Download Timestamp', 'options:general:filenameToken'),
     token: PatternToken.Timestamp,
+    group: PatternTokenGroup.DownloadTime,
     testId: 'pattern-token-timestamp',
   },
   {
     localizedName: i18n('Tweet Date', 'options:general:filenameToken'),
     token: PatternToken.TweetDate,
+    group: PatternTokenGroup.TweetTime,
     testId: 'pattern-token-tweet-date',
   },
   {
     localizedName: i18n('Tweet Datetime', 'options:general:filenameToken'),
     token: PatternToken.TweetDatetime,
+    group: PatternTokenGroup.TweetTime,
     testId: 'pattern-token-tweet-datetime',
   },
   {
     localizedName: i18n('Tweet_Datetime', 'options:general:filenameToken'),
     token: PatternToken.UnderscoreTweetDatetime,
+    group: PatternTokenGroup.TweetTime,
     testId: 'pattern-token-underscore-tweet-datetime',
   },
   {
     localizedName: i18n('Tweet Timestamp', 'options:general:filenameToken'),
     token: PatternToken.TweetTimestamp,
+    group: PatternTokenGroup.TweetTime,
     testId: 'pattern-token-tweet-timestamp',
   },
   {
     localizedName: i18n('Download Date (UTC)', 'options:general:filenameToken'),
     token: PatternToken.UtcDate,
+    group: PatternTokenGroup.DownloadTime,
     testId: 'pattern-token-utc-date',
   },
   {
@@ -128,6 +158,7 @@ const filenameTokenRecords: ReadonlyArray<PatternTokenRecord> = [
       'options:general:filenameToken'
     ),
     token: PatternToken.UtcDatetime,
+    group: PatternTokenGroup.DownloadTime,
     testId: 'pattern-token-utc-datetime',
   },
   {
@@ -136,11 +167,13 @@ const filenameTokenRecords: ReadonlyArray<PatternTokenRecord> = [
       'options:general:filenameToken'
     ),
     token: PatternToken.UtcUnderscoreDatetime,
+    group: PatternTokenGroup.DownloadTime,
     testId: 'pattern-token-utc-underscore-datetime',
   },
   {
     localizedName: i18n('Tweet Date (UTC)', 'options:general:filenameToken'),
     token: PatternToken.UtcTweetDate,
+    group: PatternTokenGroup.TweetTime,
     testId: 'pattern-token-utc-tweet-date',
   },
   {
@@ -149,6 +182,7 @@ const filenameTokenRecords: ReadonlyArray<PatternTokenRecord> = [
       'options:general:filenameToken'
     ),
     token: PatternToken.UtcTweetDatetime,
+    group: PatternTokenGroup.TweetTime,
     testId: 'pattern-token-utc-tweet-datetime',
   },
   {
@@ -157,7 +191,26 @@ const filenameTokenRecords: ReadonlyArray<PatternTokenRecord> = [
       'options:general:filenameToken'
     ),
     token: PatternToken.UtcUnderscoreTweetDatetime,
+    group: PatternTokenGroup.TweetTime,
     testId: 'pattern-token-utc-underscore-tweet-datetime',
+  },
+]
+
+const tokenGroups: ReadonlyArray<{
+  group: PatternTokenGroup
+  title: string
+}> = [
+  {
+    group: PatternTokenGroup.TweetInfo,
+    title: i18n('Tweet info', 'options:general:filenameTokenGroup'),
+  },
+  {
+    group: PatternTokenGroup.TweetTime,
+    title: i18n('Tweet time', 'options:general:filenameTokenGroup'),
+  },
+  {
+    group: PatternTokenGroup.DownloadTime,
+    title: i18n('Download time', 'options:general:filenameTokenGroup'),
   },
 ]
 
@@ -221,19 +274,42 @@ export const TokenPanel = memo(
           </Flex>
         </DndContext>
 
-        <Flex justifyContent={'flex-start'} gap={'2'} flexWrap={'wrap'}>
-          {patternRecords.map(({ localizedName, token, testId }) => (
-            <PatternTokenComponent
-              key={token}
-              tokenName={localizedName}
-              isOn={pattern.includes(token)}
-              handleChange={s =>
-                handleTokenToggle(token, s ? 'enable' : 'disable')
-              }
-              testId={testId}
-            />
-          ))}
-        </Flex>
+        {tokenGroups.map(({ group, title }) => {
+          const records = patternRecords.filter(r => r.group === group)
+          if (records.length === 0) return null
+
+          const titleId = `pattern-token-group-${group}`
+          return (
+            <Box
+              key={group}
+              role="group"
+              aria-labelledby={titleId}
+              marginBottom={'0.5rem'}
+            >
+              <Text
+                id={titleId}
+                fontSize={'sm'}
+                color={'gray.400'}
+                marginBottom={'0.25rem'}
+              >
+                {title}
+              </Text>
+              <Flex justifyContent={'flex-start'} gap={'2'} flexWrap={'wrap'}>
+                {records.map(({ localizedName, token, testId }) => (
+                  <PatternTokenComponent
+                    key={token}
+                    tokenName={localizedName}
+                    isOn={pattern.includes(token)}
+                    handleChange={s =>
+                      handleTokenToggle(token, s ? 'enable' : 'disable')
+                    }
+                    testId={testId}
+                  />
+                ))}
+              </Flex>
+            </Box>
+          )
+        })}
       </>
     )
   }

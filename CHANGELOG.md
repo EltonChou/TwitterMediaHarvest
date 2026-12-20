@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - Add UTC versions of the date and datetime options to `Filename pattern`, such as `Tweet Date (UTC)` and `Download Datetime (UTC)`, so filenames show the same time regardless of the computer's time zone.
 
+### Changed
+
+- Group the `Filename pattern` options into `Tweet info`, `Tweet time` and `Download time`, so they are easier to find.
+
 ## [4.5.15] - 2026-12-18
 
 ### Added

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-20 17:58+0800\n"
+"POT-Creation-Date: 2026-12-20 18:12+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -324,17 +324,17 @@ msgctxt "options:footBar:text"
 msgid "or"
 msgstr "أو"
 
-#: src/pages/components/GeneralOptions.tsx:273
+#: src/pages/components/GeneralOptions.tsx:349
 msgctxt "options:general"
 msgid "Ask where to save files."
 msgstr "السؤال عن مكان حفظ الملفات."
 
-#: src/pages/components/GeneralOptions.tsx:323
+#: src/pages/components/GeneralOptions.tsx:399
 msgctxt "options:general"
 msgid "Create sub-directory"
 msgstr "إنشاء مجلد فرعي"
 
-#: src/pages/components/GeneralOptions.tsx:325
+#: src/pages/components/GeneralOptions.tsx:401
 msgctxt "options:general"
 msgid ""
 "Create sub-directory under the default download directory. Sub-directory "
@@ -343,17 +343,17 @@ msgstr ""
 "إنشاء مجلد فرعي داخل مجلد التنزيل الافتراضي. يمكن فصل المجلدات الفرعية "
 "بالرمز \"/\"."
 
-#: src/pages/components/GeneralOptions.tsx:290
+#: src/pages/components/GeneralOptions.tsx:366
 msgctxt "options:general"
 msgid "Filename pattern"
 msgstr "نمط اسم الملف"
 
-#: src/pages/components/GeneralOptions.tsx:365
+#: src/pages/components/GeneralOptions.tsx:441
 msgctxt "options:general"
 msgid "Group Files"
 msgstr "تجميع الملفات"
 
-#: src/pages/components/GeneralOptions.tsx:366
+#: src/pages/components/GeneralOptions.tsx:442
 msgctxt "options:general"
 msgid "Group files by the selected attribute."
 msgstr "تجميع الملفات حسب الخاصية المحددة."
@@ -370,7 +370,7 @@ msgstr ""
 "نمط غير صالح. يجب أن يتضمن النمط `معرّف التغريدة` + `الرقم التسلسلي` أو "
 "`التجزئة`."
 
-#: src/pages/components/GeneralOptions.tsx:274
+#: src/pages/components/GeneralOptions.tsx:350
 msgctxt "options:general"
 msgid ""
 "Show the file chooser or not when download is triggered. Recommend to "
@@ -379,117 +379,132 @@ msgstr ""
 "عرض نافذة اختيار الملف أو عدم عرضها عند بدء التنزيل. يُنصح بتعطيل هذا "
 "الخيار."
 
-#: src/pages/components/GeneralOptions.tsx:291
+#: src/pages/components/GeneralOptions.tsx:367
 msgctxt "options:general"
 msgid "You can choose what info to be included in the filename."
 msgstr "يمكنك اختيار المعلومات التي يتضمنها اسم الملف."
 
-#: src/pages/components/GeneralOptions.tsx:457
+#: src/pages/components/GeneralOptions.tsx:533
 msgctxt "options:general:button"
 msgid "Reset"
 msgstr "إعادة تعيين"
 
-#: src/pages/components/GeneralOptions.tsx:465
+#: src/pages/components/GeneralOptions.tsx:541
 msgctxt "options:general:button"
 msgid "Save"
 msgstr "حفظ"
 
-#: src/pages/components/GeneralOptions.tsx:378
-#: src/pages/components/GeneralOptions.tsx:56
+#: src/pages/components/GeneralOptions.tsx:454
+#: src/pages/components/GeneralOptions.tsx:72
 msgctxt "options:general:filenameToken"
 msgid "Account"
 msgstr "الحساب"
 
-#: src/pages/components/GeneralOptions.tsx:381
-#: src/pages/components/GeneralOptions.tsx:61
+#: src/pages/components/GeneralOptions.tsx:457
+#: src/pages/components/GeneralOptions.tsx:78
 msgctxt "options:general:filenameToken"
 msgid "Account ID"
 msgstr "معرّف الحساب"
 
-#: src/pages/components/GeneralOptions.tsx:81
+#: src/pages/components/GeneralOptions.tsx:102
 msgctxt "options:general:filenameToken"
 msgid "Download Date"
 msgstr "تاريخ التنزيل"
 
-#: src/pages/components/GeneralOptions.tsx:121
+#: src/pages/components/GeneralOptions.tsx:150
 msgctxt "options:general:filenameToken"
 msgid "Download Date (UTC)"
 msgstr "تاريخ التنزيل (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:86
+#: src/pages/components/GeneralOptions.tsx:108
 msgctxt "options:general:filenameToken"
 msgid "Download Datetime"
 msgstr "تاريخ ووقت التنزيل"
 
-#: src/pages/components/GeneralOptions.tsx:126
+#: src/pages/components/GeneralOptions.tsx:156
 msgctxt "options:general:filenameToken"
 msgid "Download Datetime (UTC)"
 msgstr "تاريخ ووقت التنزيل (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:96
+#: src/pages/components/GeneralOptions.tsx:120
 msgctxt "options:general:filenameToken"
 msgid "Download Timestamp"
 msgstr "الطابع الزمني للتنزيل"
 
-#: src/pages/components/GeneralOptions.tsx:91
+#: src/pages/components/GeneralOptions.tsx:114
 msgctxt "options:general:filenameToken"
 msgid "Download_Datetime"
 msgstr "تاريخ_ووقت_التنزيل"
 
-#: src/pages/components/GeneralOptions.tsx:134
+#: src/pages/components/GeneralOptions.tsx:165
 msgctxt "options:general:filenameToken"
 msgid "Download_Datetime (UTC)"
 msgstr "تاريخ_ووقت_التنزيل (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:71
+#: src/pages/components/GeneralOptions.tsx:90
 msgctxt "options:general:filenameToken"
 msgid "Hash"
 msgstr "التجزئة"
 
-#: src/pages/components/GeneralOptions.tsx:76
+#: src/pages/components/GeneralOptions.tsx:96
 msgctxt "options:general:filenameToken"
 msgid "Serial"
 msgstr "الرقم التسلسلي"
 
-#: src/pages/components/GeneralOptions.tsx:101
+#: src/pages/components/GeneralOptions.tsx:126
 msgctxt "options:general:filenameToken"
 msgid "Tweet Date"
 msgstr "تاريخ التغريدة"
 
-#: src/pages/components/GeneralOptions.tsx:142
+#: src/pages/components/GeneralOptions.tsx:174
 msgctxt "options:general:filenameToken"
 msgid "Tweet Date (UTC)"
 msgstr "تاريخ التغريدة (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:106
+#: src/pages/components/GeneralOptions.tsx:132
 msgctxt "options:general:filenameToken"
 msgid "Tweet Datetime"
 msgstr "تاريخ ووقت التغريدة"
 
-#: src/pages/components/GeneralOptions.tsx:147
+#: src/pages/components/GeneralOptions.tsx:180
 msgctxt "options:general:filenameToken"
 msgid "Tweet Datetime (UTC)"
 msgstr "تاريخ ووقت التغريدة (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:66
+#: src/pages/components/GeneralOptions.tsx:84
 msgctxt "options:general:filenameToken"
 msgid "Tweet ID"
 msgstr "معرّف التغريدة"
 
-#: src/pages/components/GeneralOptions.tsx:116
+#: src/pages/components/GeneralOptions.tsx:144
 msgctxt "options:general:filenameToken"
 msgid "Tweet Timestamp"
 msgstr "الطابع الزمني للتغريدة"
 
-#: src/pages/components/GeneralOptions.tsx:111
+#: src/pages/components/GeneralOptions.tsx:138
 msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "تاريخ_ووقت_التغريدة"
 
-#: src/pages/components/GeneralOptions.tsx:155
+#: src/pages/components/GeneralOptions.tsx:189
 msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime (UTC)"
 msgstr "تاريخ_ووقت_التغريدة (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:213
+msgctxt "options:general:filenameTokenGroup"
+msgid "Download time"
+msgstr "وقت التنزيل"
+
+#: src/pages/components/GeneralOptions.tsx:205
+msgctxt "options:general:filenameTokenGroup"
+msgid "Tweet info"
+msgstr "معلومات التغريدة"
+
+#: src/pages/components/GeneralOptions.tsx:209
+msgctxt "options:general:filenameTokenGroup"
+msgid "Tweet time"
+msgstr "وقت التغريدة"
 
 #: src/pages/components/History.tsx:556
 msgctxt "options:history"

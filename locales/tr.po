@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-20 17:58+0800\n"
+"POT-Creation-Date: 2026-12-20 18:12+0800\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Translators <>\n"
 "Language-Team: Turkish\n"
@@ -326,17 +326,17 @@ msgctxt "options:footBar:text"
 msgid "or"
 msgstr "veya"
 
-#: src/pages/components/GeneralOptions.tsx:273
+#: src/pages/components/GeneralOptions.tsx:349
 msgctxt "options:general"
 msgid "Ask where to save files."
 msgstr "Dosyaların kaydedileceği yeri sor."
 
-#: src/pages/components/GeneralOptions.tsx:323
+#: src/pages/components/GeneralOptions.tsx:399
 msgctxt "options:general"
 msgid "Create sub-directory"
 msgstr "Alt dizin oluştur"
 
-#: src/pages/components/GeneralOptions.tsx:325
+#: src/pages/components/GeneralOptions.tsx:401
 msgctxt "options:general"
 msgid ""
 "Create sub-directory under the default download directory. Sub-directory "
@@ -345,17 +345,17 @@ msgstr ""
 "Varsayılan indirme dizininin altında alt dizin oluştur. Alt dizinler \"/\" "
 "ile ayrılabilir."
 
-#: src/pages/components/GeneralOptions.tsx:290
+#: src/pages/components/GeneralOptions.tsx:366
 msgctxt "options:general"
 msgid "Filename pattern"
 msgstr "Dosya adı deseni"
 
-#: src/pages/components/GeneralOptions.tsx:365
+#: src/pages/components/GeneralOptions.tsx:441
 msgctxt "options:general"
 msgid "Group Files"
 msgstr "Dosyaları Grupla"
 
-#: src/pages/components/GeneralOptions.tsx:366
+#: src/pages/components/GeneralOptions.tsx:442
 msgctxt "options:general"
 msgid "Group files by the selected attribute."
 msgstr "Dosyaları seçilen özelliğe göre gruplandır."
@@ -370,7 +370,7 @@ msgctxt "options:general"
 msgid "Invalid pattern. The pattern must include `Tweet ID` + `Serial` or `Hash`."
 msgstr "Geçersiz desen. Desen `Tweet ID` + `Seri No` veya `Hash` içermelidir."
 
-#: src/pages/components/GeneralOptions.tsx:274
+#: src/pages/components/GeneralOptions.tsx:350
 msgctxt "options:general"
 msgid ""
 "Show the file chooser or not when download is triggered. Recommend to "
@@ -379,117 +379,132 @@ msgstr ""
 "İndirme başlatıldığında dosya seçiciyi göster veya gizle. Bu seçeneği devre "
 "dışı bırakmanız önerilir."
 
-#: src/pages/components/GeneralOptions.tsx:291
+#: src/pages/components/GeneralOptions.tsx:367
 msgctxt "options:general"
 msgid "You can choose what info to be included in the filename."
 msgstr "Dosya adına dahil edilecek bilgileri seçebilirsiniz."
 
-#: src/pages/components/GeneralOptions.tsx:457
+#: src/pages/components/GeneralOptions.tsx:533
 msgctxt "options:general:button"
 msgid "Reset"
 msgstr "Sıfırla"
 
-#: src/pages/components/GeneralOptions.tsx:465
+#: src/pages/components/GeneralOptions.tsx:541
 msgctxt "options:general:button"
 msgid "Save"
 msgstr "Kaydet"
 
-#: src/pages/components/GeneralOptions.tsx:378
-#: src/pages/components/GeneralOptions.tsx:56
+#: src/pages/components/GeneralOptions.tsx:454
+#: src/pages/components/GeneralOptions.tsx:72
 msgctxt "options:general:filenameToken"
 msgid "Account"
 msgstr "Hesap"
 
-#: src/pages/components/GeneralOptions.tsx:381
-#: src/pages/components/GeneralOptions.tsx:61
+#: src/pages/components/GeneralOptions.tsx:457
+#: src/pages/components/GeneralOptions.tsx:78
 msgctxt "options:general:filenameToken"
 msgid "Account ID"
 msgstr "Hesap ID"
 
-#: src/pages/components/GeneralOptions.tsx:81
+#: src/pages/components/GeneralOptions.tsx:102
 msgctxt "options:general:filenameToken"
 msgid "Download Date"
 msgstr "İndirme Tarihi"
 
-#: src/pages/components/GeneralOptions.tsx:121
+#: src/pages/components/GeneralOptions.tsx:150
 msgctxt "options:general:filenameToken"
 msgid "Download Date (UTC)"
 msgstr "İndirme Tarihi (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:86
+#: src/pages/components/GeneralOptions.tsx:108
 msgctxt "options:general:filenameToken"
 msgid "Download Datetime"
 msgstr "İndirme Tarihi ve Saati"
 
-#: src/pages/components/GeneralOptions.tsx:126
+#: src/pages/components/GeneralOptions.tsx:156
 msgctxt "options:general:filenameToken"
 msgid "Download Datetime (UTC)"
 msgstr "İndirme Tarihi ve Saati (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:96
+#: src/pages/components/GeneralOptions.tsx:120
 msgctxt "options:general:filenameToken"
 msgid "Download Timestamp"
 msgstr "İndirme Zaman Damgası"
 
-#: src/pages/components/GeneralOptions.tsx:91
+#: src/pages/components/GeneralOptions.tsx:114
 msgctxt "options:general:filenameToken"
 msgid "Download_Datetime"
 msgstr "İndirme_TarihiSaati"
 
-#: src/pages/components/GeneralOptions.tsx:134
+#: src/pages/components/GeneralOptions.tsx:165
 msgctxt "options:general:filenameToken"
 msgid "Download_Datetime (UTC)"
 msgstr "İndirme_TarihiSaati (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:71
+#: src/pages/components/GeneralOptions.tsx:90
 msgctxt "options:general:filenameToken"
 msgid "Hash"
 msgstr "Hash"
 
-#: src/pages/components/GeneralOptions.tsx:76
+#: src/pages/components/GeneralOptions.tsx:96
 msgctxt "options:general:filenameToken"
 msgid "Serial"
 msgstr "Seri No"
 
-#: src/pages/components/GeneralOptions.tsx:101
+#: src/pages/components/GeneralOptions.tsx:126
 msgctxt "options:general:filenameToken"
 msgid "Tweet Date"
 msgstr "Tweet Tarihi"
 
-#: src/pages/components/GeneralOptions.tsx:142
+#: src/pages/components/GeneralOptions.tsx:174
 msgctxt "options:general:filenameToken"
 msgid "Tweet Date (UTC)"
 msgstr "Tweet Tarihi (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:106
+#: src/pages/components/GeneralOptions.tsx:132
 msgctxt "options:general:filenameToken"
 msgid "Tweet Datetime"
 msgstr "Tweet Tarihi ve Saati"
 
-#: src/pages/components/GeneralOptions.tsx:147
+#: src/pages/components/GeneralOptions.tsx:180
 msgctxt "options:general:filenameToken"
 msgid "Tweet Datetime (UTC)"
 msgstr "Tweet Tarihi ve Saati (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:66
+#: src/pages/components/GeneralOptions.tsx:84
 msgctxt "options:general:filenameToken"
 msgid "Tweet ID"
 msgstr "Tweet ID"
 
-#: src/pages/components/GeneralOptions.tsx:116
+#: src/pages/components/GeneralOptions.tsx:144
 msgctxt "options:general:filenameToken"
 msgid "Tweet Timestamp"
 msgstr "Tweet Zaman Damgası"
 
-#: src/pages/components/GeneralOptions.tsx:111
+#: src/pages/components/GeneralOptions.tsx:138
 msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "Tweet_TarihiSaati"
 
-#: src/pages/components/GeneralOptions.tsx:155
+#: src/pages/components/GeneralOptions.tsx:189
 msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime (UTC)"
 msgstr "Tweet_TarihiSaati (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:213
+msgctxt "options:general:filenameTokenGroup"
+msgid "Download time"
+msgstr "İndirme Zamanı"
+
+#: src/pages/components/GeneralOptions.tsx:205
+msgctxt "options:general:filenameTokenGroup"
+msgid "Tweet info"
+msgstr "Tweet Bilgileri"
+
+#: src/pages/components/GeneralOptions.tsx:209
+msgctxt "options:general:filenameTokenGroup"
+msgid "Tweet time"
+msgstr "Tweet Zamanı"
 
 #: src/pages/components/History.tsx:556
 msgctxt "options:history"

@@ -7,7 +7,7 @@ import PatternToken from '#enums/patternToken'
 import { MockDownloadSettingsRepository } from '#mocks/repositories/downloadSettings'
 import { MockFilenameSettingRepository } from '#mocks/repositories/filenameSetting'
 import { setChromium, setFirefox } from '#utils/test/global'
-import { TokenPanel } from './GeneralOptions'
+import { PatternTokenGroup, TokenPanel } from './GeneralOptions'
 import GeneralOptions from './GeneralOptions'
 import {
   act,
@@ -47,16 +47,19 @@ describe('unit test for TokenPanel component', () => {
             localizedName: 'account',
             testId: 'token-account',
             token: PatternToken.Account,
+            group: PatternTokenGroup.TweetInfo,
           },
           {
             localizedName: 'account-id',
             testId: 'token-account-id',
             token: PatternToken.AccountId,
+            group: PatternTokenGroup.TweetInfo,
           },
           {
             localizedName: 'hash',
             testId: 'token-hash',
             token: PatternToken.Hash,
+            group: PatternTokenGroup.TweetInfo,
           },
         ]}
       />
@@ -85,16 +88,19 @@ describe('unit test for TokenPanel component', () => {
             localizedName: 'account',
             testId: 'token-account',
             token: PatternToken.Account,
+            group: PatternTokenGroup.TweetInfo,
           },
           {
             localizedName: 'account-id',
             testId: 'token-account-id',
             token: PatternToken.AccountId,
+            group: PatternTokenGroup.TweetInfo,
           },
           {
             localizedName: 'hash',
             testId: 'token-hash',
             token: PatternToken.Hash,
+            group: PatternTokenGroup.TweetInfo,
           },
         ]}
       />
@@ -117,6 +123,62 @@ describe('unit test for TokenPanel component', () => {
     })
 
     expect(container).toMatchSnapshot('before-toggle')
+
+    unmount()
+  })
+
+  it.each([
+    {
+      name: 'tweet info',
+      group: PatternTokenGroup.TweetInfo,
+      testId: 'token-account',
+    },
+    {
+      name: 'tweet time',
+      group: PatternTokenGroup.TweetTime,
+      testId: 'token-tweet-date',
+    },
+    {
+      name: 'download time',
+      group: PatternTokenGroup.DownloadTime,
+      testId: 'token-date',
+    },
+  ])('renders only its own tokens in $name group', ({ group, testId }) => {
+    const { container, unmount } = render(
+      <TokenPanel
+        handleTokenToggle={mockToggle}
+        handleTokenSort={mockSort}
+        pattern={[]}
+        previewFilename={'preview filename'}
+        patternRecords={[
+          {
+            localizedName: 'date',
+            testId: 'token-date',
+            token: PatternToken.Date,
+            group: PatternTokenGroup.DownloadTime,
+          },
+          {
+            localizedName: 'tweet-date',
+            testId: 'token-tweet-date',
+            token: PatternToken.TweetDate,
+            group: PatternTokenGroup.TweetTime,
+          },
+          {
+            localizedName: 'account',
+            testId: 'token-account',
+            token: PatternToken.Account,
+            group: PatternTokenGroup.TweetInfo,
+          },
+        ]}
+      />
+    )
+
+    const tokens = container.querySelectorAll(
+      `[aria-labelledby="pattern-token-group-${group}"] [data-testid]`
+    )
+    expect(Array.from(tokens, el => el.getAttribute('data-testid'))).toEqual([
+      testId,
+    ])
 
     unmount()
   })
