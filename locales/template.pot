@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-19 01:40+0800\n"
+"POT-Creation-Date: 2026-12-20 17:58+0800\n"
 
 msgctxt "app"
 msgid "appDesc"
@@ -299,32 +299,32 @@ msgctxt "options:footBar:text"
 msgid "or"
 msgstr ""
 
-#: src/pages/components/GeneralOptions.tsx:231
+#: src/pages/components/GeneralOptions.tsx:273
 msgctxt "options:general"
 msgid "Ask where to save files."
 msgstr ""
 
-#: src/pages/components/GeneralOptions.tsx:281
+#: src/pages/components/GeneralOptions.tsx:323
 msgctxt "options:general"
 msgid "Create sub-directory"
 msgstr ""
 
-#: src/pages/components/GeneralOptions.tsx:283
+#: src/pages/components/GeneralOptions.tsx:325
 msgctxt "options:general"
 msgid "Create sub-directory under the default download directory. Sub-directory can be separated with \"/\"."
 msgstr ""
 
-#: src/pages/components/GeneralOptions.tsx:248
+#: src/pages/components/GeneralOptions.tsx:290
 msgctxt "options:general"
 msgid "Filename pattern"
 msgstr ""
 
-#: src/pages/components/GeneralOptions.tsx:323
+#: src/pages/components/GeneralOptions.tsx:365
 msgctxt "options:general"
 msgid "Group Files"
 msgstr ""
 
-#: src/pages/components/GeneralOptions.tsx:324
+#: src/pages/components/GeneralOptions.tsx:366
 msgctxt "options:general"
 msgid "Group files by the selected attribute."
 msgstr ""
@@ -339,33 +339,33 @@ msgctxt "options:general"
 msgid "Invalid pattern. The pattern must include `Tweet ID` + `Serial` or `Hash`."
 msgstr ""
 
-#: src/pages/components/GeneralOptions.tsx:232
+#: src/pages/components/GeneralOptions.tsx:274
 msgctxt "options:general"
 msgid "Show the file chooser or not when download is triggered. Recommend to disable this option."
 msgstr ""
 
-#: src/pages/components/GeneralOptions.tsx:249
+#: src/pages/components/GeneralOptions.tsx:291
 msgctxt "options:general"
 msgid "You can choose what info to be included in the filename."
 msgstr ""
 
-#: src/pages/components/GeneralOptions.tsx:415
+#: src/pages/components/GeneralOptions.tsx:457
 msgctxt "options:general:button"
 msgid "Reset"
 msgstr ""
 
-#: src/pages/components/GeneralOptions.tsx:423
+#: src/pages/components/GeneralOptions.tsx:465
 msgctxt "options:general:button"
 msgid "Save"
 msgstr ""
 
-#: src/pages/components/GeneralOptions.tsx:336
+#: src/pages/components/GeneralOptions.tsx:378
 #: src/pages/components/GeneralOptions.tsx:56
 msgctxt "options:general:filenameToken"
 msgid "Account"
 msgstr ""
 
-#: src/pages/components/GeneralOptions.tsx:339
+#: src/pages/components/GeneralOptions.tsx:381
 #: src/pages/components/GeneralOptions.tsx:61
 msgctxt "options:general:filenameToken"
 msgid "Account ID"
@@ -376,9 +376,19 @@ msgctxt "options:general:filenameToken"
 msgid "Download Date"
 msgstr ""
 
+#: src/pages/components/GeneralOptions.tsx:121
+msgctxt "options:general:filenameToken"
+msgid "Download Date (UTC)"
+msgstr ""
+
 #: src/pages/components/GeneralOptions.tsx:86
 msgctxt "options:general:filenameToken"
 msgid "Download Datetime"
+msgstr ""
+
+#: src/pages/components/GeneralOptions.tsx:126
+msgctxt "options:general:filenameToken"
+msgid "Download Datetime (UTC)"
 msgstr ""
 
 #: src/pages/components/GeneralOptions.tsx:96
@@ -389,6 +399,11 @@ msgstr ""
 #: src/pages/components/GeneralOptions.tsx:91
 msgctxt "options:general:filenameToken"
 msgid "Download_Datetime"
+msgstr ""
+
+#: src/pages/components/GeneralOptions.tsx:134
+msgctxt "options:general:filenameToken"
+msgid "Download_Datetime (UTC)"
 msgstr ""
 
 #: src/pages/components/GeneralOptions.tsx:71
@@ -406,9 +421,19 @@ msgctxt "options:general:filenameToken"
 msgid "Tweet Date"
 msgstr ""
 
+#: src/pages/components/GeneralOptions.tsx:142
+msgctxt "options:general:filenameToken"
+msgid "Tweet Date (UTC)"
+msgstr ""
+
 #: src/pages/components/GeneralOptions.tsx:106
 msgctxt "options:general:filenameToken"
 msgid "Tweet Datetime"
+msgstr ""
+
+#: src/pages/components/GeneralOptions.tsx:147
+msgctxt "options:general:filenameToken"
+msgid "Tweet Datetime (UTC)"
 msgstr ""
 
 #: src/pages/components/GeneralOptions.tsx:66
@@ -424,6 +449,11 @@ msgstr ""
 #: src/pages/components/GeneralOptions.tsx:111
 msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
+msgstr ""
+
+#: src/pages/components/GeneralOptions.tsx:155
+msgctxt "options:general:filenameToken"
+msgid "Tweet_Datetime (UTC)"
 msgstr ""
 
 #: src/pages/components/History.tsx:556

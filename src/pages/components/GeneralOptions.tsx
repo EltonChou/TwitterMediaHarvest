@@ -117,6 +117,48 @@ const filenameTokenRecords: ReadonlyArray<PatternTokenRecord> = [
     token: PatternToken.TweetTimestamp,
     testId: 'pattern-token-tweet-timestamp',
   },
+  {
+    localizedName: i18n('Download Date (UTC)', 'options:general:filenameToken'),
+    token: PatternToken.UtcDate,
+    testId: 'pattern-token-utc-date',
+  },
+  {
+    localizedName: i18n(
+      'Download Datetime (UTC)',
+      'options:general:filenameToken'
+    ),
+    token: PatternToken.UtcDatetime,
+    testId: 'pattern-token-utc-datetime',
+  },
+  {
+    localizedName: i18n(
+      'Download_Datetime (UTC)',
+      'options:general:filenameToken'
+    ),
+    token: PatternToken.UtcUnderscoreDatetime,
+    testId: 'pattern-token-utc-underscore-datetime',
+  },
+  {
+    localizedName: i18n('Tweet Date (UTC)', 'options:general:filenameToken'),
+    token: PatternToken.UtcTweetDate,
+    testId: 'pattern-token-utc-tweet-date',
+  },
+  {
+    localizedName: i18n(
+      'Tweet Datetime (UTC)',
+      'options:general:filenameToken'
+    ),
+    token: PatternToken.UtcTweetDatetime,
+    testId: 'pattern-token-utc-tweet-datetime',
+  },
+  {
+    localizedName: i18n(
+      'Tweet_Datetime (UTC)',
+      'options:general:filenameToken'
+    ),
+    token: PatternToken.UtcUnderscoreTweetDatetime,
+    testId: 'pattern-token-utc-underscore-tweet-datetime',
+  },
 ]
 
 export const TokenPanel = memo(

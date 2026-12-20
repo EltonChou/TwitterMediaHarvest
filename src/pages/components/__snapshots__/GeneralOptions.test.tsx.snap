@@ -337,6 +337,42 @@ exports[`unit test for GeneralOptions component can render properly 1`] = `
                 >
                   Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
                 </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-date"
+                >
+                  Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-underscore-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-tweet-date"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-tweet-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-underscore-tweet-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                </div>
               </div>
             </div>
           </div>
@@ -872,6 +908,42 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                   data-testid="pattern-token-tweet-timestamp"
                 >
                   Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-date"
+                >
+                  Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-underscore-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-tweet-date"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-tweet-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-underscore-tweet-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
                 </div>
               </div>
             </div>
@@ -1409,6 +1481,42 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                 >
                   Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
                 </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-date"
+                >
+                  Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-underscore-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-tweet-date"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-tweet-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-underscore-tweet-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                </div>
               </div>
             </div>
           </div>
@@ -1943,6 +2051,42 @@ exports[`unit test for GeneralOptions component test user behavior in chrome the
                   data-testid="pattern-token-tweet-timestamp"
                 >
                   Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-date"
+                >
+                  Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-underscore-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-tweet-date"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-tweet-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-underscore-tweet-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
                 </div>
               </div>
             </div>
@@ -2480,6 +2624,42 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                 >
                   Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
                 </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-date"
+                >
+                  Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-underscore-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-tweet-date"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-tweet-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-underscore-tweet-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                </div>
               </div>
             </div>
           </div>
@@ -3016,6 +3196,42 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                 >
                   Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
                 </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-date"
+                >
+                  Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-underscore-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-tweet-date"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-tweet-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-underscore-tweet-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
+                </div>
               </div>
             </div>
           </div>
@@ -3550,6 +3766,42 @@ exports[`unit test for GeneralOptions component test user behavior in firefox th
                   data-testid="pattern-token-tweet-timestamp"
                 >
                   Translated&lt;options:general:filenameToken_Tweet Timestamp&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-date"
+                >
+                  Translated&lt;options:general:filenameToken_Download Date (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Download Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-underscore-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Download_Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-tweet-date"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet Date (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-tweet-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet Datetime (UTC)&gt;
+                </div>
+                <div
+                  class="css-1a5orfg"
+                  data-testid="pattern-token-utc-underscore-tweet-datetime"
+                >
+                  Translated&lt;options:general:filenameToken_Tweet_Datetime (UTC)&gt;
                 </div>
               </div>
             </div>

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-19 01:40+0800\n"
+"POT-Creation-Date: 2026-12-20 17:58+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -333,17 +333,17 @@ msgctxt "options:footBar:text"
 msgid "or"
 msgstr "ou"
 
-#: src/pages/components/GeneralOptions.tsx:231
+#: src/pages/components/GeneralOptions.tsx:273
 msgctxt "options:general"
 msgid "Ask where to save files."
 msgstr "Perguntar onde guardar os ficheiros."
 
-#: src/pages/components/GeneralOptions.tsx:281
+#: src/pages/components/GeneralOptions.tsx:323
 msgctxt "options:general"
 msgid "Create sub-directory"
 msgstr "Criar subpasta"
 
-#: src/pages/components/GeneralOptions.tsx:283
+#: src/pages/components/GeneralOptions.tsx:325
 msgctxt "options:general"
 msgid ""
 "Create sub-directory under the default download directory. Sub-directory "
@@ -352,17 +352,17 @@ msgstr ""
 "Criar uma subpasta dentro da pasta de transferências predefinida. As "
 "subpastas podem ser separadas com \"/\"."
 
-#: src/pages/components/GeneralOptions.tsx:248
+#: src/pages/components/GeneralOptions.tsx:290
 msgctxt "options:general"
 msgid "Filename pattern"
 msgstr "Padrão do nome do ficheiro"
 
-#: src/pages/components/GeneralOptions.tsx:323
+#: src/pages/components/GeneralOptions.tsx:365
 msgctxt "options:general"
 msgid "Group Files"
 msgstr "Agrupar ficheiros"
 
-#: src/pages/components/GeneralOptions.tsx:324
+#: src/pages/components/GeneralOptions.tsx:366
 msgctxt "options:general"
 msgid "Group files by the selected attribute."
 msgstr "Agrupar ficheiros pelo atributo selecionado."
@@ -379,7 +379,7 @@ msgstr ""
 "Padrão inválido. O padrão tem de incluir `ID do tweet` + `N.º de série` ou "
 "`Hash`."
 
-#: src/pages/components/GeneralOptions.tsx:232
+#: src/pages/components/GeneralOptions.tsx:274
 msgctxt "options:general"
 msgid ""
 "Show the file chooser or not when download is triggered. Recommend to "
@@ -388,28 +388,28 @@ msgstr ""
 "Mostrar ou não a janela de seleção de ficheiro ao iniciar a transferência. "
 "Recomenda-se desativar esta opção."
 
-#: src/pages/components/GeneralOptions.tsx:249
+#: src/pages/components/GeneralOptions.tsx:291
 msgctxt "options:general"
 msgid "You can choose what info to be included in the filename."
 msgstr "Pode escolher que informações incluir no nome do ficheiro."
 
-#: src/pages/components/GeneralOptions.tsx:415
+#: src/pages/components/GeneralOptions.tsx:457
 msgctxt "options:general:button"
 msgid "Reset"
 msgstr "Repor"
 
-#: src/pages/components/GeneralOptions.tsx:423
+#: src/pages/components/GeneralOptions.tsx:465
 msgctxt "options:general:button"
 msgid "Save"
 msgstr "Guardar"
 
-#: src/pages/components/GeneralOptions.tsx:336
+#: src/pages/components/GeneralOptions.tsx:378
 #: src/pages/components/GeneralOptions.tsx:56
 msgctxt "options:general:filenameToken"
 msgid "Account"
 msgstr "Conta"
 
-#: src/pages/components/GeneralOptions.tsx:339
+#: src/pages/components/GeneralOptions.tsx:381
 #: src/pages/components/GeneralOptions.tsx:61
 msgctxt "options:general:filenameToken"
 msgid "Account ID"
@@ -420,10 +420,20 @@ msgctxt "options:general:filenameToken"
 msgid "Download Date"
 msgstr "Data da transferência"
 
+#: src/pages/components/GeneralOptions.tsx:121
+msgctxt "options:general:filenameToken"
+msgid "Download Date (UTC)"
+msgstr "Data da transferência (UTC)"
+
 #: src/pages/components/GeneralOptions.tsx:86
 msgctxt "options:general:filenameToken"
 msgid "Download Datetime"
 msgstr "Data e hora da transferência"
+
+#: src/pages/components/GeneralOptions.tsx:126
+msgctxt "options:general:filenameToken"
+msgid "Download Datetime (UTC)"
+msgstr "Data e hora da transferência (UTC)"
 
 #: src/pages/components/GeneralOptions.tsx:96
 msgctxt "options:general:filenameToken"
@@ -434,6 +444,11 @@ msgstr "Carimbo de data/hora da transferência"
 msgctxt "options:general:filenameToken"
 msgid "Download_Datetime"
 msgstr "Data_hora_da_transferência"
+
+#: src/pages/components/GeneralOptions.tsx:134
+msgctxt "options:general:filenameToken"
+msgid "Download_Datetime (UTC)"
+msgstr "Data_hora_da_transferência (UTC)"
 
 #: src/pages/components/GeneralOptions.tsx:71
 msgctxt "options:general:filenameToken"
@@ -450,10 +465,20 @@ msgctxt "options:general:filenameToken"
 msgid "Tweet Date"
 msgstr "Data do tweet"
 
+#: src/pages/components/GeneralOptions.tsx:142
+msgctxt "options:general:filenameToken"
+msgid "Tweet Date (UTC)"
+msgstr "Data do tweet (UTC)"
+
 #: src/pages/components/GeneralOptions.tsx:106
 msgctxt "options:general:filenameToken"
 msgid "Tweet Datetime"
 msgstr "Data e hora do tweet"
+
+#: src/pages/components/GeneralOptions.tsx:147
+msgctxt "options:general:filenameToken"
+msgid "Tweet Datetime (UTC)"
+msgstr "Data e hora do tweet (UTC)"
 
 #: src/pages/components/GeneralOptions.tsx:66
 msgctxt "options:general:filenameToken"
@@ -469,6 +494,11 @@ msgstr "Carimbo de data/hora do tweet"
 msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "Data_hora_do_tweet"
+
+#: src/pages/components/GeneralOptions.tsx:155
+msgctxt "options:general:filenameToken"
+msgid "Tweet_Datetime (UTC)"
+msgstr "Data_hora_do_tweet (UTC)"
 
 #: src/pages/components/History.tsx:556
 msgctxt "options:history"

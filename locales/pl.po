@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-19 01:40+0800\n"
+"POT-Creation-Date: 2026-12-20 17:58+0800\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Team\n"
 "Language-Team: Polish\n"
@@ -332,17 +332,17 @@ msgctxt "options:footBar:text"
 msgid "or"
 msgstr "lub"
 
-#: src/pages/components/GeneralOptions.tsx:231
+#: src/pages/components/GeneralOptions.tsx:273
 msgctxt "options:general"
 msgid "Ask where to save files."
 msgstr "Pytaj, gdzie zapisać pliki."
 
-#: src/pages/components/GeneralOptions.tsx:281
+#: src/pages/components/GeneralOptions.tsx:323
 msgctxt "options:general"
 msgid "Create sub-directory"
 msgstr "Utwórz podkatalog"
 
-#: src/pages/components/GeneralOptions.tsx:283
+#: src/pages/components/GeneralOptions.tsx:325
 msgctxt "options:general"
 msgid ""
 "Create sub-directory under the default download directory. Sub-directory "
@@ -351,17 +351,17 @@ msgstr ""
 "Utwórz podkatalog w domyślnym katalogu pobierania. Podkatalogi są "
 "oddzielane znakiem \"/\"."
 
-#: src/pages/components/GeneralOptions.tsx:248
+#: src/pages/components/GeneralOptions.tsx:290
 msgctxt "options:general"
 msgid "Filename pattern"
 msgstr "Wzorzec nazwy pliku"
 
-#: src/pages/components/GeneralOptions.tsx:323
+#: src/pages/components/GeneralOptions.tsx:365
 msgctxt "options:general"
 msgid "Group Files"
 msgstr "Grupuj pliki"
 
-#: src/pages/components/GeneralOptions.tsx:324
+#: src/pages/components/GeneralOptions.tsx:366
 msgctxt "options:general"
 msgid "Group files by the selected attribute."
 msgstr "Grupuj pliki według wybranego atrybutu."
@@ -378,7 +378,7 @@ msgstr ""
 "Nieprawidłowy wzorzec. Wzorzec musi zawierać `Tweet ID` + `Serial` lub "
 "`Hash`."
 
-#: src/pages/components/GeneralOptions.tsx:232
+#: src/pages/components/GeneralOptions.tsx:274
 msgctxt "options:general"
 msgid ""
 "Show the file chooser or not when download is triggered. Recommend to "
@@ -387,28 +387,28 @@ msgstr ""
 "Wyświetlaj lub nie okno wyboru pliku przy uruchomieniu pobierania. Zalecane "
 "jest wyłączenie tej opcji."
 
-#: src/pages/components/GeneralOptions.tsx:249
+#: src/pages/components/GeneralOptions.tsx:291
 msgctxt "options:general"
 msgid "You can choose what info to be included in the filename."
 msgstr "Możesz wybrać, jakie informacje zostaną uwzględnione w nazwie pliku."
 
-#: src/pages/components/GeneralOptions.tsx:415
+#: src/pages/components/GeneralOptions.tsx:457
 msgctxt "options:general:button"
 msgid "Reset"
 msgstr "Resetuj"
 
-#: src/pages/components/GeneralOptions.tsx:423
+#: src/pages/components/GeneralOptions.tsx:465
 msgctxt "options:general:button"
 msgid "Save"
 msgstr "Zapisz"
 
-#: src/pages/components/GeneralOptions.tsx:336
+#: src/pages/components/GeneralOptions.tsx:378
 #: src/pages/components/GeneralOptions.tsx:56
 msgctxt "options:general:filenameToken"
 msgid "Account"
 msgstr "Konto"
 
-#: src/pages/components/GeneralOptions.tsx:339
+#: src/pages/components/GeneralOptions.tsx:381
 #: src/pages/components/GeneralOptions.tsx:61
 msgctxt "options:general:filenameToken"
 msgid "Account ID"
@@ -419,10 +419,20 @@ msgctxt "options:general:filenameToken"
 msgid "Download Date"
 msgstr "Data pobrania"
 
+#: src/pages/components/GeneralOptions.tsx:121
+msgctxt "options:general:filenameToken"
+msgid "Download Date (UTC)"
+msgstr "Data pobrania (UTC)"
+
 #: src/pages/components/GeneralOptions.tsx:86
 msgctxt "options:general:filenameToken"
 msgid "Download Datetime"
 msgstr "Data i godzina pobrania"
+
+#: src/pages/components/GeneralOptions.tsx:126
+msgctxt "options:general:filenameToken"
+msgid "Download Datetime (UTC)"
+msgstr "Data i godzina pobrania (UTC)"
 
 #: src/pages/components/GeneralOptions.tsx:96
 msgctxt "options:general:filenameToken"
@@ -433,6 +443,11 @@ msgstr "Znacznik czasu pobrania"
 msgctxt "options:general:filenameToken"
 msgid "Download_Datetime"
 msgstr "Pobranie_DataGodzina"
+
+#: src/pages/components/GeneralOptions.tsx:134
+msgctxt "options:general:filenameToken"
+msgid "Download_Datetime (UTC)"
+msgstr "Pobranie_DataGodzina (UTC)"
 
 #: src/pages/components/GeneralOptions.tsx:71
 msgctxt "options:general:filenameToken"
@@ -449,10 +464,20 @@ msgctxt "options:general:filenameToken"
 msgid "Tweet Date"
 msgstr "Data tweeta"
 
+#: src/pages/components/GeneralOptions.tsx:142
+msgctxt "options:general:filenameToken"
+msgid "Tweet Date (UTC)"
+msgstr "Data tweeta (UTC)"
+
 #: src/pages/components/GeneralOptions.tsx:106
 msgctxt "options:general:filenameToken"
 msgid "Tweet Datetime"
 msgstr "Data i godzina tweeta"
+
+#: src/pages/components/GeneralOptions.tsx:147
+msgctxt "options:general:filenameToken"
+msgid "Tweet Datetime (UTC)"
+msgstr "Data i godzina tweeta (UTC)"
 
 #: src/pages/components/GeneralOptions.tsx:66
 msgctxt "options:general:filenameToken"
@@ -468,6 +493,11 @@ msgstr "Znacznik czasu tweeta"
 msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "Tweet_DataGodzina"
+
+#: src/pages/components/GeneralOptions.tsx:155
+msgctxt "options:general:filenameToken"
+msgid "Tweet_Datetime (UTC)"
+msgstr "Tweet_DataGodzina (UTC)"
 
 #: src/pages/components/History.tsx:556
 msgctxt "options:history"
