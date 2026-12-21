@@ -14,7 +14,7 @@ import {
   parseLinks,
   setTargetArticle,
 } from '../utils/article'
-import { checkButtonStatus } from '../utils/button'
+import { recheckButtonStatus } from '../utils/button'
 import { isFunctionablePath } from '../utils/checker'
 import { makeHarvestButton } from './Harvester'
 import * as O from 'fp-ts/lib/Option'
@@ -27,7 +27,7 @@ const makeHarvester = (article: HTMLElement) => {
    */
   if (isArticlePhotoMode(article) && !canArticleBeAppended(article)) {
     const button = findButton(article)
-    if (button) checkButtonStatus(button)
+    if (button) recheckButtonStatus(button)
   }
 
   if (
