@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-20 18:12+0800\n"
+"POT-Creation-Date: 2026-12-21 05:41+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -197,32 +197,37 @@ msgctxt "notification:tweetFetch"
 msgid "Your login session might be expired, please refresh the session."
 msgstr "ربما انتهت صلاحية جلسة تسجيل الدخول، يرجى تحديث الجلسة."
 
-#: src/pages/components/About.tsx:84
+#: src/pages/components/About.tsx:91
 msgctxt "options:about"
 msgid "Changelog"
 msgstr "سجل التغييرات"
 
-#: src/pages/components/About.tsx:137
+#: src/pages/components/About.tsx:144
 msgctxt "options:about"
 msgid "Clean Cache"
 msgstr "مسح ذاكرة التخزين المؤقت"
 
-#: src/pages/components/About.tsx:72
+#: src/pages/components/About.tsx:83
+msgctxt "options:about"
+msgid "Known issues"
+msgstr "المشكلات المعروفة"
+
+#: src/pages/components/About.tsx:75
 msgctxt "options:about"
 msgid "Official website"
 msgstr "الموقع الرسمي"
 
-#: src/pages/components/About.tsx:76
+#: src/pages/components/About.tsx:79
 msgctxt "options:about"
 msgid "Privacy policy"
 msgstr "سياسة الخصوصية"
 
-#: src/pages/components/About.tsx:80
+#: src/pages/components/About.tsx:87
 msgctxt "options:about"
 msgid "Report issues"
 msgstr "الإبلاغ عن مشكلة"
 
-#: src/pages/components/About.tsx:42
+#: src/pages/components/About.tsx:43
 msgctxt "options:about"
 msgid "Version"
 msgstr "الإصدار"
@@ -714,22 +719,22 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "إظهار المحتوى الحساس تلقائيًا"
 
-#: src/pages/app/Popup.tsx:207
+#: src/pages/app/Popup.tsx:210
 msgctxt "popup"
 msgid "Buy me a coffee!"
 msgstr "اشترِ لي فنجان قهوة!"
 
-#: src/pages/app/Popup.tsx:189
+#: src/pages/app/Popup.tsx:192
 msgctxt "popup"
 msgid "Changelog"
 msgstr "سجل التغييرات"
 
-#: src/pages/app/Popup.tsx:119
+#: src/pages/app/Popup.tsx:122
 msgctxt "popup"
 msgid "Rate it"
 msgstr "قيّمها"
 
-#: src/pages/app/Popup.tsx:126
+#: src/pages/app/Popup.tsx:129
 msgctxt "popup"
 msgid "Report issues"
 msgstr "الإبلاغ عن مشكلة"
