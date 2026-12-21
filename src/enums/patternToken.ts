@@ -18,6 +18,12 @@ const enum PatternToken {
   TweetDatetime = '{tweetDatetime}',
   UnderscoreTweetDatetime = '{underscroeTweetDatetime}',
   TweetTimestamp = '{tweetTimestamp}',
+  UtcDate = '{utcDate}',
+  UtcDatetime = '{utcDatetime}',
+  UtcUnderscoreDatetime = '{utcUnderscoreDatetime}',
+  UtcTweetDate = '{utcTweetDate}',
+  UtcTweetDatetime = '{utcTweetDatetime}',
+  UtcUnderscoreTweetDatetime = '{utcUnderscoreTweetDatetime}',
 }
 
 export default PatternToken

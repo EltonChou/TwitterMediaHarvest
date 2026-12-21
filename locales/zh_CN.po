@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-20 00:36+0800\n"
+"POT-Creation-Date: 2026-12-22 02:50+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -195,32 +195,37 @@ msgctxt "notification:tweetFetch"
 msgid "Your login session might be expired, please refresh the session."
 msgstr "你的登录会话可能已过期，请刷新页面。"
 
-#: src/pages/components/About.tsx:85
+#: src/pages/components/About.tsx:92
 msgctxt "options:about"
 msgid "Changelog"
 msgstr "更新日志"
 
-#: src/pages/components/About.tsx:138
+#: src/pages/components/About.tsx:145
 msgctxt "options:about"
 msgid "Clean Cache"
 msgstr "清除缓存"
 
-#: src/pages/components/About.tsx:73
+#: src/pages/components/About.tsx:84
+msgctxt "options:about"
+msgid "Known issues"
+msgstr "已知问题"
+
+#: src/pages/components/About.tsx:76
 msgctxt "options:about"
 msgid "Official website"
 msgstr "官方网站"
 
-#: src/pages/components/About.tsx:77
+#: src/pages/components/About.tsx:80
 msgctxt "options:about"
 msgid "Privacy policy"
 msgstr "隐私政策"
 
-#: src/pages/components/About.tsx:81
+#: src/pages/components/About.tsx:88
 msgctxt "options:about"
 msgid "Report issues"
 msgstr "报告问题"
 
-#: src/pages/components/About.tsx:43
+#: src/pages/components/About.tsx:44
 msgctxt "options:about"
 msgid "Version"
 msgstr "版本"
@@ -318,34 +323,34 @@ msgctxt "options:footBar:text"
 msgid "or"
 msgstr "或"
 
-#: src/pages/components/GeneralOptions.tsx:231
+#: src/pages/components/GeneralOptions.tsx:349
 msgctxt "options:general"
 msgid "Ask where to save files."
 msgstr "是否在下载时询问保存位置。"
 
-#: src/pages/components/GeneralOptions.tsx:281
+#: src/pages/components/GeneralOptions.tsx:399
 msgctxt "options:general"
 msgid "Create sub-directory"
 msgstr "创建子文件夹"
 
-#: src/pages/components/GeneralOptions.tsx:283
+#: src/pages/components/GeneralOptions.tsx:401
 msgctxt "options:general"
 msgid ""
 "Create sub-directory under the default download directory. Sub-directory "
 "can be separated with \"/\"."
 msgstr "在默认下载目录下创建子文件夹。使用 \"/\" 分隔多个子目录。"
 
-#: src/pages/components/GeneralOptions.tsx:248
+#: src/pages/components/GeneralOptions.tsx:366
 msgctxt "options:general"
 msgid "Filename pattern"
 msgstr "文件名模板"
 
-#: src/pages/components/GeneralOptions.tsx:323
+#: src/pages/components/GeneralOptions.tsx:441
 msgctxt "options:general"
 msgid "Group Files"
 msgstr "分组文件"
 
-#: src/pages/components/GeneralOptions.tsx:324
+#: src/pages/components/GeneralOptions.tsx:442
 msgctxt "options:general"
 msgid "Group files by the selected attribute."
 msgstr "按选定属性分组文件。"
@@ -360,94 +365,139 @@ msgctxt "options:general"
 msgid "Invalid pattern. The pattern must include `Tweet ID` + `Serial` or `Hash`."
 msgstr "无效的模板。模板必须包含 `推文 ID` + `序列号` 或 `Hash`。"
 
-#: src/pages/components/GeneralOptions.tsx:232
+#: src/pages/components/GeneralOptions.tsx:350
 msgctxt "options:general"
 msgid ""
 "Show the file chooser or not when download is triggered. Recommend to "
 "disable this option."
 msgstr "是否在触发下载时显示文件选择器。建议关闭此选项。"
 
-#: src/pages/components/GeneralOptions.tsx:249
+#: src/pages/components/GeneralOptions.tsx:367
 msgctxt "options:general"
 msgid "You can choose what info to be included in the filename."
 msgstr "选择要包含在文件名中的信息。"
 
-#: src/pages/components/GeneralOptions.tsx:415
+#: src/pages/components/GeneralOptions.tsx:533
 msgctxt "options:general:button"
 msgid "Reset"
 msgstr "重置"
 
-#: src/pages/components/GeneralOptions.tsx:423
+#: src/pages/components/GeneralOptions.tsx:541
 msgctxt "options:general:button"
 msgid "Save"
 msgstr "保存"
 
-#: src/pages/components/GeneralOptions.tsx:336
-#: src/pages/components/GeneralOptions.tsx:56
+#: src/pages/components/GeneralOptions.tsx:454
+#: src/pages/components/GeneralOptions.tsx:72
 msgctxt "options:general:filenameToken"
 msgid "Account"
 msgstr "账户"
 
-#: src/pages/components/GeneralOptions.tsx:339
-#: src/pages/components/GeneralOptions.tsx:61
+#: src/pages/components/GeneralOptions.tsx:457
+#: src/pages/components/GeneralOptions.tsx:78
 msgctxt "options:general:filenameToken"
 msgid "Account ID"
 msgstr "账户 ID"
 
-#: src/pages/components/GeneralOptions.tsx:81
+#: src/pages/components/GeneralOptions.tsx:102
 msgctxt "options:general:filenameToken"
 msgid "Download Date"
 msgstr "下载日期"
 
-#: src/pages/components/GeneralOptions.tsx:86
+#: src/pages/components/GeneralOptions.tsx:150
+msgctxt "options:general:filenameToken"
+msgid "Download Date (UTC)"
+msgstr "下载日期 (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:108
 msgctxt "options:general:filenameToken"
 msgid "Download Datetime"
 msgstr "下载日期时间"
 
-#: src/pages/components/GeneralOptions.tsx:96
+#: src/pages/components/GeneralOptions.tsx:156
+msgctxt "options:general:filenameToken"
+msgid "Download Datetime (UTC)"
+msgstr "下载日期时间 (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:120
 msgctxt "options:general:filenameToken"
 msgid "Download Timestamp"
 msgstr "下载时间戳"
 
-#: src/pages/components/GeneralOptions.tsx:91
+#: src/pages/components/GeneralOptions.tsx:114
 msgctxt "options:general:filenameToken"
 msgid "Download_Datetime"
 msgstr "下载_日期时间"
 
-#: src/pages/components/GeneralOptions.tsx:71
+#: src/pages/components/GeneralOptions.tsx:165
+msgctxt "options:general:filenameToken"
+msgid "Download_Datetime (UTC)"
+msgstr "下载_日期时间 (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:90
 msgctxt "options:general:filenameToken"
 msgid "Hash"
 msgstr "Hash"
 
-#: src/pages/components/GeneralOptions.tsx:76
+#: src/pages/components/GeneralOptions.tsx:96
 msgctxt "options:general:filenameToken"
 msgid "Serial"
 msgstr "序列号"
 
-#: src/pages/components/GeneralOptions.tsx:101
+#: src/pages/components/GeneralOptions.tsx:126
 msgctxt "options:general:filenameToken"
 msgid "Tweet Date"
 msgstr "推文日期"
 
-#: src/pages/components/GeneralOptions.tsx:106
+#: src/pages/components/GeneralOptions.tsx:174
+msgctxt "options:general:filenameToken"
+msgid "Tweet Date (UTC)"
+msgstr "推文日期 (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:132
 msgctxt "options:general:filenameToken"
 msgid "Tweet Datetime"
 msgstr "推文日期时间"
 
-#: src/pages/components/GeneralOptions.tsx:66
+#: src/pages/components/GeneralOptions.tsx:180
+msgctxt "options:general:filenameToken"
+msgid "Tweet Datetime (UTC)"
+msgstr "推文日期时间 (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:84
 msgctxt "options:general:filenameToken"
 msgid "Tweet ID"
 msgstr "推文 ID"
 
-#: src/pages/components/GeneralOptions.tsx:116
+#: src/pages/components/GeneralOptions.tsx:144
 msgctxt "options:general:filenameToken"
 msgid "Tweet Timestamp"
 msgstr "推文时间戳"
 
-#: src/pages/components/GeneralOptions.tsx:111
+#: src/pages/components/GeneralOptions.tsx:138
 msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "推文_日期时间"
+
+#: src/pages/components/GeneralOptions.tsx:189
+msgctxt "options:general:filenameToken"
+msgid "Tweet_Datetime (UTC)"
+msgstr "推文_日期时间 (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:213
+msgctxt "options:general:filenameTokenGroup"
+msgid "Download time"
+msgstr "下载时间"
+
+#: src/pages/components/GeneralOptions.tsx:205
+msgctxt "options:general:filenameTokenGroup"
+msgid "Tweet info"
+msgstr "推文信息"
+
+#: src/pages/components/GeneralOptions.tsx:209
+msgctxt "options:general:filenameTokenGroup"
+msgid "Tweet time"
+msgstr "推文时间"
 
 #: src/pages/components/History.tsx:561
 msgctxt "options:history"
@@ -657,12 +707,12 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "自动显示敏感内容"
 
-#: src/pages/app/Popup.tsx:207
+#: src/pages/app/Popup.tsx:211
 msgctxt "popup"
 msgid "Buy me a coffee!"
 msgstr "请开发者喝杯奶茶！"
 
-#: src/pages/app/Popup.tsx:189
+#: src/pages/app/Popup.tsx:193
 msgctxt "popup"
 msgid "Changelog"
 msgstr "更新日志"
@@ -672,7 +722,7 @@ msgctxt "popup"
 msgid "Rate it"
 msgstr "评价"
 
-#: src/pages/app/Popup.tsx:126
+#: src/pages/app/Popup.tsx:130
 msgctxt "popup"
 msgid "Report issues"
 msgstr "报告问题"

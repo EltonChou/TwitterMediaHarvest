@@ -28,7 +28,7 @@ become `pt_BR`, and "French" becomes `fr`. If the name is ambiguous, such as
    second command always rewrites every `.po` file, even for one locale.
 2. Translate the empty `msgstr` entries in the target locales. Also fix any
    existing entries the user pointed out.
-3. [Validate](#validate), then [commit](#commit).
+3. [Validate](#validate), then [report](#report).
 
 ## Add a new locale
 
@@ -44,7 +44,7 @@ become `pt_BR`, and "French" becomes `fr`. If the name is ambiguous, such as
 5. Choose the donate drink by following `locales/docs/drink.md` and add a row
    there. Update `SupportLocale` in `src/pages/hooks/useLocaleVariables.ts` and
    `src/pages/hooks/useDrinkIcon.ts` with its test if the locale needs them.
-6. [Validate](#validate), then [commit](#commit).
+6. [Validate](#validate), then [report](#report).
 
 ## Validate
 
@@ -62,18 +62,17 @@ them still have empty entries.
 The checks do not compare placeholders, so confirm that each `msgstr` you wrote
 has the same `{{placeholder}}` tokens as its `msgid`.
 
-## Commit
+## Report
 
-Commit each target locale on its own:
+Do not commit. Committing is up to the caller: the user or the orchestrating
+agent. List the changed files, grouped by target locale, with the commit
+subject each one should use, one commit per locale:
 
-```sh
-git add locales/<locale>.po
-git commit -m "i18n(<locale>): update translation" -- locales/<locale>.po
-```
+- `i18n(<locale>): update translation` for an updated locale
+- `i18n(<locale>): add translation` for a new locale
 
-Use `add translation` for a new locale. Leave other changed files, such as
-`template.pot`, other `.po` files and the drink files, uncommitted and list
-them in your report.
+List other changed files, such as `template.pot`, other `.po` files and the
+drink files, separately.
 
 ## PO file format
 

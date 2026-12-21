@@ -2,6 +2,7 @@ import AggregationToken from '#enums/AggregationToken'
 import PatternToken from '#enums/patternToken'
 import { generateTweetMediaFile } from '#utils/test/tweetMediaFile'
 import { FilenameSetting } from './filenameSetting'
+import { TweetMediaFile } from './tweetMediaFile'
 import { faker } from '@faker-js/faker/locale/en'
 
 describe('unit test for filename settings', () => {
@@ -77,6 +78,65 @@ describe('unit test for filename settings', () => {
     const fullPath = filenameSetting.makeFilename(mediaFile)
 
     expect(fullPath).toBe(expectedPath)
+  })
+
+  describe('UTC tokens', () => {
+    // Close to midnight on either side, so that local dates differ from UTC
+    // both east and west of Greenwich.
+    beforeEach(() => {
+      jest.useFakeTimers({ now: Date.UTC(2026, 0, 2, 0, 30, 5) })
+    })
+
+    afterEach(() => {
+      jest.useRealTimers()
+    })
+
+    it.each([
+      {
+        name: 'Download Date (UTC)',
+        token: PatternToken.UtcDate,
+        expected: '20260102',
+      },
+      {
+        name: 'Download Datetime (UTC)',
+        token: PatternToken.UtcDatetime,
+        expected: '20260102003005',
+      },
+      {
+        name: 'Download_Datetime (UTC)',
+        token: PatternToken.UtcUnderscoreDatetime,
+        expected: '20260102_003005',
+      },
+      {
+        name: 'Tweet Date (UTC)',
+        token: PatternToken.UtcTweetDate,
+        expected: '20251231',
+      },
+      {
+        name: 'Tweet Datetime (UTC)',
+        token: PatternToken.UtcTweetDatetime,
+        expected: '20251231234509',
+      },
+      {
+        name: 'Tweet_Datetime (UTC)',
+        token: PatternToken.UtcUnderscoreTweetDatetime,
+        expected: '20251231_234509',
+      },
+    ])('formats $name in UTC', ({ token, expected }) => {
+      const utcMediaFile = new TweetMediaFile({
+        ...mediaFile.mapBy(props => props),
+        createdAt: new Date(Date.UTC(2025, 11, 31, 23, 45, 9)),
+        ext: '.jpg',
+      })
+      const filenameSetting = new FilenameSetting({
+        ...baseSettings,
+        filenamePattern: [token],
+      })
+
+      expect(filenameSetting.makeFilename(utcMediaFile, { noDir: true })).toBe(
+        `${expected}.jpg`
+      )
+    })
   })
 
   it.each([

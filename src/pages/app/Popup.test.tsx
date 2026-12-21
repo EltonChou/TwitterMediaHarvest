@@ -52,7 +52,7 @@ describe('unit test for Popup app component', () => {
     )
     expect(screen.getByTestId('reaction-report')).toHaveAttribute(
       'href',
-      Links.issues
+      Links.knownIssues
     )
 
     // Check footbar action

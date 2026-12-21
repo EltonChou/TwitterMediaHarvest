@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-20 00:36+0800\n"
+"POT-Creation-Date: 2026-12-22 02:50+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -205,32 +205,37 @@ msgstr ""
 "Ihre Sitzung ist möglicherweise abgelaufen. Bitte aktualisieren Sie die "
 "Sitzung."
 
-#: src/pages/components/About.tsx:85
+#: src/pages/components/About.tsx:92
 msgctxt "options:about"
 msgid "Changelog"
 msgstr "Änderungsprotokoll"
 
-#: src/pages/components/About.tsx:138
+#: src/pages/components/About.tsx:145
 msgctxt "options:about"
 msgid "Clean Cache"
 msgstr "Cache leeren"
 
-#: src/pages/components/About.tsx:73
+#: src/pages/components/About.tsx:84
+msgctxt "options:about"
+msgid "Known issues"
+msgstr "Bekannte Fehler"
+
+#: src/pages/components/About.tsx:76
 msgctxt "options:about"
 msgid "Official website"
 msgstr "Offizielle Webseite"
 
-#: src/pages/components/About.tsx:77
+#: src/pages/components/About.tsx:80
 msgctxt "options:about"
 msgid "Privacy policy"
 msgstr "Datenschutzrichtlinie"
 
-#: src/pages/components/About.tsx:81
+#: src/pages/components/About.tsx:88
 msgctxt "options:about"
 msgid "Report issues"
 msgstr "Fehler melden"
 
-#: src/pages/components/About.tsx:43
+#: src/pages/components/About.tsx:44
 msgctxt "options:about"
 msgid "Version"
 msgstr "Version"
@@ -336,17 +341,17 @@ msgctxt "options:footBar:text"
 msgid "or"
 msgstr "oder"
 
-#: src/pages/components/GeneralOptions.tsx:231
+#: src/pages/components/GeneralOptions.tsx:349
 msgctxt "options:general"
 msgid "Ask where to save files."
 msgstr "Fragen, wo Dateien gespeichert werden sollen."
 
-#: src/pages/components/GeneralOptions.tsx:281
+#: src/pages/components/GeneralOptions.tsx:399
 msgctxt "options:general"
 msgid "Create sub-directory"
 msgstr "Unterordner erstellen"
 
-#: src/pages/components/GeneralOptions.tsx:283
+#: src/pages/components/GeneralOptions.tsx:401
 msgctxt "options:general"
 msgid ""
 "Create sub-directory under the default download directory. Sub-directory "
@@ -355,17 +360,17 @@ msgstr ""
 "Unterordner im Standard-Downloadverzeichnis erstellen. Unterordner können "
 "mit '/' getrennt werden."
 
-#: src/pages/components/GeneralOptions.tsx:248
+#: src/pages/components/GeneralOptions.tsx:366
 msgctxt "options:general"
 msgid "Filename pattern"
 msgstr "Dateinamensmuster"
 
-#: src/pages/components/GeneralOptions.tsx:323
+#: src/pages/components/GeneralOptions.tsx:441
 msgctxt "options:general"
 msgid "Group Files"
 msgstr "Dateien gruppieren"
 
-#: src/pages/components/GeneralOptions.tsx:324
+#: src/pages/components/GeneralOptions.tsx:442
 msgctxt "options:general"
 msgid "Group files by the selected attribute."
 msgstr "Dateien nach dem ausgewählten Attribut gruppieren."
@@ -382,7 +387,7 @@ msgstr ""
 "Ungültiges Muster. Das Muster muss `Tweet ID` + `Serial` oder `Hash` "
 "enthalten."
 
-#: src/pages/components/GeneralOptions.tsx:232
+#: src/pages/components/GeneralOptions.tsx:350
 msgctxt "options:general"
 msgid ""
 "Show the file chooser or not when download is triggered. Recommend to "
@@ -391,89 +396,134 @@ msgstr ""
 "Beim Auslösen des Downloads den Dateiauswahl-Dialog anzeigen oder nicht. Es "
 "wird empfohlen, diese Option zu deaktivieren."
 
-#: src/pages/components/GeneralOptions.tsx:249
+#: src/pages/components/GeneralOptions.tsx:367
 msgctxt "options:general"
 msgid "You can choose what info to be included in the filename."
 msgstr ""
 "Sie können auswählen, welche Informationen im Dateinamen enthalten sein "
 "sollen."
 
-#: src/pages/components/GeneralOptions.tsx:415
+#: src/pages/components/GeneralOptions.tsx:533
 msgctxt "options:general:button"
 msgid "Reset"
 msgstr "Zurücksetzen"
 
-#: src/pages/components/GeneralOptions.tsx:423
+#: src/pages/components/GeneralOptions.tsx:541
 msgctxt "options:general:button"
 msgid "Save"
 msgstr "Speichern"
 
-#: src/pages/components/GeneralOptions.tsx:336
-#: src/pages/components/GeneralOptions.tsx:56
+#: src/pages/components/GeneralOptions.tsx:454
+#: src/pages/components/GeneralOptions.tsx:72
 msgctxt "options:general:filenameToken"
 msgid "Account"
 msgstr "Konto"
 
-#: src/pages/components/GeneralOptions.tsx:339
-#: src/pages/components/GeneralOptions.tsx:61
+#: src/pages/components/GeneralOptions.tsx:457
+#: src/pages/components/GeneralOptions.tsx:78
 msgctxt "options:general:filenameToken"
 msgid "Account ID"
 msgstr "Konto-ID"
 
-#: src/pages/components/GeneralOptions.tsx:81
+#: src/pages/components/GeneralOptions.tsx:102
 msgctxt "options:general:filenameToken"
 msgid "Download Date"
 msgstr "Download-Datum"
 
-#: src/pages/components/GeneralOptions.tsx:86
+#: src/pages/components/GeneralOptions.tsx:150
+msgctxt "options:general:filenameToken"
+msgid "Download Date (UTC)"
+msgstr "Download-Datum (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:108
 msgctxt "options:general:filenameToken"
 msgid "Download Datetime"
 msgstr "Download-Datum/Uhrzeit"
 
-#: src/pages/components/GeneralOptions.tsx:96
+#: src/pages/components/GeneralOptions.tsx:156
+msgctxt "options:general:filenameToken"
+msgid "Download Datetime (UTC)"
+msgstr "Download-Datum/Uhrzeit (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:120
 msgctxt "options:general:filenameToken"
 msgid "Download Timestamp"
 msgstr "Download-Zeitstempel"
 
-#: src/pages/components/GeneralOptions.tsx:91
+#: src/pages/components/GeneralOptions.tsx:114
 msgctxt "options:general:filenameToken"
 msgid "Download_Datetime"
 msgstr "Download_DatumZeit"
 
-#: src/pages/components/GeneralOptions.tsx:71
+#: src/pages/components/GeneralOptions.tsx:165
+msgctxt "options:general:filenameToken"
+msgid "Download_Datetime (UTC)"
+msgstr "Download_DatumZeit (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:90
 msgctxt "options:general:filenameToken"
 msgid "Hash"
 msgstr "Hash"
 
-#: src/pages/components/GeneralOptions.tsx:76
+#: src/pages/components/GeneralOptions.tsx:96
 msgctxt "options:general:filenameToken"
 msgid "Serial"
 msgstr "Seriennummer"
 
-#: src/pages/components/GeneralOptions.tsx:101
+#: src/pages/components/GeneralOptions.tsx:126
 msgctxt "options:general:filenameToken"
 msgid "Tweet Date"
 msgstr "Tweet-Datum"
 
-#: src/pages/components/GeneralOptions.tsx:106
+#: src/pages/components/GeneralOptions.tsx:174
+msgctxt "options:general:filenameToken"
+msgid "Tweet Date (UTC)"
+msgstr "Tweet-Datum (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:132
 msgctxt "options:general:filenameToken"
 msgid "Tweet Datetime"
 msgstr "Tweet-Datum/Uhrzeit"
 
-#: src/pages/components/GeneralOptions.tsx:66
+#: src/pages/components/GeneralOptions.tsx:180
+msgctxt "options:general:filenameToken"
+msgid "Tweet Datetime (UTC)"
+msgstr "Tweet-Datum/Uhrzeit (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:84
 msgctxt "options:general:filenameToken"
 msgid "Tweet ID"
 msgstr "Tweet-ID"
 
-#: src/pages/components/GeneralOptions.tsx:116
+#: src/pages/components/GeneralOptions.tsx:144
 msgctxt "options:general:filenameToken"
 msgid "Tweet Timestamp"
 msgstr "Tweet-Zeitstempel"
 
-#: src/pages/components/GeneralOptions.tsx:111
+#: src/pages/components/GeneralOptions.tsx:138
 msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "Tweet_DatumZeit"
+
+#: src/pages/components/GeneralOptions.tsx:189
+msgctxt "options:general:filenameToken"
+msgid "Tweet_Datetime (UTC)"
+msgstr "Tweet_DatumZeit (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:213
+msgctxt "options:general:filenameTokenGroup"
+msgid "Download time"
+msgstr "Download-Zeit"
+
+#: src/pages/components/GeneralOptions.tsx:205
+msgctxt "options:general:filenameTokenGroup"
+msgid "Tweet info"
+msgstr "Tweet-Infos"
+
+#: src/pages/components/GeneralOptions.tsx:209
+msgctxt "options:general:filenameTokenGroup"
+msgid "Tweet time"
+msgstr "Tweet-Zeit"
 
 #: src/pages/components/History.tsx:561
 msgctxt "options:history"
@@ -687,12 +737,12 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "NSFW autom. anzeigen"
 
-#: src/pages/app/Popup.tsx:207
+#: src/pages/app/Popup.tsx:211
 msgctxt "popup"
 msgid "Buy me a coffee!"
 msgstr "Gib mir ein Bier aus!"
 
-#: src/pages/app/Popup.tsx:189
+#: src/pages/app/Popup.tsx:193
 msgctxt "popup"
 msgid "Changelog"
 msgstr "Änderungsprotokoll"
@@ -702,7 +752,7 @@ msgctxt "popup"
 msgid "Rate it"
 msgstr "Bewerten"
 
-#: src/pages/app/Popup.tsx:126
+#: src/pages/app/Popup.tsx:130
 msgctxt "popup"
 msgid "Report issues"
 msgstr "Fehler melden"

@@ -3,6 +3,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
+import { getFullVersion } from '#utils/runtime'
 import Browser from 'webextension-polyfill'
 
 const getStoreLink = () => {
@@ -64,10 +65,69 @@ export const withUtm = (
   return u.href
 }
 
+/** Field ids of `.github/ISSUE_TEMPLATE/bug_report.yml`. */
+export const enum IssueField {
+  ExtensionVersion = 'extension-version',
+  Browser = 'browser',
+  Os = 'os',
+}
+
+export interface IssueEnv {
+  extensionVersion: string
+  browser?: string
+  os?: string
+}
+
+/** Prefill the bug report issue form; GitHub fills a field from the query param named by its id. */
+export const makeIssueReportUrl = ({
+  extensionVersion,
+  browser,
+  os,
+}: IssueEnv) => {
+  const u = new URL(
+    'https://github.com/EltonChou/TwitterMediaHarvest/issues/new'
+  )
+  u.searchParams.set('template', 'bug_report.yml')
+  for (const [field, value] of [
+    [IssueField.ExtensionVersion, extensionVersion],
+    [IssueField.Browser, browser],
+    [IssueField.Os, os],
+  ] as const) {
+    if (value) u.searchParams.set(field, value)
+  }
+  return u.href
+}
+
+export const parseChromiumBrowser = (userAgent: string) => {
+  const edge = /Edg\/([\d.]+)/.exec(userAgent)
+  if (edge) return `Edge ${edge[1]}`
+  const chrome = /Chrome\/([\d.]+)/.exec(userAgent)
+  if (chrome) return `Chrome ${chrome[1]}`
+}
+
+export const collectIssueEnv = async (): Promise<IssueEnv> => {
+  const [platform, browser] = await Promise.all([
+    Browser.runtime.getPlatformInfo(),
+    __BROWSER__ === 'firefox'
+      ? Browser.runtime
+          .getBrowserInfo()
+          .then(({ name, version }) => `${name} ${version}`)
+      : parseChromiumBrowser(navigator.userAgent),
+  ])
+
+  return {
+    extensionVersion: getFullVersion(),
+    browser,
+    os: `${platform.os} ${platform.arch}`,
+  }
+}
+
 const Links = {
   github: 'https://github.com/EltonChou/TwitterMediaHarvest',
   koFi: 'https://ko-fi.com/eltonhy',
-  issues: 'https://github.com/EltonChou/TwitterMediaHarvest/issues',
+  knownIssues:
+    'https://github.com/EltonChou/TwitterMediaHarvest/issues?q=is%3Aissue+is%3Aopen+label%3Abug',
+  issues: makeIssueReportUrl({ extensionVersion: getFullVersion() }),
   store: getStoreLink(),
   aria2Explorer: getAria2ExplorerLink(),
   changelog:

@@ -112,6 +112,18 @@ export class FilenameSetting extends ValueObject<FilenameSettingProps> {
       )
       .replace(PatternToken.TweetTimestamp, createdAt.getTime().toString())
       .replace(PatternToken.Timestamp, currentDate.getTime().toString())
+      .replace(PatternToken.UtcDate, makeUtcDateString(currentDate))
+      .replace(PatternToken.UtcDatetime, makeUtcDatetimeString(currentDate))
+      .replace(
+        PatternToken.UtcUnderscoreDatetime,
+        makeUtcUnderscoreDatetimeString(currentDate)
+      )
+      .replace(PatternToken.UtcTweetDate, makeUtcDateString(createdAt))
+      .replace(PatternToken.UtcTweetDatetime, makeUtcDatetimeString(createdAt))
+      .replace(
+        PatternToken.UtcUnderscoreTweetDatetime,
+        makeUtcUnderscoreDatetimeString(createdAt)
+      )
 
     return path.format({
       dir: options?.noDir
@@ -180,3 +192,28 @@ const makeUnderscoreDatetimeString = (date: Date): string =>
   String(date.getHours()).padStart(2, '0') +
   String(date.getMinutes()).padStart(2, '0') +
   String(date.getSeconds()).padStart(2, '0')
+
+/**
+ * @description For {@link PatternToken.UtcTweetDate} token, `YYYYMMDD`
+ */
+const makeUtcDateString = (date: Date): string =>
+  String(date.getUTCFullYear()) +
+  String(date.getUTCMonth() + 1).padStart(2, '0') +
+  String(date.getUTCDate()).padStart(2, '0')
+
+const makeUtcTimeString = (date: Date): string =>
+  String(date.getUTCHours()).padStart(2, '0') +
+  String(date.getUTCMinutes()).padStart(2, '0') +
+  String(date.getUTCSeconds()).padStart(2, '0')
+
+/**
+ * @description For {@link PatternToken.UtcTweetDatetime} token, `YYYYMMDDHHMMSS`
+ */
+const makeUtcDatetimeString = (date: Date): string =>
+  makeUtcDateString(date) + makeUtcTimeString(date)
+
+/**
+ * @description For {@link PatternToken.UtcUnderscoreTweetDatetime} token, `YYYYMMDD_HHMMSS`
+ */
+const makeUtcUnderscoreDatetimeString = (date: Date): string =>
+  makeUtcDateString(date) + '_' + makeUtcTimeString(date)

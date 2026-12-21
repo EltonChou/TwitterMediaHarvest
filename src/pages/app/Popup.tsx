@@ -121,7 +121,11 @@ const ReactionsBlock = () => {
           icon={MdOutlineSentimentSatisfied}
         />
       </Link>
-      <Link href={Links.issues} target="_blank" data-testid="reaction-report">
+      <Link
+        href={Links.knownIssues}
+        target="_blank"
+        data-testid="reaction-report"
+      >
         <Reaction
           name={i18n('Report issues', 'popup')}
           iconColor={'brand.red'}

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-20 00:36+0800\n"
+"POT-Creation-Date: 2026-12-22 02:50+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -195,32 +195,37 @@ msgctxt "notification:tweetFetch"
 msgid "Your login session might be expired, please refresh the session."
 msgstr "로그인 세션이 만료되었을 수 있습니다. 페이지를 새로고침해주세요."
 
-#: src/pages/components/About.tsx:85
+#: src/pages/components/About.tsx:92
 msgctxt "options:about"
 msgid "Changelog"
 msgstr "변경 기록"
 
-#: src/pages/components/About.tsx:138
+#: src/pages/components/About.tsx:145
 msgctxt "options:about"
 msgid "Clean Cache"
 msgstr "캐시 삭제"
 
-#: src/pages/components/About.tsx:73
+#: src/pages/components/About.tsx:84
+msgctxt "options:about"
+msgid "Known issues"
+msgstr "알려진 문제"
+
+#: src/pages/components/About.tsx:76
 msgctxt "options:about"
 msgid "Official website"
 msgstr "공식 웹사이트"
 
-#: src/pages/components/About.tsx:77
+#: src/pages/components/About.tsx:80
 msgctxt "options:about"
 msgid "Privacy policy"
 msgstr "개인정보 보호정책"
 
-#: src/pages/components/About.tsx:81
+#: src/pages/components/About.tsx:88
 msgctxt "options:about"
 msgid "Report issues"
 msgstr "문제 보고"
 
-#: src/pages/components/About.tsx:43
+#: src/pages/components/About.tsx:44
 msgctxt "options:about"
 msgid "Version"
 msgstr "버전"
@@ -318,34 +323,34 @@ msgctxt "options:footBar:text"
 msgid "or"
 msgstr "또는"
 
-#: src/pages/components/GeneralOptions.tsx:231
+#: src/pages/components/GeneralOptions.tsx:349
 msgctxt "options:general"
 msgid "Ask where to save files."
 msgstr "파일을 저장할 위치를 묻습니다."
 
-#: src/pages/components/GeneralOptions.tsx:281
+#: src/pages/components/GeneralOptions.tsx:399
 msgctxt "options:general"
 msgid "Create sub-directory"
 msgstr "하위 디렉토리 생성"
 
-#: src/pages/components/GeneralOptions.tsx:283
+#: src/pages/components/GeneralOptions.tsx:401
 msgctxt "options:general"
 msgid ""
 "Create sub-directory under the default download directory. Sub-directory "
 "can be separated with \"/\"."
 msgstr "기본 다운로드 디렉토리 아래에 하위 디렉토리를 생성합니다. 하위 디렉토리는 \"/\"로 구분할 수 있습니다."
 
-#: src/pages/components/GeneralOptions.tsx:248
+#: src/pages/components/GeneralOptions.tsx:366
 msgctxt "options:general"
 msgid "Filename pattern"
 msgstr "파일명 패턴"
 
-#: src/pages/components/GeneralOptions.tsx:323
+#: src/pages/components/GeneralOptions.tsx:441
 msgctxt "options:general"
 msgid "Group Files"
 msgstr "파일 그룹화"
 
-#: src/pages/components/GeneralOptions.tsx:324
+#: src/pages/components/GeneralOptions.tsx:442
 msgctxt "options:general"
 msgid "Group files by the selected attribute."
 msgstr "선택한 속성에 따라 파일을 그룹화합니다."
@@ -360,94 +365,139 @@ msgctxt "options:general"
 msgid "Invalid pattern. The pattern must include `Tweet ID` + `Serial` or `Hash`."
 msgstr "유효하지 않은 패턴입니다. 패턴은 `Tweet ID` + `Serial` 또는 `Hash`를 포함해야 합니다."
 
-#: src/pages/components/GeneralOptions.tsx:232
+#: src/pages/components/GeneralOptions.tsx:350
 msgctxt "options:general"
 msgid ""
 "Show the file chooser or not when download is triggered. Recommend to "
 "disable this option."
 msgstr "다운로드가 트리거될 때 파일 선택기를 표시할지 여부입니다. 이 옵션을 비활성화하는 것을 권장합니다."
 
-#: src/pages/components/GeneralOptions.tsx:249
+#: src/pages/components/GeneralOptions.tsx:367
 msgctxt "options:general"
 msgid "You can choose what info to be included in the filename."
 msgstr "파일명에 포함할 정보를 선택할 수 있습니다."
 
-#: src/pages/components/GeneralOptions.tsx:415
+#: src/pages/components/GeneralOptions.tsx:533
 msgctxt "options:general:button"
 msgid "Reset"
 msgstr "초기화"
 
-#: src/pages/components/GeneralOptions.tsx:423
+#: src/pages/components/GeneralOptions.tsx:541
 msgctxt "options:general:button"
 msgid "Save"
 msgstr "저장"
 
-#: src/pages/components/GeneralOptions.tsx:336
-#: src/pages/components/GeneralOptions.tsx:56
+#: src/pages/components/GeneralOptions.tsx:454
+#: src/pages/components/GeneralOptions.tsx:72
 msgctxt "options:general:filenameToken"
 msgid "Account"
 msgstr "계정"
 
-#: src/pages/components/GeneralOptions.tsx:339
-#: src/pages/components/GeneralOptions.tsx:61
+#: src/pages/components/GeneralOptions.tsx:457
+#: src/pages/components/GeneralOptions.tsx:78
 msgctxt "options:general:filenameToken"
 msgid "Account ID"
 msgstr "계정 ID"
 
-#: src/pages/components/GeneralOptions.tsx:81
+#: src/pages/components/GeneralOptions.tsx:102
 msgctxt "options:general:filenameToken"
 msgid "Download Date"
 msgstr "다운로드 날짜"
 
-#: src/pages/components/GeneralOptions.tsx:86
+#: src/pages/components/GeneralOptions.tsx:150
+msgctxt "options:general:filenameToken"
+msgid "Download Date (UTC)"
+msgstr "다운로드 날짜 (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:108
 msgctxt "options:general:filenameToken"
 msgid "Download Datetime"
 msgstr "다운로드 날짜 시간"
 
-#: src/pages/components/GeneralOptions.tsx:96
+#: src/pages/components/GeneralOptions.tsx:156
+msgctxt "options:general:filenameToken"
+msgid "Download Datetime (UTC)"
+msgstr "다운로드 날짜 시간 (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:120
 msgctxt "options:general:filenameToken"
 msgid "Download Timestamp"
 msgstr "다운로드 타임스탬프"
 
-#: src/pages/components/GeneralOptions.tsx:91
+#: src/pages/components/GeneralOptions.tsx:114
 msgctxt "options:general:filenameToken"
 msgid "Download_Datetime"
 msgstr "다운로드_날짜_시간"
 
-#: src/pages/components/GeneralOptions.tsx:71
+#: src/pages/components/GeneralOptions.tsx:165
+msgctxt "options:general:filenameToken"
+msgid "Download_Datetime (UTC)"
+msgstr "다운로드_날짜_시간 (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:90
 msgctxt "options:general:filenameToken"
 msgid "Hash"
 msgstr "해시"
 
-#: src/pages/components/GeneralOptions.tsx:76
+#: src/pages/components/GeneralOptions.tsx:96
 msgctxt "options:general:filenameToken"
 msgid "Serial"
 msgstr "일련번호"
 
-#: src/pages/components/GeneralOptions.tsx:101
+#: src/pages/components/GeneralOptions.tsx:126
 msgctxt "options:general:filenameToken"
 msgid "Tweet Date"
 msgstr "트윗 날짜"
 
-#: src/pages/components/GeneralOptions.tsx:106
+#: src/pages/components/GeneralOptions.tsx:174
+msgctxt "options:general:filenameToken"
+msgid "Tweet Date (UTC)"
+msgstr "트윗 날짜 (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:132
 msgctxt "options:general:filenameToken"
 msgid "Tweet Datetime"
 msgstr "트윗 날짜 시간"
 
-#: src/pages/components/GeneralOptions.tsx:66
+#: src/pages/components/GeneralOptions.tsx:180
+msgctxt "options:general:filenameToken"
+msgid "Tweet Datetime (UTC)"
+msgstr "트윗 날짜 시간 (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:84
 msgctxt "options:general:filenameToken"
 msgid "Tweet ID"
 msgstr "트윗 ID"
 
-#: src/pages/components/GeneralOptions.tsx:116
+#: src/pages/components/GeneralOptions.tsx:144
 msgctxt "options:general:filenameToken"
 msgid "Tweet Timestamp"
 msgstr "트윗 타임스탬프"
 
-#: src/pages/components/GeneralOptions.tsx:111
+#: src/pages/components/GeneralOptions.tsx:138
 msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "트윗_날짜_시간"
+
+#: src/pages/components/GeneralOptions.tsx:189
+msgctxt "options:general:filenameToken"
+msgid "Tweet_Datetime (UTC)"
+msgstr "트윗_날짜_시간 (UTC)"
+
+#: src/pages/components/GeneralOptions.tsx:213
+msgctxt "options:general:filenameTokenGroup"
+msgid "Download time"
+msgstr "다운로드 시간"
+
+#: src/pages/components/GeneralOptions.tsx:205
+msgctxt "options:general:filenameTokenGroup"
+msgid "Tweet info"
+msgstr "트윗 정보"
+
+#: src/pages/components/GeneralOptions.tsx:209
+msgctxt "options:general:filenameTokenGroup"
+msgid "Tweet time"
+msgstr "트윗 시간"
 
 #: src/pages/components/History.tsx:561
 msgctxt "options:history"
@@ -657,12 +707,12 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "민감 미디어 자동 표시"
 
-#: src/pages/app/Popup.tsx:207
+#: src/pages/app/Popup.tsx:211
 msgctxt "popup"
 msgid "Buy me a coffee!"
 msgstr "소주 한잔 사주세요!"
 
-#: src/pages/app/Popup.tsx:189
+#: src/pages/app/Popup.tsx:193
 msgctxt "popup"
 msgid "Changelog"
 msgstr "변경 기록"
@@ -672,7 +722,7 @@ msgctxt "popup"
 msgid "Rate it"
 msgstr "평가하기"
 
-#: src/pages/app/Popup.tsx:126
+#: src/pages/app/Popup.tsx:130
 msgctxt "popup"
 msgid "Report issues"
 msgstr "문제 보고"

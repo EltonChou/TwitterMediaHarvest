@@ -33,8 +33,11 @@ class FakeCache {
 }
 
 class TestableTweetResponseCache extends TweetResponseCache {
-  constructor(private fakeCache: FakeCache) {
-    super()
+  constructor(
+    private fakeCache: FakeCache,
+    lifetime?: number
+  ) {
+    super(lifetime)
   }
 
   protected async getCache() {
@@ -100,6 +103,97 @@ describe('TweetResponseCache.save', () => {
     const cache = new TestableTweetResponseCache(fakeCache)
 
     await expect(cache.save(item)).resolves.toBeUndefined()
+
+    expect(await fakeCache.match(request)).not.toBe(stale)
+  })
+})
+
+describe('TweetResponseCache cache name', () => {
+  it.each([
+    { name: 'default', cacheName: undefined, expected: 'tweet-response' },
+    { name: 'custom', cacheName: 'custom-cache', expected: 'custom-cache' },
+  ])('opens and cleans the $name cache', async ({ cacheName, expected }) => {
+    const open = jest.fn().mockResolvedValue(new FakeCache())
+    const deleteCache = jest.fn().mockResolvedValue(true)
+    const restoreCacheStorage = stubCacheStorage({ open, delete: deleteCache })
+
+    try {
+      const cache = new TweetResponseCache(undefined, cacheName)
+      await expect(cache.save({ id: '1' } as Tweet)).resolves.toBeUndefined()
+      await expect(cache.clean()).resolves.toBeUndefined()
+    } finally {
+      restoreCacheStorage()
+    }
+
+    expect(open).toHaveBeenCalledWith(expected)
+    expect(deleteCache).toHaveBeenCalledWith(expected)
+  })
+})
+
+describe('TweetResponseCache lifetime', () => {
+  const request = new Request('http://mediaharvest.local/tweets/1')
+
+  it.each([
+    { name: 'default', lifetime: undefined, maxAge: CACHE_TIME },
+    { name: 'custom', lifetime: 60, maxAge: 60 },
+  ])('writes the $name lifetime as max-age', async ({ lifetime, maxAge }) => {
+    const fakeCache = new FakeCache()
+    const cache = new TestableTweetResponseCache(fakeCache, lifetime)
+
+    await cache.save({ id: '1' } as Tweet)
+
+    const response = await fakeCache.match(request)
+    expect(response?.headers.get('Cache-Control')).toBe(`max-age=${maxAge}`)
+  })
+
+  it.each([
+    { name: 'evicts an entry past', age: 120, remaining: 0 },
+    { name: 'keeps an entry within', age: 30, remaining: 1 },
+  ])('$name a custom lifetime', async ({ age, remaining }) => {
+    const fakeCache = new FakeCache()
+    const cache = new TestableTweetResponseCache(fakeCache, 60)
+    const cachedAt = new Date(Date.now() - age * 1000).toUTCString()
+    await fakeCache.put(request, makeResponseWithDate(cachedAt))
+
+    await expect(cache.evictExpired()).resolves.toBeUndefined()
+
+    expect(await fakeCache.keys()).toHaveLength(remaining)
+  })
+
+  it.each([
+    { name: 'shorter', own: 60, instance: 3600, expired: true },
+    { name: 'longer', own: 3600, instance: 60, expired: false },
+  ])(
+    'respects an entry lifetime $name than its own',
+    async ({ own, instance, expired }) => {
+      const fakeCache = new FakeCache()
+      const cache = new TestableTweetResponseCache(fakeCache, instance)
+      const entry = new Response('{}', {
+        headers: {
+          Date: new Date(Date.now() - 120 * 1000).toUTCString(),
+          'Cache-Control': `max-age=${own}`,
+        },
+      })
+      await fakeCache.put(request, entry)
+      const put = jest.spyOn(fakeCache, 'put').mockResolvedValue()
+
+      await cache.save({ id: '1' } as Tweet)
+      expect(put).toHaveBeenCalledTimes(expired ? 1 : 0)
+
+      await expect(cache.evictExpired()).resolves.toBeUndefined()
+      expect(await fakeCache.keys()).toHaveLength(expired ? 0 : 1)
+    }
+  )
+
+  it('overwrites an entry past a custom lifetime on save', async () => {
+    const fakeCache = new FakeCache()
+    const cache = new TestableTweetResponseCache(fakeCache, 60)
+    const stale = makeResponseWithDate(
+      new Date(Date.now() - 120 * 1000).toUTCString()
+    )
+    await fakeCache.put(request, stale)
+
+    await cache.save({ id: '1' } as Tweet)
 
     expect(await fakeCache.match(request)).not.toBe(stale)
   })

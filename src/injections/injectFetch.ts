@@ -25,28 +25,33 @@ type TxTarget = {
 
 const requesetPathWeakMap = new WeakMap<XMLHttpRequest, TxTarget>()
 
-function validateUrl(url: string | URL | undefined): URL | undefined {
-  if (!url) return undefined
+function validateUrl(url: string | URL | undefined | unknown): URL | undefined {
   if (url instanceof URL) return url
+  if (typeof url !== 'string' || !url) return undefined
   if (URL.canParse(url)) return new URL(url)
   return undefined
 }
 
 XMLHttpRequest.prototype.open = new Proxy(XMLHttpRequest.prototype.open, {
   apply(target, thisArg: XMLHttpRequest, args) {
-    const [method, url] = args
+    try {
+      const [method, url] = args
 
-    const validUrl = validateUrl(url)
-    if (validUrl && matchTweetRelatedPath(validUrl.pathname)) {
-      if (__DEV__)
-        // eslint-disable-next-line no-console
-        console.debug(`[MH:Injection] Track ${method} ${validUrl.pathname}`)
+      const validUrl = validateUrl(url)
+      if (validUrl && matchTweetRelatedPath(validUrl.pathname)) {
+        if (__DEV__)
+          // eslint-disable-next-line no-console
+          console.debug(`[MH:Injection] Track ${method} ${validUrl.pathname}`)
 
-      thisArg.addEventListener('load', captureResponse)
-      requesetPathWeakMap.set(thisArg, {
-        method,
-        path: validUrl.pathname,
-      })
+        thisArg.addEventListener('load', captureResponse)
+        requesetPathWeakMap.set(thisArg, {
+          method,
+          path: validUrl.pathname,
+        })
+      }
+    } catch {
+      /** swallow anything, we don't want to affect main world. */
+      void 0
     }
 
     return Reflect.apply(target, thisArg, args)
@@ -80,44 +85,48 @@ window.fetch = new Proxy(window.fetch, {
       args
     )
 
-    const validUrl = validateUrl(
-      typeof input === 'string' || input instanceof URL ? input : input.url
-    )
-    if (validUrl && matchTweetRelatedPath(validUrl.pathname)) {
-      if (__DEV__)
-        // eslint-disable-next-line no-console
-        console.debug(
-          `[MH:Injection] Track fetch ${init?.method ?? 'GET'} ${validUrl.pathname}`
-        )
+    try {
+      const validUrl = validateUrl(
+        typeof input === 'string' || input instanceof URL ? input : input.url
+      )
+      if (validUrl && matchTweetRelatedPath(validUrl.pathname)) {
+        if (__DEV__)
+          // eslint-disable-next-line no-console
+          console.debug(
+            `[MH:Injection] Track fetch ${init?.method ?? 'GET'} ${validUrl.pathname}`
+          )
 
-      // Registered before the page gets the promise, so `clone()` runs before
-      // the page reads the body. The page always gets the original promise.
-      responsePromise
-        .then(async response => {
-          if (response.status !== 200) {
+        // Registered before the page gets the promise, so `clone()` runs before
+        // the page reads the body. The page always gets the original promise.
+        responsePromise
+          .then(async response => {
+            if (response.status !== 200) {
+              if (__DEV__)
+                // eslint-disable-next-line no-console
+                console.debug(
+                  `[MH:Injection] Skip response ${validUrl.pathname} (status ${response.status})`
+                )
+              return
+            }
+
+            const body = await response.clone().text()
+            dispatchMediaResponse({
+              path: validUrl.pathname,
+              status: response.status,
+              body,
+            })
+          })
+          .catch(error => {
             if (__DEV__)
               // eslint-disable-next-line no-console
               console.debug(
-                `[MH:Injection] Skip response ${validUrl.pathname} (status ${response.status})`
+                `[MH:Injection] Skip fetch ${validUrl.pathname}`,
+                error
               )
-            return
-          }
-
-          const body = await response.clone().text()
-          dispatchMediaResponse({
-            path: validUrl.pathname,
-            status: response.status,
-            body,
           })
-        })
-        .catch(error => {
-          if (__DEV__)
-            // eslint-disable-next-line no-console
-            console.debug(
-              `[MH:Injection] Skip fetch ${validUrl.pathname}`,
-              error
-            )
-        })
+      }
+    } catch {
+      void 0
     }
 
     return responsePromise

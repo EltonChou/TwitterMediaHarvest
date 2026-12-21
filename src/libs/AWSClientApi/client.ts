@@ -66,7 +66,8 @@ export class ApiClient implements Client<CommandInputs, CommandOutputs> {
     command: Command<InputType, OutputType>,
     options?: HttpHandlerOptions
   ): AsyncResult<OutputType, Error> {
-    let handler
+    using stack = new DisposableStack()
+
     try {
       const request = command.prepareRequest({
         protocol: 'https',
@@ -85,15 +86,14 @@ export class ApiClient implements Client<CommandInputs, CommandOutputs> {
           new Error('Signed request is not a valid HttpRequest.')
         )
 
-      handler = this.httpHandler
+      const handler = this.httpHandler
+      stack.defer(() => handler.destroy())
       const { response } = await this.httpHandler.handle(signedRequest, options)
       const output = await command.resolveResponse(response)
 
       return toSuccessResult(output)
     } catch (error) {
       return toErrorResult(ensureError(error))
-    } finally {
-      handler?.destroy()
     }
   }
 }

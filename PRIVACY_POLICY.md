@@ -9,6 +9,8 @@ We may collect personal information about you when you interact with the App, su
 - Device information (such as device type, operating system, and browser type)
 - Usage information (such as how you use the App and the features you use)
 
+When you click `Report issues`, the App opens a GitHub issue form with the extension version, browser and operating system filled in. This information is sent to GitHub only if you submit the issue, and you can edit or remove it before submitting.
+
 ## How do we use your information?
 
 We use your personal information only for the purposes of providing and improving the App. We do not share your personal information with any third-party service providers, except as required by law.
