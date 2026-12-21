@@ -109,6 +109,8 @@ export const makeButtonListener = <T extends ButtonElement>(button: T): T => {
  * an error response or a failed request leave the status unchanged.
  *
  * Use {@link recheckButtonStatus} for a button reused across tweets.
+ *
+ * @see ./docs/button-state.md for the full state diagram.
  */
 export const checkButtonStatus = <T extends ButtonElement>(button: T): T => {
   if (hasDownloadResult(button)) return button
