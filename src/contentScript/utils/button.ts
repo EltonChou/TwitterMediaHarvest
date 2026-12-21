@@ -94,6 +94,22 @@ export const makeButtonListener = <T extends ButtonElement>(button: T): T => {
   return button
 }
 
+/**
+ * Syncs an idle button with the download history of its tweet.
+ *
+ * Only an idle button (no status class) is changed:
+ * - history has the tweet → `downloaded`
+ * - history has no record → stays idle
+ *
+ * A button that is `downloading`, or already shows `success`, `error` or
+ * `downloaded`, keeps its status: no request is sent, and a reply that arrives
+ * after the user clicked download is ignored.
+ *
+ * Runs in the background and returns the button at once. Missing tweet info,
+ * an error response or a failed request leave the status unchanged.
+ *
+ * Use {@link recheckButtonStatus} for a button reused across tweets.
+ */
 export const checkButtonStatus = <T extends ButtonElement>(button: T): T => {
   if (hasDownloadResult(button)) return button
 
