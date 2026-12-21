@@ -25,7 +25,7 @@ describe('unit test for About component', () => {
 
     const links = screen.getAllByTestId('information-link')
 
-    expect(links).toHaveLength(5)
+    expect(links).toHaveLength(6)
     expect(container).toMatchSnapshot()
 
     unmount()

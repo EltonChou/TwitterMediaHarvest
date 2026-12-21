@@ -100,7 +100,20 @@ exports[`unit test for About component action button can clean cache 1`] = `
         <a
           class="chakra-link css-10iahqc"
           data-testid="information-link"
-          href="https://github.com/EltonChou/TwitterMediaHarvest/issues"
+          href="https://github.com/EltonChou/TwitterMediaHarvest/issues?q=is%3Aissue+is%3Aopen+label%3Abug"
+          rel="noopener"
+          target="_blank"
+        >
+          Translated&lt;options:about_Known issues&gt;
+        </a>
+      </div>
+      <div
+        class="css-0"
+      >
+        <a
+          class="chakra-link css-10iahqc"
+          data-testid="information-link"
+          href="https://github.com/EltonChou/TwitterMediaHarvest/issues/new?template=bug_report.yml"
           rel="noopener"
           target="_blank"
         >
@@ -238,7 +251,20 @@ exports[`unit test for About component can render properly 1`] = `
         <a
           class="chakra-link css-10iahqc"
           data-testid="information-link"
-          href="https://github.com/EltonChou/TwitterMediaHarvest/issues"
+          href="https://github.com/EltonChou/TwitterMediaHarvest/issues?q=is%3Aissue+is%3Aopen+label%3Abug"
+          rel="noopener"
+          target="_blank"
+        >
+          Translated&lt;options:about_Known issues&gt;
+        </a>
+      </div>
+      <div
+        class="css-0"
+      >
+        <a
+          class="chakra-link css-10iahqc"
+          data-testid="information-link"
+          href="https://github.com/EltonChou/TwitterMediaHarvest/issues/new?template=bug_report.yml"
           rel="noopener"
           target="_blank"
         >

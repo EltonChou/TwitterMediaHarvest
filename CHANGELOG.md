@@ -9,10 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Add `Known issues` link to the About page, so known bugs can be checked without a GitHub account.
 - Add UTC versions of the date and datetime options to `Filename pattern`, such as `Tweet Date (UTC)` and `Download Datetime (UTC)`, so filenames show the same time regardless of the computer's time zone.
 
 ### Changed
 
+- `Report issues` in the popup now opens the list of known bugs, and `Report issues` on the About page opens the bug report form with the extension version, browser and operating system already filled in.
 - Group the `Filename pattern` options into `Tweet info`, `Tweet time` and `Download time`, so they are easier to find.
 
 ## [4.5.15] - 2026-12-18

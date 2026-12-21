@@ -6,6 +6,7 @@
 import type { IClientRepository } from '#domain/repositories/client'
 import { getText as i18n } from '#libs/i18n'
 import useClient from '#pages/hooks/useClient'
+import useIssueReportUrl from '#pages/hooks/useIssueReportUrl'
 import ExtLinks from '#pages/links'
 import { getFullVersion, getName } from '#utils/runtime'
 import {
@@ -66,6 +67,8 @@ const ExternalLink = memo(({ name, href, icon }: ExternalLinkProps) => (
 ))
 
 const Links = () => {
+  const issueReportUrl = useIssueReportUrl()
+
   return (
     <Stack data-testid="information-links">
       <ExternalLink
@@ -77,8 +80,12 @@ const Links = () => {
         href={ExtLinks.privacy}
       />
       <ExternalLink
+        name={i18n('Known issues', 'options:about')}
+        href={ExtLinks.knownIssues}
+      />
+      <ExternalLink
         name={i18n('Report issues', 'options:about')}
-        href={ExtLinks.issues}
+        href={issueReportUrl}
       />
       <ExternalLink
         name={i18n('Changelog', 'options:about')}
