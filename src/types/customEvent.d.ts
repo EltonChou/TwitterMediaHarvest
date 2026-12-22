@@ -27,7 +27,10 @@ declare namespace MediaHarvest {
   }
 
   interface ContentScriptEventMap {
+    /** The download history has the tweet. */
     'mh:download:has-downloaded': CustomEvent<MediaHarvest.MediaHasDownloadedDetail>
+    /** A download request for the tweet finished. */
+    'mh:download:is-completed': CustomEvent<MediaHarvest.MediaHasDownloadedDetail>
     'mh:download:is-failed': CustomEvent<MediaHarvest.MediaHasDownloadedDetail>
   }
 }

@@ -13,7 +13,7 @@ initButtonListeners()
 const portLogger = topicLogger('port')
 
 const dispatchDownloadEvent = (
-  type: 'mh:download:has-downloaded' | 'mh:download:is-failed',
+  type: keyof MediaHarvest.ContentScriptEventMap,
   tweetId: string
 ) => {
   if (__DEV__) portLogger.debug(`dispatching ${type}`, { tweetId })
@@ -29,7 +29,7 @@ const handleDownloadStatus = (msg: unknown) => {
 
     dispatchDownloadEvent(
       msg.status === 'ok'
-        ? 'mh:download:has-downloaded'
+        ? 'mh:download:is-completed'
         : 'mh:download:is-failed',
       tweetId
     )
