@@ -17,6 +17,9 @@ type ButtonElement = HTMLElement
 
 export const enum ButtonStatus {
   Downloading = 'downloading',
+  /** The download request was accepted: its files were dispatched. */
+  Accepted = 'accepted',
+  /** Every file of the tweet finished downloading. */
   Success = 'success',
   Error = 'error',
   Downloaded = 'downloaded',
@@ -27,6 +30,7 @@ export const enum ButtonStatus {
 const cleanButtonStatus = (button: HTMLElement) => {
   button.classList.remove(
     ButtonStatus.Downloading,
+    ButtonStatus.Accepted,
     ButtonStatus.Success,
     ButtonStatus.Error,
     ButtonStatus.Downloaded,
@@ -46,6 +50,7 @@ const setButtonSuccess = setButtonStatus(ButtonStatus.Success)
 const setButtonDownloading = setButtonStatus(ButtonStatus.Downloading)
 const setButtonDownloaded = setButtonStatus(ButtonStatus.Downloaded)
 const setButtonTimeout = setButtonStatus(ButtonStatus.Timeout)
+const setButtonAccepted = setButtonStatus(ButtonStatus.Accepted)
 
 const isDownloadingButton = (button: ButtonElement) =>
   button.classList.contains(ButtonStatus.Downloading)
@@ -62,12 +67,20 @@ const isDownloadedButton = (button: ButtonElement) =>
 const isTimeoutButton = (button: ButtonElement) =>
   button.classList.contains(ButtonStatus.Timeout)
 
-/** Waiting for a download result: still downloading, or timed out. */
-const isAwaitingResultButton = (button: ButtonElement) =>
+const isAcceptedButton = (button: ButtonElement) =>
+  button.classList.contains(ButtonStatus.Accepted)
+
+/** Waiting for the download reply: still downloading, or timed out. */
+const isAwaitingReplyButton = (button: ButtonElement) =>
   isDownloadingButton(button) || isTimeoutButton(button)
+
+/** Waiting for the download to finish: awaiting the reply, or accepted. */
+const isAwaitingResultButton = (button: ButtonElement) =>
+  isAwaitingReplyButton(button) || isAcceptedButton(button)
 
 const isIdleButton = (button: ButtonElement) =>
   !isDownloadingButton(button) &&
+  !isAcceptedButton(button) &&
   !isSuccessButton(button) &&
   !isErrorButton(button) &&
   !isDownloadedButton(button) &&
@@ -152,9 +165,9 @@ const buttonClickHandler = (e: MouseEvent) => {
 }
 
 /**
- * Applies download events to every button of the tweet. A result is never
- * overwritten, except by a failure (which can arrive after dispatch). A
- * `timeout` button is still waiting, so a late result resolves it.
+ * Applies download events to every button of the tweet. A result (success,
+ * error, downloaded) is never overwritten. `timeout` and `accepted` buttons
+ * are still waiting, so a later reply or result resolves them.
  * See ./docs/button-state.md.
  */
 export const initButtonListeners = (): void => {
@@ -164,7 +177,14 @@ export const initButtonListeners = (): void => {
       if (isIdleButton(button)) setButtonDownloaded(button)
   })
 
-  contentScriptBus.addEventListener('mh:download:is-completed', ev => {
+  contentScriptBus.addEventListener('mh:download:is-accepted', ev => {
+    for (const button of getButtons(ev.detail.tweetId)) {
+      if (isAwaitingReplyButton(button)) setButtonAccepted(button)
+      else if (isIdleButton(button)) setButtonDownloaded(button)
+    }
+  })
+
+  contentScriptBus.addEventListener('mh:download:is-succeeded', ev => {
     for (const button of getButtons(ev.detail.tweetId)) {
       if (isAwaitingResultButton(button)) setButtonSuccess(button)
       else if (isIdleButton(button)) setButtonDownloaded(button)
@@ -173,8 +193,7 @@ export const initButtonListeners = (): void => {
 
   contentScriptBus.addEventListener('mh:download:is-failed', ev => {
     for (const button of getButtons(ev.detail.tweetId))
-      if (isAwaitingResultButton(button) || isSuccessButton(button))
-        setButtonError(button)
+      if (isAwaitingResultButton(button)) setButtonError(button)
   })
 }
 

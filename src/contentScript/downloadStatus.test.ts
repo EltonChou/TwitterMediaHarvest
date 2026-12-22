@@ -9,6 +9,7 @@ import {
   DownloadTweetMediaMessage,
   MessagePortName,
   getPortManager,
+  makeTweetDownloadSucceededNotice,
 } from '#libs/webExtMessage'
 import { makeMockPort } from '#mocks/port'
 // Registers its port listener on import.
@@ -40,7 +41,12 @@ it.each([
   {
     name: 'download ok',
     msg: download.makeResponse(true),
-    event: 'mh:download:is-completed',
+    event: 'mh:download:is-accepted',
+  },
+  {
+    name: 'tweet download succeeded',
+    msg: makeTweetDownloadSucceededNotice(tweetId),
+    event: 'mh:download:is-succeeded',
   },
   {
     name: 'download error',

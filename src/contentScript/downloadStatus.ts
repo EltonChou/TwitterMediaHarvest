@@ -5,6 +5,7 @@ import {
   DownloadTweetMediaMessage,
   MessagePortName,
   getPortManager,
+  isTweetDownloadSucceededNotice,
 } from '#libs/webExtMessage'
 import { initButtonListeners } from './utils/button'
 
@@ -28,11 +29,14 @@ const handleDownloadStatus = (msg: unknown) => {
     if (typeof tweetId !== 'string') return
 
     dispatchDownloadEvent(
-      msg.status === 'ok'
-        ? 'mh:download:is-completed'
-        : 'mh:download:is-failed',
+      msg.status === 'ok' ? 'mh:download:is-accepted' : 'mh:download:is-failed',
       tweetId
     )
+    return
+  }
+
+  if (isTweetDownloadSucceededNotice(msg)) {
+    dispatchDownloadEvent('mh:download:is-succeeded', msg.payload.tweetId)
     return
   }
 

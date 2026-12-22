@@ -18,23 +18,27 @@ stateDiagram-v2
     [*] --> Idle: makeHarvestButton()<br/>(makeButtonListener + checkButtonStatus)
 
     Idle --> Downloading: click
+    Accepted --> Downloading: click (retry)
+    Timeout --> Downloading: click (retry)
     Success --> Downloading: click
     Error --> Downloading: click
     Downloaded --> Downloading: click
-    Timeout --> Downloading: click (retry)
     Downloading --> Downloading: click (ignored)
     Downloading --> Error: tweet info error / port post error
-    Downloading --> Timeout: no result within 30s
+    Downloading --> Timeout: no reply within 30s
 
-    Downloading --> Success: is-completed
-    Timeout --> Success: is-completed (late)
-    Idle --> Downloaded: is-completed (other tab)
+    Downloading --> Accepted: is-accepted
+    Timeout --> Accepted: is-accepted (late)
+
+    Downloading --> Success: is-succeeded
+    Timeout --> Success: is-succeeded
+    Accepted --> Success: is-succeeded
 
     Downloading --> Error: is-failed
-    Timeout --> Error: is-failed (late)
-    Success --> Error: is-failed (after dispatch)
+    Timeout --> Error: is-failed
+    Accepted --> Error: is-failed
 
-    Idle --> Downloaded: has-downloaded
+    Idle --> Downloaded: has-downloaded / is-accepted / is-succeeded
 
     note right of Downloaded
         Anything not drawn is ignored. In particular
@@ -45,22 +49,34 @@ stateDiagram-v2
 
 ## Rules
 
-| Event \ state                | Idle       | Downloading | Timeout | Success | Error | Downloaded |
-| ---------------------------- | ---------- | ----------- | ------- | ------- | ----- | ---------- |
-| `mh:download:has-downloaded` | Downloaded | —           | —       | —       | —     | —          |
-| `mh:download:is-completed`   | Downloaded | Success     | Success | —       | —     | —          |
-| `mh:download:is-failed`      | —          | Error       | Error   | Error   | —     | —          |
+| Event \ state                | Idle       | Downloading | Timeout  | Accepted | Success | Error | Downloaded |
+| ---------------------------- | ---------- | ----------- | -------- | -------- | ------- | ----- | ---------- |
+| `mh:download:has-downloaded` | Downloaded | —           | —        | —        | —       | —     | —          |
+| `mh:download:is-accepted`    | Downloaded | Accepted    | Accepted | —        | —       | —     | —          |
+| `mh:download:is-succeeded`   | Downloaded | Success     | Success  | Success  | —       | —     | —          |
+| `mh:download:is-failed`      | —          | Error       | Error    | Error    | —       | —     | —          |
 
 — = unchanged.
 
+Where the events come from ([`downloadStatus.ts`](../../downloadStatus.ts)):
+
+- `has-downloaded`: a history check reply with `isExist`.
+- `is-accepted`: the download reply `ok`. The files were dispatched, not saved.
+- `is-succeeded`: the service worker's tweet-download-succeeded notice, sent
+  when every browser download of the tweet is complete. aria2 reports no
+  completion, so aria2 downloads rest on `accepted`.
+- `is-failed`: the download reply `error`, or a file that failed after
+  dispatch.
+
 - **A pending download is never interrupted.** While the button is
   `downloading`, clicks and history replies are ignored until the download
-  completes, fails, or 30s pass without a result (then `timeout`).
-- **A timeout is not a result.** The service worker keeps going, so a late
-  completion or failure still resolves a `timeout` button. Clicking it retries,
+  reply arrives, or 30s pass without one (then `timeout`).
+- **`timeout` and `accepted` are still waiting, not results.** A later reply,
+  success or failure resolves them. The 30s timeout only covers the reply, so
+  a long download is never timed out once accepted. Clicking either retries,
   which downloads the files again if the first download was only slow.
-- **A result is never overwritten**, except that a failure turns `success`
-  into `error`: browser downloads can fail after the request was answered.
+- **A result is never overwritten.** `success`, `error` and `downloaded`
+  only change on a new click.
 - **A button belongs to one tweet.** Registering it under another tweet (photo
   mode reuses buttons) moves it, so the old tweet's events no longer reach it.
 - **Removed buttons are dropped** from the registry when their tweet gets an

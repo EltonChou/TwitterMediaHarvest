@@ -139,106 +139,76 @@ describe('initButtonListeners', () => {
       new CustomEvent(eventName, { detail: { tweetId } })
     )
 
-  // One row per event × current state. `undefined` is an idle button.
+  // Same layout as the rules table in ./docs/button-state.md.
+  // `undefined` is an idle button.
+  const states = [
+    undefined,
+    ButtonStatus.Downloading,
+    ButtonStatus.Timeout,
+    ButtonStatus.Accepted,
+    ButtonStatus.Success,
+    ButtonStatus.Error,
+    ButtonStatus.Downloaded,
+  ] as const
+
+  const nextStates: Record<
+    keyof MediaHarvest.ContentScriptEventMap,
+    readonly (ButtonStatus | undefined)[]
+  > = {
+    // history check: only an idle button changes
+    'mh:download:has-downloaded': [
+      ButtonStatus.Downloaded,
+      ButtonStatus.Downloading,
+      ButtonStatus.Timeout,
+      ButtonStatus.Accepted,
+      ButtonStatus.Success,
+      ButtonStatus.Error,
+      ButtonStatus.Downloaded,
+    ],
+    // download reply ok: the files were dispatched
+    'mh:download:is-accepted': [
+      ButtonStatus.Downloaded,
+      ButtonStatus.Accepted,
+      ButtonStatus.Accepted,
+      ButtonStatus.Accepted,
+      ButtonStatus.Success,
+      ButtonStatus.Error,
+      ButtonStatus.Downloaded,
+    ],
+    // every file of the tweet finished
+    'mh:download:is-succeeded': [
+      ButtonStatus.Downloaded,
+      ButtonStatus.Success,
+      ButtonStatus.Success,
+      ButtonStatus.Success,
+      ButtonStatus.Success,
+      ButtonStatus.Error,
+      ButtonStatus.Downloaded,
+    ],
+    // download reply error, or a file failed after dispatch
+    'mh:download:is-failed': [
+      undefined,
+      ButtonStatus.Error,
+      ButtonStatus.Error,
+      ButtonStatus.Error,
+      ButtonStatus.Success,
+      ButtonStatus.Error,
+      ButtonStatus.Downloaded,
+    ],
+  }
+
   it.each(
     (
-      [
-        // history check: only an idle button changes
-        {
-          event: 'mh:download:has-downloaded',
-          from: undefined,
-          to: ButtonStatus.Downloaded,
-        },
-        {
-          event: 'mh:download:has-downloaded',
-          from: ButtonStatus.Downloading,
-          to: ButtonStatus.Downloading,
-        },
-        {
-          event: 'mh:download:has-downloaded',
-          from: ButtonStatus.Success,
-          to: ButtonStatus.Success,
-        },
-        {
-          event: 'mh:download:has-downloaded',
-          from: ButtonStatus.Error,
-          to: ButtonStatus.Error,
-        },
-        {
-          event: 'mh:download:has-downloaded',
-          from: ButtonStatus.Downloaded,
-          to: ButtonStatus.Downloaded,
-        },
-        // download completed
-        {
-          event: 'mh:download:is-completed',
-          from: undefined,
-          to: ButtonStatus.Downloaded,
-        },
-        {
-          event: 'mh:download:is-completed',
-          from: ButtonStatus.Downloading,
-          to: ButtonStatus.Success,
-        },
-        {
-          event: 'mh:download:is-completed',
-          from: ButtonStatus.Success,
-          to: ButtonStatus.Success,
-        },
-        {
-          event: 'mh:download:is-completed',
-          from: ButtonStatus.Error,
-          to: ButtonStatus.Error,
-        },
-        {
-          event: 'mh:download:is-completed',
-          from: ButtonStatus.Downloaded,
-          to: ButtonStatus.Downloaded,
-        },
-        // download failed, also after dispatch
-        { event: 'mh:download:is-failed', from: undefined, to: undefined },
-        {
-          event: 'mh:download:is-failed',
-          from: ButtonStatus.Downloading,
-          to: ButtonStatus.Error,
-        },
-        {
-          event: 'mh:download:is-failed',
-          from: ButtonStatus.Success,
-          to: ButtonStatus.Error,
-        },
-        {
-          event: 'mh:download:is-failed',
-          from: ButtonStatus.Error,
-          to: ButtonStatus.Error,
-        },
-        {
-          event: 'mh:download:is-failed',
-          from: ButtonStatus.Downloaded,
-          to: ButtonStatus.Downloaded,
-        },
-        // timed out: the download may still finish, so a late reply resolves it
-        {
-          event: 'mh:download:has-downloaded',
-          from: ButtonStatus.Timeout,
-          to: ButtonStatus.Timeout,
-        },
-        {
-          event: 'mh:download:is-completed',
-          from: ButtonStatus.Timeout,
-          to: ButtonStatus.Success,
-        },
-        {
-          event: 'mh:download:is-failed',
-          from: ButtonStatus.Timeout,
-          to: ButtonStatus.Error,
-        },
-      ] as const
-    ).map(row => ({
-      ...row,
-      fromName: row.from ?? 'idle',
-      toName: row.to ?? 'idle',
-    }))
+      Object.keys(nextStates) as (keyof MediaHarvest.ContentScriptEventMap)[]
+    ).flatMap(event =>
+      states.map((from, i) => ({
+        event,
+        from,
+        to: nextStates[event][i],
+        fromName: from ?? 'idle',
+        toName: nextStates[event][i] ?? 'idle',
+      }))
+    )
   )('$event moves $fromName to $toName', ({ event, from, to }) => {
     const tweetId = `${event}:${from ?? 'idle'}`
     const button = from ? makeButton(from) : makeButton()
@@ -344,6 +314,33 @@ describe('makeButtonListener / buttonClickHandler', () => {
   it('allows a retry after a timeout', () => {
     mockGetTweetInfo.mockReturnValue(toSuccessResult(generateTweetInfo()))
     const button = makeButton(ButtonStatus.Timeout)
+    makeButtonListener(button)
+
+    clickButton(button)
+
+    expect([...button.classList]).toEqual([
+      'harvester',
+      ButtonStatus.Downloading,
+    ])
+    expect(mockPostMessage).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not time out an accepted download', () => {
+    jest.useFakeTimers()
+    mockGetTweetInfo.mockReturnValue(toSuccessResult(generateTweetInfo()))
+    const button = makeButton()
+    makeButtonListener(button)
+
+    clickButton(button)
+    button.classList.replace(ButtonStatus.Downloading, ButtonStatus.Accepted)
+    jest.advanceTimersByTime(30_000)
+
+    expect([...button.classList]).toEqual(['harvester', ButtonStatus.Accepted])
+  })
+
+  it('allows a retry of an accepted download', () => {
+    mockGetTweetInfo.mockReturnValue(toSuccessResult(generateTweetInfo()))
+    const button = makeButton(ButtonStatus.Accepted)
     makeButtonListener(button)
 
     clickButton(button)
