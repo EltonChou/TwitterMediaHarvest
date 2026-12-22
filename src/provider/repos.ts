@@ -18,7 +18,11 @@ import { WarningSettingsRepo } from '#infra/repositories/warningSettings'
 import { XTokenRepo } from '#infra/repositories/xToken'
 import { downloadIDB } from '#libs/idb/download/db'
 import { awsClient } from './client'
-import { localWebExtStorage, syncWebExtStorage } from './proxy'
+import {
+  localWebExtStorage,
+  sessionWebExtStorage,
+  syncWebExtStorage,
+} from './proxy'
 
 export const downloadRepo = new BrowserDownloadRepository()
 export const xTokenRepo = new XTokenRepo()
@@ -43,7 +47,7 @@ export const usageStatisticsRepo = new WebExtUsageStatisticsRepository(
 export const downloadHistoryRepo = new IDBDownloadHistoryRepository(downloadIDB)
 export const downloadRecordRepo = new IDBDownloadRecordRepository(downloadIDB)
 export const tweetDownloadAttemptRepo = new TweetDownloadAttemptRepository(
-  localWebExtStorage
+  sessionWebExtStorage
 )
 export const portableDownloadRepo = new IDBPortableDownloadHistoryRepository(
   downloadIDB

@@ -3,13 +3,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
+import { DownloadItemState as DownloadState } from '#domain/repositories/download'
 import type { Downloads } from 'webextension-polyfill'
-
-const enum DownloadState {
-  InProgress = 'in_progress',
-  Interrupted = 'interrupted',
-  Complete = 'complete',
-}
 
 export const isDownloadInterrupted = (
   stateDelta: Downloads.StringDelta

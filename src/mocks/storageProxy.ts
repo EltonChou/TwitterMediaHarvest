@@ -1,10 +1,13 @@
 import type { IStorageProxy } from '#libs/storageProxy'
 import type { SchemaKey } from '#libs/storageProxy'
 import type { LocalStorageSchema } from '#libs/webExtStorage/local/schema'
+import type { SessionStorageSchema } from '#libs/webExtStorage/session/schema'
 import type { SyncStorageSchema } from '#libs/webExtStorage/sync/schema'
 
 export class InMemoryStorageProxy<
-  T extends Partial<LocalStorageSchema | SyncStorageSchema>,
+  T extends Partial<
+    LocalStorageSchema | SessionStorageSchema | SyncStorageSchema
+  >,
 > implements IStorageProxy<T> {
   constructor(protected storage: Record<string, unknown> = {}) {}
 

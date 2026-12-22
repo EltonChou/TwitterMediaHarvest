@@ -13,10 +13,15 @@ type Collection =
   TweetDownloadAttemptCollection['tweetDownloadAttemptCollection']
 
 /**
- * Kept in extension storage, so attempts survive a service worker restart
- * while long downloads run.
+ * Meant for `storage.session`: attempts survive a service worker restart while
+ * long downloads run, and are cleared with the browser session, like the
+ * downloads they track.
  */
 export class TweetDownloadAttemptRepository implements ITweetDownloadAttemptRepository {
+  /** Changes run one at a time: each reads the whole collection, then writes it back. */
+  // ponytail: per-instance queue; fine while only the service worker writes this key
+  #queue: Promise<unknown> = Promise.resolve()
+
   constructor(
     readonly storageProxy: IStorageProxy<TweetDownloadAttemptCollection>
   ) {}
@@ -41,15 +46,24 @@ export class TweetDownloadAttemptRepository implements ITweetDownloadAttemptRepo
       tweetInfo: props.tweetInfo.mapBy(info => ({ ...info })),
       downloadIds: [...props.downloadIds],
     }))
-    await this.setCollection({
-      ...(await this.getCollection()),
+    await this.updateCollection(collection => ({
+      ...collection,
       [item.tweetInfo.tweetId]: item,
-    })
+    }))
   }
 
   async removeByTweetId(tweetId: string): Promise<void> {
-    const { [tweetId]: _removed, ...rest } = await this.getCollection()
-    await this.setCollection(rest)
+    await this.updateCollection(({ [tweetId]: _removed, ...rest }) => rest)
+  }
+
+  private updateCollection(
+    update: (collection: Collection) => Collection
+  ): Promise<void> {
+    const run = this.#queue.then(async () =>
+      this.setCollection(update(await this.getCollection()))
+    )
+    this.#queue = run.catch(() => undefined)
+    return run
   }
 
   private async getCollection(): Promise<Collection> {

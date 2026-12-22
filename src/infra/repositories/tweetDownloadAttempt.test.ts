@@ -67,6 +67,39 @@ describe('TweetDownloadAttemptRepository', () => {
     expect(await repo.findByDownloadId(2)).toBeDefined()
   })
 
+  it.each([
+    {
+      name: 'two saves',
+      run: (repo: TweetDownloadAttemptRepository) =>
+        Promise.all([
+          repo.save(makeAttempt('a', [1])),
+          repo.save(makeAttempt('b', [2])),
+        ]),
+      expected: { 1: true, 2: true },
+    },
+    {
+      name: 'a save and a removal',
+      run: async (repo: TweetDownloadAttemptRepository) => {
+        await repo.save(makeAttempt('a', [1]))
+        await Promise.all([
+          repo.save(makeAttempt('b', [2])),
+          repo.removeByTweetId('a'),
+        ])
+      },
+      expected: { 1: false, 2: true },
+    },
+  ])(
+    'keeps every change of $name at the same time',
+    async ({ run, expected }) => {
+      await run(repo)
+
+      for (const [downloadId, isKept] of Object.entries(expected))
+        expect(Boolean(await repo.findByDownloadId(Number(downloadId)))).toBe(
+          isKept
+        )
+    }
+  )
+
   it('removes only the given tweet', async () => {
     await repo.save(makeAttempt('a', [1]))
     await repo.save(makeAttempt('b', [2]))
