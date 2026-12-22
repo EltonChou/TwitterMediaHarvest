@@ -12,15 +12,17 @@ import { tweetToDownloadHistory } from '#domain/factories/tweetToDownloadHistory
 import { tweetToAvailableTweetMediaFiles } from '#domain/factories/tweetToTweetMediaFiles'
 import { ICache } from '#domain/repositories/cache'
 import type { IDownloadHistoryRepository } from '#domain/repositories/downloadHistory'
+import type { IDownloadRecordRepository } from '#domain/repositories/downloadRecord'
 import type {
   ISettingsRepository,
   ISettingsVORepository,
 } from '#domain/repositories/settings'
 import type { AsyncUseCase } from '#domain/useCases/base'
-import type {
-  DownloadMediaFileCommand,
-  DownloadMediaFileUseCase,
-  DownloadMediaFileUseCaseBuilder,
+import {
+  type DownloadMediaFileCommand,
+  type DownloadMediaFileUseCase,
+  type DownloadMediaFileUseCaseBuilder,
+  recordDownloadConfig,
 } from '#domain/useCases/downloadMediaFile'
 import type { FetchTweetSolution } from '#domain/useCases/fetchTweetSolution'
 import {
@@ -52,6 +54,7 @@ export type DownloaderBuilderMap = {
 
 export type InfraProvider = {
   downloadHistoryRepo: IDownloadHistoryRepository
+  downloadRecordRepo: IDownloadRecordRepository
   filenameSettingRepo: ISettingsVORepository<FilenameSetting>
   downloadSettingsRepo: ISettingsRepository<DownloadSettings>
   featureSettingsRepo: ISettingsRepository<FeatureSettings>
@@ -122,7 +125,7 @@ export class DownloadTweetMedia implements AsyncUseCase<
     await this.saveDownloadHistory(tweetToDownloadHistory(tweet))
 
     const downloader = await this.buildDownloader(tweetInfo)
-    const downloadCommands = await this.createDownloadCommands(tweet)
+    const downloadCommands = await this.createDownloadCommands(tweet, tweetInfo)
 
     await Promise.allSettled(
       downloadCommands.map(command => downloader.process(command))
@@ -144,7 +147,7 @@ export class DownloadTweetMedia implements AsyncUseCase<
     return downloader.isOk
   }
 
-  private async createDownloadCommands(tweet: Tweet) {
+  private async createDownloadCommands(tweet: Tweet, tweetInfo: TweetInfo) {
     const filenameSetting = await this.infra.filenameSettingRepo.get()
     const { includeVideoThumbnail } = await this.infra.featureSettingsRepo.get()
     const thumbnaildShouldBeIncluded = (mediaFile: TweetMediaFile) =>
@@ -153,7 +156,15 @@ export class DownloadTweetMedia implements AsyncUseCase<
     return tweetToAvailableTweetMediaFiles(tweet)
       .filter(thumbnaildShouldBeIncluded)
       .map(tweetMediaFileToDownloadTargetWithFilenameSettting(filenameSetting))
-      .map(downloadTargetToDownloadCommand)
+      .map(
+        (target): DownloadMediaFileCommand => ({
+          target,
+          recordConfig: recordDownloadConfig(
+            this.infra.downloadRecordRepo,
+            tweetInfo
+          ),
+        })
+      )
   }
 
   private async failDownload(
@@ -225,10 +236,6 @@ const tweetMediaFileToDownloadTargetWithFilenameSettting =
       url: mediaFile.mapBy(props => props.source),
       filename: filenameSetting.makeFilename(mediaFile),
     })
-
-const downloadTargetToDownloadCommand = (
-  target: DownloadTarget
-): DownloadMediaFileCommand => ({ target })
 
 /**
  * Ensures that the error cause has a numeric code property.

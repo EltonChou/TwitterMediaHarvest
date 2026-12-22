@@ -10,6 +10,7 @@ import {
   checkCompletedDownload,
   cleanDownloadRecord as cleanDownloadRecordHandler,
   cleanDownloadRecordOnReason,
+  flushDownloadRecord,
   ignoreFilenameOverwritten,
   increaseUsageStatistics,
   initClient,
@@ -20,7 +21,6 @@ import {
   openFailedTweetInNewTab,
   openTweetOfFailedDownloadInNewTab,
   publishDownloadFailed,
-  recordDispatchedDownloadConfiguration,
   retryFailedDownload,
   setMonitorUser,
   settleTweetDownloadAttempt,
@@ -91,7 +91,7 @@ const initEventPublisher = (eventPublisher?: DomainEventPublisher) => {
     ])
     .register('download:status:dispatched:aria2', increaseUsageStats)
     .register('download:status:dispatched:browser', [
-      recordDispatchedDownloadConfiguration(downloadRecordRepo),
+      flushDownloadRecord(downloadRecordRepo),
     ])
     .register('download:status:dispatched:tweet', [
       trackTweetDownloadAttempt(

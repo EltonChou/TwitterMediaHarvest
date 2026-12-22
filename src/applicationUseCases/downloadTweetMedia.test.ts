@@ -17,6 +17,7 @@ import PatternToken from '#enums/patternToken'
 import { MockTweetResponseCache } from '#mocks/caches/tweetResponseCache'
 import { MockEventPublisher } from '#mocks/eventPublisher'
 import { MockDownloadHistoryRepository } from '#mocks/repositories/downloadHistory'
+import { MockDownloadRecordRepo } from '#mocks/repositories/downloadRecord'
 import { MockDownloadSettingsRepository } from '#mocks/repositories/downloadSettings'
 import { MockFeatureSettingsRepository } from '#mocks/repositories/fetureSettings'
 import { MockFilenameSettingRepository } from '#mocks/repositories/filenameSetting'
@@ -31,6 +32,7 @@ import type { DownloaderBuilderMap } from './downloadTweetMedia'
 
 describe('DownloadTweetMedia', () => {
   const mockDownloadHistoryRepo = new MockDownloadHistoryRepository()
+  const mockDownloadRecordRepo = new MockDownloadRecordRepo()
   const mockFilenameSettingRepo = new MockFilenameSettingRepository()
   const mockDownloadSettingsRepo = new MockDownloadSettingsRepository()
   const mockFeatureSettingsRepo = new MockFeatureSettingsRepository()
@@ -45,6 +47,7 @@ describe('DownloadTweetMedia', () => {
 
   const downloadTweetMedia = new DownloadTweetMedia({
     downloadHistoryRepo: mockDownloadHistoryRepo,
+    downloadRecordRepo: mockDownloadRecordRepo,
     filenameSettingRepo: mockFilenameSettingRepo,
     downloadSettingsRepo: mockDownloadSettingsRepo,
     featureSettingsRepo: mockFeatureSettingsRepo,
@@ -161,6 +164,42 @@ describe('DownloadTweetMedia', () => {
         if (expected) expect(attempts[0].tweetInfo).toBe(mockTweetInfo)
       }
     )
+
+    it('lets the downloader record each config under the tweet', async () => {
+      jest
+        .spyOn(mockTweetResponseCache, 'get')
+        .mockResolvedValueOnce(toSuccessResult(generateTweet()))
+      jest.spyOn(mockDownloadHistoryRepo, 'save').mockResolvedValueOnce()
+      jest
+        .spyOn(mockDownloadSettingsRepo, 'get')
+        .mockResolvedValueOnce(generateDownloadSettings())
+      const recordSave = jest
+        .spyOn(mockDownloadRecordRepo, 'save')
+        .mockResolvedValue(undefined)
+      const config = generateDownloadConfig()
+      jest
+        .spyOn(mockDownloadMediaFile, 'process')
+        .mockImplementation(async ({ recordConfig }) => {
+          await recordConfig?.(42, config)
+        })
+      jest.spyOn(mockEventPublisher, 'publishAll')
+
+      await downloadTweetMedia.process({ tweetInfo: mockTweetInfo })
+
+      expect(recordSave).toHaveBeenCalled()
+      expect(
+        recordSave.mock.calls.map(([record]) =>
+          record.mapBy(props => [
+            props.downloadId,
+            props.tweetInfo,
+            props.downloadConfig,
+          ])
+        )
+      ).toSatisfyAll(
+        ([id, tweetInfo, downloadConfig]) =>
+          id === 42 && tweetInfo === mockTweetInfo && downloadConfig === config
+      )
+    })
 
     it('should successfully download tweet using aria2 downloader', async () => {
       // Arrange

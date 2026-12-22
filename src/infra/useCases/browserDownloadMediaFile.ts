@@ -78,6 +78,8 @@ export class BrowserDownloadMediaFile implements DownloadMediaFileUseCase {
         tweetInfo: this.targetTweet,
       })
     )
+
+    await command.recordConfig?.(downloadId, config)
   }
 }
 

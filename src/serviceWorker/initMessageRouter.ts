@@ -10,6 +10,7 @@ import { WebExtAction } from '#libs/webExtMessage'
 import { MessagePortName } from '#libs/webExtMessage/port'
 import {
   downloadHistoryRepo,
+  downloadRecordRepo,
   downloadSettingsRepo,
   featureSettingsRepo,
   filenameSettingsRepo,
@@ -34,6 +35,7 @@ export const initMessageRouter = (router: MessageRouter): MessageRouter =>
       downloadMessageHandler({
         eventPublisher,
         downloadHistoryRepo,
+        downloadRecordRepo,
         downloadSettingsRepo,
         filenameSettingRepo: filenameSettingsRepo,
         featureSettingsRepo,

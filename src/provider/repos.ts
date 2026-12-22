@@ -8,6 +8,7 @@ import { IDBDownloadRecordRepository } from '#infra/repositories/IDBDownloadReco
 import { IDBPortableDownloadHistoryRepository } from '#infra/repositories/IDBPortableDownloadHistory'
 import { AWSClientRepository } from '#infra/repositories/awsClient'
 import { BrowserDownloadRepository } from '#infra/repositories/browserDownload'
+import { BufferedDownloadRecordRepository } from '#infra/repositories/bufferedDownloadRecord'
 import { DownloadSettingsRepository } from '#infra/repositories/downloadSettings'
 import { FeatureSettingsRepository } from '#infra/repositories/featureSettings'
 import { V4FilenameSettingsRepository } from '#infra/repositories/filenameSettings'
@@ -45,7 +46,9 @@ export const usageStatisticsRepo = new WebExtUsageStatisticsRepository(
 )
 
 export const downloadHistoryRepo = new IDBDownloadHistoryRepository(downloadIDB)
-export const downloadRecordRepo = new IDBDownloadRecordRepository(downloadIDB)
+export const downloadRecordRepo = new BufferedDownloadRecordRepository(
+  new IDBDownloadRecordRepository(downloadIDB)
+)
 export const tweetDownloadAttemptRepo = new TweetDownloadAttemptRepository(
   sessionWebExtStorage
 )

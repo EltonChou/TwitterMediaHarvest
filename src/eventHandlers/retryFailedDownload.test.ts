@@ -39,3 +39,40 @@ test('hanlder to retry failed download', async () => {
   expect(mockDownload).toHaveBeenCalled()
   mockDownload.mockClear()
 })
+
+test('retried download records its config under the original tweet', async () => {
+  const downloadSettingsRepo = new MockDownloadSettingsRepository()
+  const downloadRecordRepo = new MockDownloadRecordRepo()
+  const downloadMediaFile = new MockDownloadMediaFile()
+  const failedRecord = generateDownloadRecord()
+
+  jest.spyOn(downloadSettingsRepo, 'get').mockResolvedValueOnce({
+    askWhereToSave: false,
+    enableAria2: false,
+    aggressiveMode: false,
+  })
+  jest
+    .spyOn(downloadRecordRepo, 'getById')
+    .mockResolvedValueOnce(toSuccessResult(failedRecord))
+  const recordSave = jest
+    .spyOn(downloadRecordRepo, 'save')
+    .mockResolvedValueOnce(undefined)
+  const { tweetInfo, downloadConfig } = failedRecord.mapBy(props => props)
+  jest
+    .spyOn(downloadMediaFile, 'process')
+    .mockImplementation(async ({ recordConfig }) => {
+      await recordConfig?.(99, downloadConfig)
+    })
+
+  await retryFailedDownload(
+    downloadSettingsRepo,
+    downloadRecordRepo,
+    () => downloadMediaFile
+  )(new DownloadFailedNotificationRetryButtonClicked(1), getEventPublisher())
+
+  const [[record]] = recordSave.mock.calls
+  expect(record.mapBy(props => [props.downloadId, props.tweetInfo])).toEqual([
+    99,
+    tweetInfo,
+  ])
+})

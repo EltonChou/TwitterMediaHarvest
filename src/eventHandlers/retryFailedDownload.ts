@@ -6,7 +6,10 @@
 import type { DomainEventHandler } from '#domain/eventPublisher'
 import type { IDownloadRecordRepository } from '#domain/repositories/downloadRecord'
 import type { ISettingsRepository } from '#domain/repositories/settings'
-import type { DownloadMediaFileUseCaseBuilder } from '#domain/useCases/downloadMediaFile'
+import {
+  type DownloadMediaFileUseCaseBuilder,
+  recordDownloadConfig,
+} from '#domain/useCases/downloadMediaFile'
 import type { DownloadSettings } from '#schema'
 import { propsExtractor } from '#utils/valueObject'
 
@@ -29,6 +32,9 @@ export const retryFailedDownload =
       shouldPrompt: downloadSettings.askWhereToSave,
       targetTweet: tweetInfo,
     })
-    await downloader.process({ target: downloadConfig })
+    await downloader.process({
+      target: downloadConfig,
+      recordConfig: recordDownloadConfig(recordRepo, tweetInfo),
+    })
     if (publisher) await publisher.publishAll(...downloader.events)
   }
