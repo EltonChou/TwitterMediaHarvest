@@ -12,6 +12,7 @@ import { DownloadSettingsRepository } from '#infra/repositories/downloadSettings
 import { FeatureSettingsRepository } from '#infra/repositories/featureSettings'
 import { V4FilenameSettingsRepository } from '#infra/repositories/filenameSettings'
 import { SolutionQuotaRepository } from '#infra/repositories/solutionQuota'
+import { TweetDownloadAttemptRepository } from '#infra/repositories/tweetDownloadAttempt'
 import { WebExtUsageStatisticsRepository } from '#infra/repositories/usageStatistics'
 import { WarningSettingsRepo } from '#infra/repositories/warningSettings'
 import { XTokenRepo } from '#infra/repositories/xToken'
@@ -41,6 +42,9 @@ export const usageStatisticsRepo = new WebExtUsageStatisticsRepository(
 
 export const downloadHistoryRepo = new IDBDownloadHistoryRepository(downloadIDB)
 export const downloadRecordRepo = new IDBDownloadRecordRepository(downloadIDB)
+export const tweetDownloadAttemptRepo = new TweetDownloadAttemptRepository(
+  localWebExtStorage
+)
 export const portableDownloadRepo = new IDBPortableDownloadHistoryRepository(
   downloadIDB
 )

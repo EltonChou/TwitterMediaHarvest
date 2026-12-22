@@ -1,4 +1,6 @@
+import BrowserDownloadDispatched from '#domain/events/BrowserDownloadDispatched'
 import TweetApiFailed from '#domain/events/TweetApiFailed'
+import TweetDownloadDispatched from '#domain/events/TweetDownloadDispatched'
 import TweetParsingFailed from '#domain/events/TweetParsingFailed'
 import {
   InsufficientQuota,
@@ -21,6 +23,7 @@ import { MockFilenameSettingRepository } from '#mocks/repositories/filenameSetti
 import { MockDownloadMediaFile } from '#mocks/useCases/downloadMediaFile'
 import { MockFetchTweetSolution } from '#mocks/useCases/fetchTweetSolution'
 import { toErrorResult, toSuccessResult } from '#utils/result'
+import { generateDownloadConfig } from '#utils/test/downloadConfig'
 import { generateDownloadSettings } from '#utils/test/downloadSettings'
 import { generateTweet } from '#utils/test/tweet'
 import { DownloadTweetMedia } from './downloadTweetMedia'
@@ -120,6 +123,44 @@ describe('DownloadTweetMedia', () => {
       browserDownloaderBuilder.mockRestore()
       browserDownloaderBuilder.mockReset()
     })
+
+    it.each([
+      { name: 'all dispatched', isOk: true, ids: [1, 2], expected: [1, 2] },
+      { name: 'a dispatch failed', isOk: false, ids: [1], expected: undefined },
+      { name: 'no browser download', isOk: true, ids: [], expected: undefined },
+    ])(
+      'publishes the tweet download attempt when $name',
+      async ({ isOk, ids, expected }) => {
+        jest
+          .spyOn(mockNativeFetchTweetSolution, 'process')
+          .mockResolvedValueOnce(toSuccessResult(mockTweet))
+        jest.spyOn(mockDownloadHistoryRepo, 'save').mockResolvedValueOnce()
+        const downloader = new MockDownloadMediaFile()
+        downloader.isOk = isOk
+        downloader.events = ids.map(
+          id =>
+            new BrowserDownloadDispatched({
+              id,
+              tweetInfo: mockTweetInfo,
+              config: generateDownloadConfig(),
+            })
+        )
+        jest
+          .spyOn(mockDownloaderBuilder, 'browser')
+          .mockReturnValueOnce(downloader)
+        const publishAll = jest.spyOn(mockEventPublisher, 'publishAll')
+
+        await downloadTweetMedia.process({ tweetInfo: mockTweetInfo })
+
+        const attempts = publishAll.mock.calls
+          .flat()
+          .filter(e => e instanceof TweetDownloadDispatched)
+        expect(attempts.map(e => e.downloadIds)).toEqual(
+          expected ? [expected] : []
+        )
+        if (expected) expect(attempts[0].tweetInfo).toBe(mockTweetInfo)
+      }
+    )
 
     it('should successfully download tweet using aria2 downloader', async () => {
       // Arrange

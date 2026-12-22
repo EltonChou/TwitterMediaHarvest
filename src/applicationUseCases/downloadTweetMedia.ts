@@ -6,6 +6,7 @@
 import type { DownloadHistory } from '#domain/entities/downloadHistory'
 import type { DomainEventPublisher } from '#domain/eventPublisher'
 import TweetApiFailed from '#domain/events/TweetApiFailed'
+import TweetDownloadDispatched from '#domain/events/TweetDownloadDispatched'
 import TweetParsingFailed from '#domain/events/TweetParsingFailed'
 import { tweetToDownloadHistory } from '#domain/factories/tweetToDownloadHistory'
 import { tweetToAvailableTweetMediaFiles } from '#domain/factories/tweetToTweetMediaFiles'
@@ -18,6 +19,7 @@ import type {
 import type { AsyncUseCase } from '#domain/useCases/base'
 import type {
   DownloadMediaFileCommand,
+  DownloadMediaFileUseCase,
   DownloadMediaFileUseCaseBuilder,
 } from '#domain/useCases/downloadMediaFile'
 import type { FetchTweetSolution } from '#domain/useCases/fetchTweetSolution'
@@ -126,7 +128,10 @@ export class DownloadTweetMedia implements AsyncUseCase<
       downloadCommands.map(command => downloader.process(command))
     )
 
-    await this.infra.eventPublisher.publishAll(...downloader.events)
+    await this.infra.eventPublisher.publishAll(
+      ...downloader.events,
+      ...toTweetDownloadDispatched(tweetInfo, downloader)
+    )
     if (__METRICS__)
       if (downloader.isOk) {
         metrics.count('usecase.downloadTweetMedia.success', 1)
@@ -247,4 +252,26 @@ const ensureErrorHasCode = (cause: unknown): number | undefined => {
   }
 
   return undefined
+}
+
+const isBrowserDownloadDispatched = (
+  event: IDomainEvent
+): event is BrowserDownloadDispatchedEvent =>
+  event.name === 'download:status:dispatched:browser'
+
+/**
+ * One event with every browser download of the tweet, so its completion can be
+ * tracked as a whole. Skipped when a dispatch failed (the tweet cannot fully
+ * succeed) or nothing went to the browser (aria2 reports no completion).
+ */
+const toTweetDownloadDispatched = (
+  tweetInfo: TweetInfo,
+  downloader: DownloadMediaFileUseCase
+): IDomainEvent[] => {
+  const downloadIds = downloader.events
+    .filter(isBrowserDownloadDispatched)
+    .map(event => event.downloadId)
+  return downloader.isOk && downloadIds.length > 0
+    ? [new TweetDownloadDispatched(tweetInfo, downloadIds)]
+    : []
 }

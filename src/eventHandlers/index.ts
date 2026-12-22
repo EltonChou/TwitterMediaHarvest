@@ -6,6 +6,10 @@
 
 export { broadcastBrowserDownloadDispatchFailed } from './broadcastBrowserDownloadDispatchFailed'
 export { broadcastDownloadFailed } from './broadcastDownloadFailed'
+export {
+  settleTweetDownloadAttempt,
+  trackTweetDownloadAttempt,
+} from './settleTweetDownloadAttempt'
 export { checkCompletedDownload } from './checkCompletedDownload'
 export { cleanDownloadRecord } from './cleanDownloadRecord'
 export { cleanDownloadRecordOnReason } from './cleanDownloadRecordOnReason'

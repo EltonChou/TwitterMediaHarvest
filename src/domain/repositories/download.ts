@@ -8,8 +8,15 @@ export type DownloadQuery = {
   limit?: number
 }
 
+export const enum DownloadItemState {
+  InProgress = 'in_progress',
+  Interrupted = 'interrupted',
+  Complete = 'complete',
+}
+
 export type DownloadItem = {
   id: number
+  state?: `${DownloadItemState}`
   filename: string
   fileSize: number
   url: string

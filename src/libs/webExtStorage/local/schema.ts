@@ -9,6 +9,7 @@ import type {
   FeatureSettings,
   SentryExceptionRecord,
   SolutionQuotaCollection,
+  TweetDownloadAttemptCollection,
   V4Statistics,
   WarningSettings,
   XTransactionIdCollection,
@@ -23,4 +24,5 @@ export interface LocalStorageSchema
     SentryExceptionRecord,
     WarningSettings,
     SolutionQuotaCollection,
-    XTransactionIdCollection {}
+    XTransactionIdCollection,
+    TweetDownloadAttemptCollection {}

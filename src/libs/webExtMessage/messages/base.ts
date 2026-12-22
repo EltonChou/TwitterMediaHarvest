@@ -8,6 +8,8 @@ export const enum WebExtAction {
   CheckDownloadHistory = 'check-download-history',
   CaptureResponse = 'capture-response',
   RequestTransactionId = 'request-tx-id',
+  /** Broadcast only: every browser download of a tweet finished. */
+  TweetDownloadSucceeded = 'tweet-download-succeeded',
 }
 
 export type WebExtMessageObject<

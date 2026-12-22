@@ -12,5 +12,6 @@ export const generateDownloadItem = (
     byExtensionId:
       item?.byExtensionId ?? faker.string.alphanumeric({ length: 32 }),
     filename: item?.filename ?? faker.system.filePath(),
+    state: item?.state,
   }
 }

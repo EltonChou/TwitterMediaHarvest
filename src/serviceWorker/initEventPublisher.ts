@@ -23,8 +23,10 @@ import {
   recordDispatchedDownloadConfiguration,
   retryFailedDownload,
   setMonitorUser,
+  settleTweetDownloadAttempt,
   showClientInfoInConsole,
   showUpdateMessageInConsole,
+  trackTweetDownloadAttempt,
   updateSolutionQuota,
   warnInsufficientNativeSolutionQuota,
 } from '#eventHandlers'
@@ -40,6 +42,7 @@ import {
   downloadSettingsRepo,
   nativeFetchTweetSolution,
   solutionQuotaRepo,
+  tweetDownloadAttemptRepo,
   usageStatisticsRepo,
   warningSettingsRepo,
 } from '#provider'
@@ -61,6 +64,11 @@ const initEventPublisher = (eventPublisher?: DomainEventPublisher) => {
   }
 
   const cleanDownloadRecord = cleanDownloadRecordHandler(downloadRecordRepo)
+  const settleAttempt = settleTweetDownloadAttempt(
+    tweetDownloadAttemptRepo,
+    downloadRepo,
+    broadcastToContentScripts
+  )
   const increaseUsageStats = increaseUsageStatistics(
     usageStatisticsRepo,
     downloadRepo
@@ -85,10 +93,18 @@ const initEventPublisher = (eventPublisher?: DomainEventPublisher) => {
     .register('download:status:dispatched:browser', [
       recordDispatchedDownloadConfiguration(downloadRecordRepo),
     ])
+    .register('download:status:dispatched:tweet', [
+      trackTweetDownloadAttempt(
+        tweetDownloadAttemptRepo,
+        downloadRepo,
+        broadcastToContentScripts
+      ),
+    ])
     .register('download:status:completed', [
       checkCompletedDownload(downloadRepo, downloadRecordRepo),
       increaseUsageStats,
       cleanDownloadRecord,
+      settleAttempt,
     ])
     .register('download:status:interrupted', [
       publishDownloadFailed(downloadRecordRepo, {
@@ -98,6 +114,7 @@ const initEventPublisher = (eventPublisher?: DomainEventPublisher) => {
         downloadRecordRepo,
         INTERRUPT_REASONS_TO_IGNORE
       ),
+      settleAttempt,
     ])
     .register('download:status:failed', [
       notifyDownloadFailed(notifier),

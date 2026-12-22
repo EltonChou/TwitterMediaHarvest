@@ -83,3 +83,14 @@ type XTransactionIdItem = {
 type XTransactionIdCollection = {
   xTransactionIdCollection: { [endpoint: string]: XTransactionIdItem[] }
 }
+
+type TweetDownloadAttemptItem = {
+  tweetInfo: { tweetId: string; screenName: string }
+  downloadIds: number[]
+}
+
+type TweetDownloadAttemptCollection = {
+  tweetDownloadAttemptCollection: {
+    [tweetId: string]: TweetDownloadAttemptItem
+  }
+}

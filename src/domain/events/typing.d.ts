@@ -23,6 +23,7 @@ interface DomainEventMap {
   'download:status:dispatched:browser': BrowserDownloadDispatchedEvent
   'download:status:dispatch-failed:browser': BrowserDownloadDispatchFailedEvent
   'download:status:dispatched:aria2': IDomainEvent
+  'download:status:dispatched:tweet': TweetDownloadDispatchedEvent
   'filename:overwritten': FilenameOverwrittenEvent
   'notification:downloadFailed:self:clicked': DownloadFailedNotificationEvent
   'notification:downloadFailed:self:closed': DownloadFailedNotificationEvent
@@ -61,6 +62,12 @@ interface BrowserDownloadDispatchedEvent extends IDomainEvent {
   readonly downloadId: number
   readonly tweetInfo: import('#domain/valueObjects/tweetInfo').TweetInfo
   readonly downloadConfig: import('#domain/valueObjects/downloadConfig').DownloadConfig
+}
+
+/** Every browser download of a tweet was dispatched. */
+interface TweetDownloadDispatchedEvent extends IDomainEvent {
+  readonly tweetInfo: import('#domain/valueObjects/tweetInfo').TweetInfo
+  readonly downloadIds: readonly number[]
 }
 
 interface BrowserDownloadDispatchFailedEvent extends TweetInfoEvent {
