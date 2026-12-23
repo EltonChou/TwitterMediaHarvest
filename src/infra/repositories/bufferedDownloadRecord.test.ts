@@ -72,3 +72,65 @@ it.each([
     expect((await repo.getById(id)).value).toBeUndefined()
   }
 )
+
+describe('write ordering', () => {
+  const deferred = () => {
+    let resolve!: (value: UnsafeTask) => void
+    const promise = new Promise<UnsafeTask>(r => (resolve = r))
+    return { promise, resolve }
+  }
+
+  const setupHeldSave = () => {
+    const context = setup()
+    const pendingSave = deferred()
+    const calls: string[] = []
+    context.save.mockImplementationOnce(async () => {
+      calls.push('save:start')
+      const result = await pendingSave.promise
+      calls.push('save:end')
+      return result
+    })
+    context.removeById.mockImplementation(async () => {
+      calls.push('remove')
+    })
+    return { ...context, pendingSave, calls }
+  }
+
+  it('deletes from storage only after a pending flush is saved', async () => {
+    const { repo, record, id, pendingSave, calls } = setupHeldSave()
+    await repo.save(record)
+
+    const flushed = repo.flush(id)
+    const removed = repo.removeById(id)
+    await Promise.resolve()
+    expect(calls).toEqual(['save:start'])
+
+    pendingSave.resolve(undefined)
+    await Promise.all([flushed, removed])
+
+    expect(calls).toEqual(['save:start', 'save:end', 'remove'])
+    expect((await repo.getById(id)).value).toBeUndefined()
+  })
+
+  it('still serves the record from memory while its flush is saving', async () => {
+    const { repo, record, id, pendingSave } = setupHeldSave()
+    await repo.save(record)
+
+    const flushed = repo.flush(id)
+
+    expect((await repo.getById(id)).value).toBe(record)
+    pendingSave.resolve(undefined)
+    await flushed
+  })
+
+  it('keeps writing after a save fails', async () => {
+    const { repo, save, removeById, record, id } = setup()
+    save.mockRejectedValueOnce(new Error('idb'))
+    await repo.save(record)
+
+    await expect(repo.flush(id)).rejects.toThrow('idb')
+    await repo.removeById(id)
+
+    expect(removeById).toHaveBeenCalledWith(id)
+  })
+})
