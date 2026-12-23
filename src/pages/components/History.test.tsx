@@ -89,7 +89,10 @@ describe('unit test for HistoryTable components', () => {
         'href',
         'https://x.com/i/web/status/tweet-id'
       )
-      expect(runtime.connect).toHaveBeenCalledTimes(1)
+      // Not the content-script port: pages must not receive tx-id requests.
+      expect(runtime.connect).toHaveBeenCalledExactlyOnceWith({
+        name: 'extension-page',
+      })
 
       unmount()
     })

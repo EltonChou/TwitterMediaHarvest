@@ -7,7 +7,7 @@ import { TimeHelper } from '#helpers/time'
 import { contentScriptBus } from '#libs/contentScriptBus'
 import {
   CheckDownloadHistoryMessage,
-  DownloadTweetMediaMessage,
+  DownloadMediaMessage,
   MessagePortName,
   getPortManager,
 } from '#libs/webExtMessage'
@@ -122,6 +122,9 @@ export const { registerButton, getButtons, getButtonRegistry } = (() => {
 
 const DOWNLOAD_TIMEOUT = TimeHelper.second(30)
 
+/** Every button of a tweet checks its history as it renders; check once. */
+const CHECK_HISTORY_DEDUPE_MS = 300
+
 /** One timer per button, so an earlier click cannot time out a later download. */
 const downloadTimers = new WeakMap<
   ButtonElement,
@@ -159,7 +162,7 @@ const buttonClickHandler = (e: MouseEvent) => {
   startDownloadTimer(button)
   const postMsgError = getPortManager().postMessage(
     MessagePortName.ContentScript,
-    new DownloadTweetMediaMessage(tweetInfo.mapBy(props => props))
+    DownloadMediaMessage.make(tweetInfo.mapBy(props => props))
   )
   if (postMsgError) setButtonError(button)
 }
@@ -210,7 +213,8 @@ export const checkButtonStatus = <T extends ButtonElement>(button: T): T => {
   registerButton(tweetInfo.tweetId, button)
   getPortManager().postMessage(
     MessagePortName.ContentScript,
-    new CheckDownloadHistoryMessage({ tweetId: tweetInfo.tweetId })
+    CheckDownloadHistoryMessage.make({ tweetId: tweetInfo.tweetId }),
+    { dedupeMs: CHECK_HISTORY_DEDUPE_MS }
   )
 
   return button

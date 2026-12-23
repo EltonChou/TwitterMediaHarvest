@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import BrowserDownloadDispatchFailed from '#domain/events/BrowserDownloadDispatchFailed'
 import { TweetInfo } from '#domain/valueObjects/tweetInfo'
-import { WebExtAction } from '#libs/webExtMessage'
+import { TweetDownloadFailedMessage } from '#libs/webExtMessage'
 import { MockEventPublisher } from '#mocks/eventPublisher'
 import { broadcastBrowserDownloadDispatchFailed } from './broadcastBrowserDownloadDispatchFailed'
 
@@ -16,19 +16,18 @@ describe('unit test for broadcast browser download dispatch failed handler', () 
       tweetInfo: new TweetInfo({ screenName: 'name', tweetId: 'tweetId' }),
     })
 
-  it('broadcasts a download failed response built from the event', async () => {
+  it('broadcasts a tweet download failed message built from the event', async () => {
     const broadcast = jest.fn()
 
     const handle = broadcastBrowserDownloadDispatchFailed(broadcast)
     await handle(makeEvent(), publisher)
 
-    expect(broadcast).toHaveBeenCalledWith({
-      isResponse: true,
-      action: WebExtAction.DownloadMedia,
-      status: 'error',
-      reason: 'Failed to download',
-      tweetId: 'tweetId',
-    })
+    expect(broadcast).toHaveBeenCalledWith(
+      TweetDownloadFailedMessage.make({
+        tweetId: 'tweetId',
+        reason: 'Failed to download',
+      })
+    )
   })
 
   it('coerces Error reason to its message', async () => {
@@ -38,7 +37,7 @@ describe('unit test for broadcast browser download dispatch failed handler', () 
     await handle(makeEvent(new Error('boom')), publisher)
 
     expect(broadcast).toHaveBeenCalledWith(
-      expect.objectContaining({ reason: 'boom' })
+      TweetDownloadFailedMessage.make({ tweetId: 'tweetId', reason: 'boom' })
     )
   })
 })

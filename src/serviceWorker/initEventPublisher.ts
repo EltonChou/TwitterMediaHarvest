@@ -34,6 +34,7 @@ import { countEvent } from '#eventHandlers/countEvent'
 import { getNotifier } from '#infra/browserNotifier'
 import { getEventPublisher } from '#infra/eventPublisher'
 import { BrowserDownloadMediaFile } from '#infra/useCases/browserDownloadMediaFile'
+import type { BroadcastToContentScripts } from '#libs/webExtMessage'
 import { MessagePortName } from '#libs/webExtMessage/port'
 import {
   clientRepo,
@@ -57,11 +58,8 @@ const initEventPublisher = (eventPublisher?: DomainEventPublisher) => {
   const publisher = eventPublisher ?? getEventPublisher()
   const notifier = getNotifier()
   const portRegistry = getPortRegistry()
-  const broadcastToContentScripts = (message: unknown): void => {
-    for (const port of portRegistry.getPorts(MessagePortName.ContentScript)) {
-      port.postMessage(message)
-    }
-  }
+  const broadcastToContentScripts: BroadcastToContentScripts = message =>
+    portRegistry.broadcast(MessagePortName.ContentScript, message)
 
   const cleanDownloadRecord = cleanDownloadRecordHandler(downloadRecordRepo)
   const settleAttempt = settleTweetDownloadAttempt(

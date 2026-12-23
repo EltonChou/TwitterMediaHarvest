@@ -3,7 +3,7 @@ import DownloadFailed from '#domain/events/DownloadFailed'
 import { DownloadConfig } from '#domain/valueObjects/downloadConfig'
 import { TweetInfo } from '#domain/valueObjects/tweetInfo'
 import ConflictAction from '#enums/ConflictAction'
-import { WebExtAction } from '#libs/webExtMessage'
+import { TweetDownloadFailedMessage } from '#libs/webExtMessage'
 import { MockEventPublisher } from '#mocks/eventPublisher'
 import { broadcastDownloadFailed } from './broadcastDownloadFailed'
 
@@ -25,19 +25,18 @@ describe('unit test for broadcast download failed handler', () => {
       }),
     })
 
-  it('broadcasts a download failed response built from the event', async () => {
+  it('broadcasts a tweet download failed message built from the event', async () => {
     const broadcast = jest.fn()
 
     const handle = broadcastDownloadFailed(broadcast)
     await handle(makeEvent(), publisher)
 
-    expect(broadcast).toHaveBeenCalledWith({
-      isResponse: true,
-      action: WebExtAction.DownloadMedia,
-      status: 'error',
-      reason: 'NETWORK_FAILED',
-      tweetId: 'tweetId',
-    })
+    expect(broadcast).toHaveBeenCalledWith(
+      TweetDownloadFailedMessage.make({
+        tweetId: 'tweetId',
+        reason: 'NETWORK_FAILED',
+      })
+    )
   })
 
   // Contract: this handler does not filter by reason. Reason filtering lives in
@@ -64,7 +63,7 @@ describe('unit test for broadcast download failed handler', () => {
     await handle(makeEvent(new Error('boom')), publisher)
 
     expect(broadcast).toHaveBeenCalledWith(
-      expect.objectContaining({ reason: 'boom' })
+      TweetDownloadFailedMessage.make({ tweetId: 'tweetId', reason: 'boom' })
     )
   })
 })

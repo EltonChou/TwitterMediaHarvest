@@ -31,11 +31,16 @@ export class Aria2DownloadMediaFile implements DownloadMediaFileUseCase {
       filename: props.filename,
       url: props.url,
     }))
-    const message = new Aria2DownloadMessage({
-      ...payload,
-      referrer: 'https://x.com/i/web/status/' + this.targetTweet.tweetId,
-    })
-    await sendExternalMessage(message)
+    const error = await sendExternalMessage(
+      Aria2DownloadMessage.make({
+        ...payload,
+        referrer: 'https://x.com/i/web/status/' + this.targetTweet.tweetId,
+      })
+    )
+    if (error) {
+      this.#isOk = false
+      return
+    }
     this.events.push(new Aria2DownloadIsDispatched())
   }
 }

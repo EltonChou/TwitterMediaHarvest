@@ -5,68 +5,65 @@
  */
 import { contentScriptBus } from '#libs/contentScriptBus'
 import {
-  CheckDownloadHistoryMessage,
-  DownloadTweetMediaMessage,
+  DownloadHistoryCheckedMessage,
   MessagePortName,
+  TweetDownloadAcceptedMessage,
+  TweetDownloadFailedMessage,
+  TweetDownloadSucceededMessage,
   getPortManager,
-  makeTweetDownloadSucceededNotice,
 } from '#libs/webExtMessage'
 import { makeMockPort } from '#mocks/port'
-// Registers its port listener on import.
+// Registers its port handlers on import.
 import './downloadStatus'
+import { runtime } from 'webextension-polyfill'
 
 jest.mock('./utils/button', () => ({ initButtonListeners: jest.fn() }))
-
-jest.mock('#libs/webExtMessage', () => {
-  const manager = {
-    addMessageListener: jest.fn(),
-    postMessage: jest.fn(),
-    getPort: jest.fn(),
-  }
-  return {
-    ...jest.requireActual('#libs/webExtMessage'),
-    getPortManager: () => manager,
-  }
-})
+jest.mock('webextension-polyfill', () => ({ runtime: { connect: jest.fn() } }))
 
 const tweetId = '123'
-const download = new DownloadTweetMediaMessage({ tweetId, screenName: 'alice' })
-const history = new CheckDownloadHistoryMessage({ tweetId })
-
-const [[, handleDownloadStatus]] = jest.mocked(
-  getPortManager().addMessageListener
-).mock.calls
+const port = makeMockPort(MessagePortName.ContentScript)
+jest.mocked(runtime.connect).mockReturnValue(port)
+// Handlers receive messages once the port is connected.
+getPortManager().postMessage(
+  MessagePortName.ContentScript,
+  TweetDownloadSucceededMessage.make({ tweetId })
+)
 
 it.each([
   {
-    name: 'download ok',
-    msg: download.makeResponse(true),
+    name: 'tweet download accepted',
+    message: TweetDownloadAcceptedMessage.make({ tweetId }),
     event: 'mh:download:is-accepted',
   },
   {
     name: 'tweet download succeeded',
-    msg: makeTweetDownloadSucceededNotice(tweetId),
+    message: TweetDownloadSucceededMessage.make({ tweetId }),
     event: 'mh:download:is-succeeded',
   },
   {
-    name: 'download error',
-    msg: download.makeResponse(false, 'failed'),
+    name: 'tweet download failed',
+    message: TweetDownloadFailedMessage.make({ tweetId, reason: 'failed' }),
     event: 'mh:download:is-failed',
   },
   {
     name: 'history isExist=true',
-    msg: history.makeResponse(true, { isExist: true }),
+    message: DownloadHistoryCheckedMessage.make({ tweetId, isExist: true }),
     event: 'mh:download:has-downloaded',
   },
   {
     name: 'history isExist=false',
-    msg: history.makeResponse(true, { isExist: false }),
+    message: DownloadHistoryCheckedMessage.make({ tweetId, isExist: false }),
     event: undefined,
   },
-])('$name dispatches $event', ({ msg, event }) => {
+  {
+    name: 'a message without tweetId',
+    message: { action: TweetDownloadSucceededMessage.action, payload: {} },
+    event: undefined,
+  },
+])('$name dispatches $event', async ({ message, event }) => {
   const dispatch = jest.spyOn(contentScriptBus, 'dispatchEvent')
 
-  handleDownloadStatus(msg, makeMockPort(MessagePortName.ContentScript))
+  await port.onMessage._trigger(message)
 
   expect(dispatch.mock.calls.map(([ev]) => ev.type)).toEqual(
     event ? [event] : []

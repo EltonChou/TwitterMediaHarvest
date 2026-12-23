@@ -3,14 +3,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
-import { toErrorResult, toSuccessResult } from '#utils/result'
-import {
-  WebExtAction,
-  WebExtMessage,
-  WebExtMessageErrorResponse,
-  WebExtMessagePayloadObject,
-  WebExtMessageResponse,
-} from './base'
+import { type InferMessage, defineMessage } from '../defineMessage'
+import { WebExtAction } from './action'
 import Joi from 'joi'
 
 export const enum ResponseType {
@@ -42,19 +36,13 @@ export const enum ResponseType {
   Unknown = 0,
 }
 
-type CaptureResponseMessagePayload = {
-  type: ResponseType
-  body: string
-}
+/** Every response type but `Unknown`, which is never captured. */
+export type CapturedResponseType = Exclude<ResponseType, ResponseType.Unknown>
 
-const messageSchema: Joi.ObjectSchema<
-  WebExtMessagePayloadObject<
-    WebExtAction.CaptureResponse,
-    CaptureResponseMessagePayload
-  >
-> = Joi.object({
-  action: Joi.valid(WebExtAction.CaptureResponse).required(),
-  payload: Joi.object({
+/** An X API response the page received, for the service worker to cache. */
+export const CaptureResponseMessage = defineMessage(
+  WebExtAction.CaptureResponse,
+  Joi.object<{ type: CapturedResponseType; body: string }, true>({
     type: Joi.string()
       .valid(
         ResponseType.TweetDetail,
@@ -85,56 +73,6 @@ const messageSchema: Joi.ObjectSchema<
       )
       .required(),
     body: Joi.string().required(),
-  }).required(),
-})
-export class CaptureResponseMessage implements WebExtMessage<
-  WebExtAction.CaptureResponse,
-  CaptureResponseMessagePayload
-> {
-  constructor(readonly payload: CaptureResponseMessagePayload) {}
-
-  makeResponse(isOk: true): WebExtMessageResponse<WebExtAction.CaptureResponse>
-  makeResponse(
-    isOk: false,
-    reason: string
-  ): WebExtMessageErrorResponse<WebExtAction.CaptureResponse>
-  makeResponse(
-    ...args: [true] | [false, string]
-  ):
-    | WebExtMessageResponse<WebExtAction.CaptureResponse>
-    | WebExtMessageErrorResponse<WebExtAction.CaptureResponse> {
-    const [isOk, reason] = args
-    return isOk
-      ? { isResponse: true, action: WebExtAction.CaptureResponse, status: 'ok' }
-      : {
-          isResponse: true,
-          action: WebExtAction.CaptureResponse,
-          status: 'error',
-          reason: reason,
-        }
-  }
-
-  /**
-   * @deprecated
-   */
-  toObject(): WebExtMessagePayloadObject<
-    WebExtAction.CaptureResponse,
-    CaptureResponseMessagePayload
-  > {
-    return this.toJSON()
-  }
-
-  toJSON(): WebExtMessagePayloadObject<
-    WebExtAction.CaptureResponse,
-    CaptureResponseMessagePayload
-  > {
-    return { action: WebExtAction.CaptureResponse, payload: this.payload }
-  }
-
-  static validate(message: unknown): Result<CaptureResponseMessage> {
-    const { value, error } = messageSchema.validate(message)
-    return error
-      ? toErrorResult(error)
-      : toSuccessResult(new CaptureResponseMessage(value.payload))
-  }
-}
+  })
+)
+export type CaptureResponseMessage = InferMessage<typeof CaptureResponseMessage>

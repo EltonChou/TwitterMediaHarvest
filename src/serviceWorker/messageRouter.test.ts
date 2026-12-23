@@ -1,230 +1,69 @@
-import { WebExtAction } from '#libs/webExtMessage'
+/*
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+import {
+  CheckDownloadHistoryMessage,
+  DownloadHistoryCheckedMessage,
+  DownloadMediaMessage,
+} from '#libs/webExtMessage'
 import { MessagePortName } from '#libs/webExtMessage/port'
 import { makeMockPort } from '#mocks/port'
-import { getMessageRouter } from './messageRouter'
-import { getPortRegistry } from './portRegistry'
-import type { Runtime } from 'webextension-polyfill'
+import { MessageRouter } from './messageRouter'
 
-const broadcastToContentScript = { broadcast: MessagePortName.ContentScript }
+const setup = () => {
+  const broadcast = jest.fn()
+  const check = jest.fn()
+  const download = jest.fn()
+  const router = new MessageRouter(broadcast)
+    .route(CheckDownloadHistoryMessage, check)
+    .route(DownloadMediaMessage, download)
+  return { router, broadcast, check, download }
+}
 
-describe('unit test for message router', () => {
-  const router = getMessageRouter()
+it('passes the message, its port and broadcast to the matching route', async () => {
+  const { router, broadcast, check, download } = setup()
+  const port = makeMockPort(MessagePortName.ContentScript)
+  const message = CheckDownloadHistoryMessage.make({ tweetId: '1' })
 
-  afterEach(() => jest.resetAllMocks())
+  await router.handle(message, port)
 
-  it('can route valid message', async () => {
-    const mockHandler = jest.fn()
-
-    router.route(WebExtAction.DownloadMedia, mockHandler)
-
-    await router.handle({
-      message: { action: WebExtAction.DownloadMedia },
-      sender: {},
-      response: jest.fn(),
-    })
-
-    await router.handle({
-      message: { action: WebExtAction.DownloadMedia, payload: { a: 10 } },
-      sender: {},
-      response: jest.fn(),
-    })
-
-    expect(mockHandler).toHaveBeenCalledTimes(2)
-  })
-
-  it('can reject invalid message', async () => {
-    const mockHandler = jest.fn()
-    const mockResponse = jest.fn()
-
-    router.route(WebExtAction.DownloadMedia, mockHandler)
-
-    await router.handle({
-      message: { kappa: 'keepo' },
-      sender: {},
-      response: mockResponse,
-    })
-
-    expect(mockHandler).not.toHaveBeenCalled()
-    expect(mockResponse).toHaveBeenCalled()
-  })
-
-  it('can response valid message if there is no handler', async () => {
-    const mockHandler = jest.fn()
-    const mockResponse = jest.fn()
-
-    router.route(WebExtAction.DownloadMedia, mockHandler)
-
-    await router.handle({
-      message: { action: WebExtAction.CheckDownloadHistory },
-      sender: {},
-      response: mockResponse,
-    })
-
-    expect(mockHandler).not.toHaveBeenCalled()
-    expect(mockResponse).toHaveBeenCalled()
-  })
+  expect(check).toHaveBeenCalledExactlyOnceWith(message, { port, broadcast })
+  expect(download).not.toHaveBeenCalled()
 })
 
-describe('MessageRouter broadcast actions', () => {
-  const router = getMessageRouter()
-  const portRegistry = getPortRegistry()
+it.each([
+  {
+    name: 'a message without route',
+    message: DownloadHistoryCheckedMessage.make({
+      tweetId: '1',
+      isExist: true,
+    }),
+  },
+  {
+    name: 'an invalid message',
+    message: { action: CheckDownloadHistoryMessage.action, payload: {} },
+  },
+  { name: 'a non-message', message: { kappa: 'keepo' } },
+])('ignores $name without posting anything', async ({ message }) => {
+  const { router, broadcast, check, download } = setup()
+  const port = makeMockPort(MessagePortName.ContentScript)
 
-  afterEach(() => jest.resetAllMocks())
+  await router.handle(message, port)
 
-  it('broadcasts response to all content-script ports for DownloadMedia', async () => {
-    const response = {
-      action: WebExtAction.DownloadMedia,
-      status: 'ok',
-      payload: { tweetId: '1' },
-    }
-    const mockHandler = jest
-      .fn()
-      .mockImplementation(async ctx => ctx.response(response))
-    router.route(
-      WebExtAction.DownloadMedia,
-      mockHandler,
-      broadcastToContentScript
-    )
-
-    const port1 = makeMockPort(MessagePortName.ContentScript)
-    const port2 = makeMockPort(MessagePortName.ContentScript)
-    portRegistry.register(port1)
-    portRegistry.register(port2)
-
-    await router.handle({
-      message: { action: WebExtAction.DownloadMedia },
-      sender: {},
-      response: jest.fn(),
-    })
-
-    expect(port1.postMessage).toHaveBeenCalledWith(response)
-    expect(port2.postMessage).toHaveBeenCalledWith(response)
-  })
-
-  it('broadcasts response to all content-script ports for CheckDownloadHistory', async () => {
-    const response = {
-      action: WebExtAction.CheckDownloadHistory,
-      status: 'ok',
-      payload: { tweetId: '2', isExist: true },
-    }
-    const mockHandler = jest
-      .fn()
-      .mockImplementation(async ctx => ctx.response(response))
-    router.route(
-      WebExtAction.CheckDownloadHistory,
-      mockHandler,
-      broadcastToContentScript
-    )
-
-    const port1 = makeMockPort(MessagePortName.ContentScript)
-    portRegistry.register(port1)
-
-    await router.handle({
-      message: { action: WebExtAction.CheckDownloadHistory },
-      sender: {},
-      response: jest.fn(),
-    })
-
-    expect(port1.postMessage).toHaveBeenCalledWith(response)
-  })
-
-  it('does not broadcast for non-broadcast actions', async () => {
-    const mockResponse = jest.fn()
-    const mockHandler = jest
-      .fn()
-      .mockImplementation(async ctx => ctx.response({ status: 'ok' }))
-    router.route(WebExtAction.CaptureResponse, mockHandler)
-
-    const port1 = makeMockPort(MessagePortName.ContentScript)
-    portRegistry.register(port1)
-
-    await router.handle({
-      message: { action: WebExtAction.CaptureResponse },
-      sender: {},
-      response: mockResponse,
-    })
-
-    expect(mockResponse).toHaveBeenCalled()
-    expect(port1.postMessage).not.toHaveBeenCalled()
-  })
-
-  it('reports a handler failure only to the requester', async () => {
-    jest.spyOn(console, 'groupCollapsed').mockImplementation()
-    jest.spyOn(console, 'error').mockImplementation()
-    const mockResponse = jest.fn()
-    router.route(
-      WebExtAction.DownloadMedia,
-      jest.fn().mockRejectedValue(new Error('boom')),
-      broadcastToContentScript
-    )
-
-    const port = makeMockPort(MessagePortName.ContentScript)
-    portRegistry.register(port)
-
-    await router.handle({
-      message: { action: WebExtAction.DownloadMedia },
-      sender: {},
-      response: mockResponse,
-    })
-
-    expect(mockResponse).toHaveBeenCalledWith(
-      expect.objectContaining({ isResponse: true, status: 'error' })
-    )
-    expect(port.postMessage).not.toHaveBeenCalled()
-  })
+  expect(check).not.toHaveBeenCalled()
+  expect(download).not.toHaveBeenCalled()
+  expect(broadcast).not.toHaveBeenCalled()
+  expect(port.postMessage).not.toHaveBeenCalled()
 })
 
-describe('MessageRouter.handlePortMessage', () => {
-  const router = getMessageRouter()
+it('routes messages from extension pages too', async () => {
+  const { router, download } = setup()
+  const port = makeMockPort(MessagePortName.ExtensionPage)
+  const message = DownloadMediaMessage.make({ tweetId: '1', screenName: 'a' })
 
-  afterEach(() => jest.resetAllMocks())
+  await router.handle(message, port)
 
-  it('routes a valid fire-and-forget message via port', async () => {
-    const mockHandler = jest.fn()
-    router.route(WebExtAction.CaptureResponse, mockHandler)
-
-    const port = makeMockPort(MessagePortName.ContentScript)
-
-    await router.handlePortMessage({
-      message: { action: WebExtAction.CaptureResponse },
-      port,
-    })
-
-    expect(mockHandler).toHaveBeenCalledTimes(1)
-  })
-
-  it('posts response back over port when handler calls ctx.response', async () => {
-    const response = { action: WebExtAction.CaptureResponse, status: 'ok' }
-    const mockHandler = jest.fn().mockImplementation(async ctx => {
-      ctx.response(response)
-    })
-    router.route(WebExtAction.CaptureResponse, mockHandler)
-
-    const port = makeMockPort(MessagePortName.ContentScript)
-
-    await router.handlePortMessage({
-      message: { action: WebExtAction.CaptureResponse },
-      port,
-    })
-
-    expect(port.postMessage).toHaveBeenCalledWith(response)
-  })
-
-  it('uses port.sender as ctx.sender', async () => {
-    const capturedCtx: { sender?: Runtime.MessageSender } = {}
-    const mockHandler = jest.fn().mockImplementation(async ctx => {
-      capturedCtx.sender = ctx.sender
-    })
-    router.route(WebExtAction.CaptureResponse, mockHandler)
-
-    const sender: Runtime.MessageSender = { id: 'test-ext-id' }
-    const port = makeMockPort(MessagePortName.ContentScript, sender)
-
-    await router.handlePortMessage({
-      message: { action: WebExtAction.CaptureResponse },
-      port,
-    })
-
-    expect(capturedCtx.sender).toBe(sender)
-  })
+  expect(download).toHaveBeenCalledOnce()
 })

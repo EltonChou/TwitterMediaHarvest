@@ -3,138 +3,51 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
-import { topicLogger } from '#libs/loggers'
 import {
-  WebExtAction,
-  WebExtMessageObject,
-  makeErrorResponse,
+  type BroadcastToContentScripts,
+  type MessageDefinition,
+  MessageDispatcher,
+  type MessageHandler,
+  type WebExtMessage,
 } from '#libs/webExtMessage'
 import { MessagePortName } from '#libs/webExtMessage/port'
 import { getPortRegistry } from './portRegistry'
-import Joi from 'joi'
 import type { Runtime } from 'webextension-polyfill'
 
-export interface MessageContext {
-  message: unknown
-  sender: Runtime.MessageSender
-  response: (resp: unknown) => void
-  port?: Runtime.Port
+export type RouteContext = {
+  /** The port the message came through. */
+  port: Runtime.Port
+  broadcast: BroadcastToContentScripts
 }
 
-export interface WebExtMessageRouter {
-  handle(ctx: MessageContext): void
-  route: (
-    action: WebExtAction,
-    handler: MessageContextHandler,
-    options?: RouteOptions
-  ) => this
-}
+export type RouteHandler<Message> = MessageHandler<Message, RouteContext>
 
-export type MessageContextHandler = (ctx: MessageContext) => Promise<void>
+/** Routes messages received through ports to one handler per action. */
+export class MessageRouter {
+  private dispatcher = new MessageDispatcher<RouteContext>()
 
-export type RouteOptions = {
-  broadcast: MessagePortName
-}
+  constructor(private readonly broadcast: BroadcastToContentScripts) {}
 
-type RouteEntry = {
-  handler: MessageContextHandler
-  options?: RouteOptions
-}
-
-const logger = topicLogger('messageRouter')
-
-const messageSchema: Joi.ObjectSchema<WebExtMessageObject<WebExtAction>> =
-  Joi.object({
-    action: Joi.string().required(),
-  }).unknown(true)
-
-export class MessageRouter implements WebExtMessageRouter {
-  private routeMap: Map<WebExtAction, RouteEntry>
-
-  constructor() {
-    this.routeMap = new Map()
-  }
-
-  private getEntryByAction(action: WebExtAction) {
-    return this.routeMap.get(action)
-  }
-
-  async handle(ctx: MessageContext): Promise<void> {
-    const { value, error } = messageSchema.validate(ctx.message)
-    if (error) return ctx.response(makeErrorResponse('Invalid message.'))
-
-    if (__DEV__)
-      logger.debug('received message', {
-        action: value.action,
-        via: ctx.port ? 'port' : 'runtime',
-      })
-
-    const entry = this.getEntryByAction(value.action)
-
-    if (!entry) {
-      if (__DEV__)
-        logger.debug('no handler for action', {
-          action: value.action,
-        })
-      return ctx.response(makeErrorResponse(`Invalid action: ${value.action}`))
-    }
-
-    const resolvedCtx = entry.options?.broadcast
-      ? {
-          ...ctx,
-          response: (resp: unknown) => {
-            for (const p of getPortRegistry().getPorts(
-              entry.options!.broadcast
-            )) {
-              p.postMessage(resp)
-            }
-          },
-        }
-      : ctx
-
-    try {
-      await entry.handler(resolvedCtx)
-    } catch (error) {
-      /* eslint-disable no-console */
-      console.groupCollapsed('Failed to handle action:', value.action)
-      console.error(error, ctx)
-      console.groupEnd()
-      /* eslint-enable no-console */
-      // Only the requester needs to know, so bypass the broadcast.
-      ctx.response(
-        makeErrorResponse(`Failed to handle action: ${value.action}.`)
-      )
-    }
-  }
-
-  async handlePortMessage({
-    message,
-    port,
-  }: {
-    message: unknown
-    port: Runtime.Port
-  }): Promise<void> {
-    const sender: Runtime.MessageSender = port.sender ?? {}
-
-    return this.handle({
-      message,
-      sender,
-      response: resp => port.postMessage(resp),
-      port,
-    })
-  }
-
-  route(
-    action: WebExtAction,
-    handler: MessageContextHandler,
-    options?: RouteOptions
+  route<Action extends string, Payload extends LiteralObject>(
+    definition: MessageDefinition<Action, Payload>,
+    handler: RouteHandler<WebExtMessage<Action, Payload>>
   ): this {
-    this.routeMap.set(action, { handler, options })
+    this.dispatcher.on(definition, handler)
     return this
+  }
+
+  handle(message: unknown, port: Runtime.Port): Promise<void> {
+    return this.dispatcher.dispatch(message, {
+      port,
+      broadcast: this.broadcast,
+    })
   }
 }
 
 export const getMessageRouter = (() => {
   let router: MessageRouter
-  return () => (router ||= new MessageRouter())
+  return () =>
+    (router ||= new MessageRouter(message =>
+      getPortRegistry().broadcast(MessagePortName.ContentScript, message)
+    ))
 })()

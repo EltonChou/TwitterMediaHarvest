@@ -5,7 +5,6 @@ import { isSuccessResult } from '#utils/result'
 import { bleachButton, makeHarvestButton } from './Harvester'
 import { screen } from '@testing-library/dom'
 import { pipe } from 'fp-ts/lib/function'
-import { runtime } from 'webextension-polyfill'
 
 const setPath = (path: string) => history.replaceState(null, '', path)
 
@@ -66,11 +65,6 @@ describe.each([
   afterEach(() => jest.restoreAllMocks())
 
   it('can make harvest button', () => {
-    // makeHarvestButton will calls `runtime.sendMessage` to check button status
-    jest
-      .spyOn(runtime, 'sendMessage')
-      .mockResolvedValue({ status: 'ok', payload: { isExist: true } })
-
     const result = pipe(getArticle(), makeHarvestButton)()
 
     expect(isSuccessResult(result)).toBeTrue()

@@ -44,14 +44,15 @@ document.addEventListener('mh:media-response', e => {
   const { path, body } = e.detail
   const type = detectResponseTypeByEndpoint(path)
 
-  if (__DEV__) {
-    if (type === ResponseType.Unknown)
-      responseLogger.warn(`Unknown response type for ${path}`)
-    else responseLogger.debug(`Received ${type} response ${path}`)
+  // Nothing caches an unknown response; do not post its body.
+  if (type === ResponseType.Unknown) {
+    if (__DEV__) responseLogger.warn(`Unknown response type for ${path}`)
+    return
   }
+  if (__DEV__) responseLogger.debug(`Received ${type} response ${path}`)
 
   getPortManager().postMessage(
     MessagePortName.ContentScript,
-    new CaptureResponseMessage({ type, body })
+    CaptureResponseMessage.make({ type, body })
   )
 })

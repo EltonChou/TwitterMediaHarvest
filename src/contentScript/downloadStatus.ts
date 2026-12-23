@@ -1,11 +1,12 @@
 import { contentScriptBus } from '#libs/contentScriptBus'
 import { topicLogger } from '#libs/loggers'
 import {
-  CheckDownloadHistoryMessage,
-  DownloadTweetMediaMessage,
+  DownloadHistoryCheckedMessage,
   MessagePortName,
+  TweetDownloadAcceptedMessage,
+  TweetDownloadFailedMessage,
+  TweetDownloadSucceededMessage,
   getPortManager,
-  isTweetDownloadSucceededNotice,
 } from '#libs/webExtMessage'
 import { initButtonListeners } from './utils/button'
 
@@ -21,32 +22,30 @@ const dispatchDownloadEvent = (
   contentScriptBus.dispatchEvent(new CustomEvent(type, { detail: { tweetId } }))
 }
 
-const handleDownloadStatus = (msg: unknown) => {
-  if (__DEV__) portLogger.debug('received message', msg)
-
-  if (DownloadTweetMediaMessage.isResponse(msg)) {
-    const tweetId = msg.status === 'ok' ? msg.payload.tweetId : msg.tweetId
-    if (typeof tweetId !== 'string') return
-
-    dispatchDownloadEvent(
-      msg.status === 'ok' ? 'mh:download:is-accepted' : 'mh:download:is-failed',
-      tweetId
-    )
-    return
-  }
-
-  if (isTweetDownloadSucceededNotice(msg)) {
-    dispatchDownloadEvent('mh:download:is-succeeded', msg.payload.tweetId)
-    return
-  }
-
-  if (CheckDownloadHistoryMessage.isResponse(msg)) {
-    if (msg.status !== 'ok' || !msg.payload.isExist) return
-    dispatchDownloadEvent('mh:download:has-downloaded', msg.payload.tweetId)
-  }
-}
-
-getPortManager().addMessageListener(
-  MessagePortName.ContentScript,
-  handleDownloadStatus
-)
+getPortManager()
+  .on(
+    MessagePortName.ContentScript,
+    TweetDownloadAcceptedMessage,
+    ({ payload }) =>
+      dispatchDownloadEvent('mh:download:is-accepted', payload.tweetId)
+  )
+  .on(
+    MessagePortName.ContentScript,
+    TweetDownloadFailedMessage,
+    ({ payload }) =>
+      dispatchDownloadEvent('mh:download:is-failed', payload.tweetId)
+  )
+  .on(
+    MessagePortName.ContentScript,
+    TweetDownloadSucceededMessage,
+    ({ payload }) =>
+      dispatchDownloadEvent('mh:download:is-succeeded', payload.tweetId)
+  )
+  .on(
+    MessagePortName.ContentScript,
+    DownloadHistoryCheckedMessage,
+    ({ payload }) => {
+      if (payload.isExist)
+        dispatchDownloadEvent('mh:download:has-downloaded', payload.tweetId)
+    }
+  )

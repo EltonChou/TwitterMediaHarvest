@@ -4,33 +4,26 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 import {
-  CheckDownloadHistoryMessage,
-  makeErrorResponse,
+  type CheckDownloadHistoryMessage,
+  DownloadHistoryCheckedMessage,
 } from '#libs/webExtMessage'
 import {
   CheckMediaTweetHasBeenDownloaded,
   type InfraProvider,
 } from '../../applicationUseCases/checkMediaTweetHasBeenDownloaded'
-import type { MessageContextHandler } from '../messageRouter'
+import type { RouteHandler } from '../messageRouter'
 
+/** Broadcasts the result, so every tab showing the tweet can update. */
 const checkDownloadHistoryHandler = (
   infraProvider: InfraProvider
-): MessageContextHandler => {
+): RouteHandler<CheckDownloadHistoryMessage> => {
   const checkMediaTweetHasBeenDownloaded = new CheckMediaTweetHasBeenDownloaded(
     infraProvider
   )
 
-  return async ctx => {
-    const { value: message, error } = CheckDownloadHistoryMessage.validate(
-      ctx.message
-    )
-    if (error) return ctx.response(makeErrorResponse(error.message))
-
-    const isExist = await checkMediaTweetHasBeenDownloaded.process({
-      tweetId: message.payload.tweetId,
-    })
-
-    return ctx.response(message.makeResponse(true, { isExist }))
+  return async ({ payload: { tweetId } }, { broadcast }) => {
+    const isExist = await checkMediaTweetHasBeenDownloaded.process({ tweetId })
+    broadcast(DownloadHistoryCheckedMessage.make({ tweetId, isExist }))
   }
 }
 

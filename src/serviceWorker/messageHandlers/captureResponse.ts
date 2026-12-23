@@ -3,30 +3,22 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
-import { CaptureResponseMessage, makeErrorResponse } from '#libs/webExtMessage'
+import { topicLogger } from '#libs/loggers'
+import type { CaptureResponseMessage } from '#libs/webExtMessage'
 import { CaptureResponseAndCache } from '../../applicationUseCases/captureResponseAndCache'
 import type { InfraProvider } from '../../applicationUseCases/captureResponseAndCache'
-import type { MessageContextHandler } from '../messageRouter'
+import type { RouteHandler } from '../messageRouter'
+
+const logger = topicLogger('captureResponseHandler')
 
 const captureResponseHandler = (
   infra: InfraProvider
-): MessageContextHandler => {
+): RouteHandler<CaptureResponseMessage> => {
   const useCase = new CaptureResponseAndCache(infra)
 
-  return async ctx => {
-    const { value: message, error } = CaptureResponseMessage.validate(
-      ctx.message
-    )
-    if (error) return ctx.response(makeErrorResponse(error.message))
-
-    const cacheError = await useCase.process({
-      body: message.payload.body,
-      type: message.payload.type,
-    })
-
-    return cacheError
-      ? ctx.response(message.makeResponse(false, 'Not implemented'))
-      : ctx.response(message.makeResponse(true))
+  return async ({ payload: { body, type } }) => {
+    const cacheError = await useCase.process({ body, type })
+    if (cacheError && __DEV__) logger.warn('failed to cache', type, cacheError)
   }
 }
 

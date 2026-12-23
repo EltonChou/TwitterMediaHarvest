@@ -8,9 +8,10 @@ import type { IDownloadRepository } from '#domain/repositories/download'
 import { DownloadItemState } from '#domain/repositories/download'
 import type { ITweetDownloadAttemptRepository } from '#domain/repositories/tweetDownloadAttempt'
 import { TweetDownloadAttempt } from '#domain/valueObjects/tweetDownloadAttempt'
-import { makeTweetDownloadSucceededNotice } from '#libs/webExtMessage/messages/tweetDownloadSucceeded'
-
-type BroadcastToContentScripts = (message: unknown) => void
+import {
+  type BroadcastToContentScripts,
+  TweetDownloadSucceededMessage,
+} from '#libs/webExtMessage'
 
 /**
  * Uses the browser's download state as the source of truth:
@@ -37,7 +38,7 @@ const settle = async (
     return attemptRepo.removeByTweetId(tweetId)
 
   if (items.every(item => item?.state === DownloadItemState.Complete)) {
-    broadcast(makeTweetDownloadSucceededNotice(tweetId))
+    broadcast(TweetDownloadSucceededMessage.make({ tweetId }))
     return attemptRepo.removeByTweetId(tweetId)
   }
 }

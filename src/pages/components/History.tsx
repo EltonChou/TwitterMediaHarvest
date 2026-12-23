@@ -16,7 +16,7 @@ import ConflictAction from '#enums/ConflictAction'
 import MediaType from '#enums/mediaType'
 import { getText as i18n } from '#libs/i18n'
 import {
-  DownloadTweetMediaMessage,
+  DownloadMediaMessage,
   MessagePortName,
   getPortManager,
 } from '#libs/webExtMessage'
@@ -94,8 +94,8 @@ export const ItemActions = (props: ItemActionsProps) => (
       icon={<Icon as={BiDownload} />}
       onClick={() => {
         getPortManager().postMessage(
-          MessagePortName.ContentScript,
-          new DownloadTweetMediaMessage({
+          MessagePortName.ExtensionPage,
+          DownloadMediaMessage.make({
             screenName: props.screenName,
             tweetId: props.tweetId,
           })

@@ -7,7 +7,11 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 import { contentScriptBus } from '#libs/contentScriptBus'
-import { getPortManager } from '#libs/webExtMessage'
+import {
+  CheckDownloadHistoryMessage,
+  DownloadMediaMessage,
+  getPortManager,
+} from '#libs/webExtMessage'
 import type { IPortManager } from '#libs/webExtMessage/portManager'
 import { toErrorResult, toSuccessResult } from '#utils/result'
 import { generateTweetInfo } from '#utils/test/tweetInfo'
@@ -26,18 +30,12 @@ jest.mock('./article', () => ({
 }))
 
 const mockManager: IPortManager = {
-  addMessageListener: jest.fn(),
+  on: jest.fn(),
   postMessage: jest.fn(),
-  getPort: jest.fn(),
 }
 
 jest.mock('#libs/webExtMessage', () => ({
-  CheckDownloadHistoryMessage: jest.fn().mockImplementation(p => p),
-  DownloadTweetMediaMessage: jest.fn().mockImplementation(p => ({
-    ...p,
-    mapBy: jest.fn().mockReturnValue(p),
-  })),
-  MessagePortName: { ContentScript: 'content-script' },
+  ...jest.requireActual('#libs/webExtMessage'),
   getPortManager: jest.fn(),
 }))
 
@@ -112,7 +110,7 @@ describe('checkButtonStatus', () => {
     expect(mockPostMessage).not.toHaveBeenCalled()
   })
 
-  it('registers the button and sends CheckDownloadHistoryMessage when tweet info is valid', () => {
+  it('registers the button and sends a deduped history check when tweet info is valid', () => {
     const tweetInfo = generateTweetInfo()
     const button = makeButton()
     mockGetTweetInfo.mockReturnValue(toSuccessResult(tweetInfo))
@@ -120,7 +118,11 @@ describe('checkButtonStatus', () => {
     checkButtonStatus(button)
 
     expect(getButtonRegistry().get(tweetInfo.tweetId)).toContain(button)
-    expect(mockPostMessage).toHaveBeenCalledTimes(1)
+    expect(mockPostMessage).toHaveBeenCalledExactlyOnceWith(
+      'content-script',
+      CheckDownloadHistoryMessage.make({ tweetId: tweetInfo.tweetId }),
+      { dedupeMs: expect.any(Number) }
+    )
   })
 })
 
@@ -274,7 +276,7 @@ describe('makeButtonListener / buttonClickHandler', () => {
     expect(mockPostMessage).not.toHaveBeenCalled()
   })
 
-  it('sets Downloading status and sends DownloadTweetMediaMessage on a valid click', () => {
+  it('sets Downloading status and sends a download message on a valid click', () => {
     const tweetInfo = generateTweetInfo()
     mockGetTweetInfo.mockReturnValue(toSuccessResult(tweetInfo))
     const button = makeButton()
@@ -283,7 +285,10 @@ describe('makeButtonListener / buttonClickHandler', () => {
     clickButton(button)
 
     expect(button.classList).toContain(ButtonStatus.Downloading)
-    expect(mockPostMessage).toHaveBeenCalledTimes(1)
+    expect(mockPostMessage).toHaveBeenCalledExactlyOnceWith(
+      'content-script',
+      DownloadMediaMessage.make(tweetInfo.mapBy(props => props))
+    )
   })
 
   it('registers the clicked button under its tweetId', () => {

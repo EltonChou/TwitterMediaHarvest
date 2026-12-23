@@ -6,8 +6,12 @@
 import { getEventPublisher } from '#infra/eventPublisher'
 import { Aria2DownloadMediaFile } from '#infra/useCases/aria2DownloadMediaFile'
 import { BrowserDownloadMediaFile } from '#infra/useCases/browserDownloadMediaFile'
-import { WebExtAction } from '#libs/webExtMessage'
-import { MessagePortName } from '#libs/webExtMessage/port'
+import {
+  CaptureResponseMessage,
+  CheckDownloadHistoryMessage,
+  DownloadMediaMessage,
+  TransactionIdGeneratedMessage,
+} from '#libs/webExtMessage'
 import {
   downloadHistoryRepo,
   downloadRecordRepo,
@@ -21,17 +25,15 @@ import {
 import captureResponseHandler from './messageHandlers/captureResponse'
 import checkDownloadHistoryHandler from './messageHandlers/checkDownloadHistory'
 import downloadMessageHandler from './messageHandlers/downloadMediaHandler'
-import requestTransactionIdHandler from './messageHandlers/requestTransactionId'
+import transactionIdGeneratedHandler from './messageHandlers/transactionIdGenerated'
 import { type MessageRouter } from './messageRouter'
-
-const broadcastToContentScript = { broadcast: MessagePortName.ContentScript }
 
 const eventPublisher = getEventPublisher()
 
 export const initMessageRouter = (router: MessageRouter): MessageRouter =>
   router
     .route(
-      WebExtAction.DownloadMedia,
+      DownloadMediaMessage,
       downloadMessageHandler({
         eventPublisher,
         downloadHistoryRepo,
@@ -49,19 +51,17 @@ export const initMessageRouter = (router: MessageRouter): MessageRouter =>
         },
         tweetCacheRepo: tweetResponseCache,
         solutionProvider: () => nativeFetchTweetSolution,
-      }),
-      broadcastToContentScript
+      })
     )
     .route(
-      WebExtAction.CheckDownloadHistory,
-      checkDownloadHistoryHandler({ downloadHistoryRepo }),
-      broadcastToContentScript
+      CheckDownloadHistoryMessage,
+      checkDownloadHistoryHandler({ downloadHistoryRepo })
     )
     .route(
-      WebExtAction.CaptureResponse,
+      CaptureResponseMessage,
       captureResponseHandler({ tweetResponseCache })
     )
     .route(
-      WebExtAction.RequestTransactionId,
-      requestTransactionIdHandler({ xTransactionIdCache })
+      TransactionIdGeneratedMessage,
+      transactionIdGeneratedHandler({ xTransactionIdCache })
     )

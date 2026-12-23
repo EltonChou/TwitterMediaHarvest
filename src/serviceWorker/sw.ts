@@ -39,25 +39,9 @@ const portRegistry = getPortRegistry()
 
 Browser.runtime.onConnect.addListener(port => {
   portRegistry.register(port)
-  port.onMessage.addListener((msg: unknown) => {
-    messageRouter.handlePortMessage({ message: msg, port })
+  port.onMessage.addListener((message: unknown) => {
+    messageRouter.handle(message, port)
   })
-})
-
-Browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  messageRouter.handle({
-    message,
-    sender,
-    response: (resp: unknown) => {
-      try {
-        sendResponse(resp)
-      } catch (error) {
-        // eslint-disable-next-line no-console
-        console.error(error)
-      }
-    },
-  })
-  return true
 })
 
 Browser.runtime.onInstalled.addListener(handleRuntimeInstalled(eventPublisher))

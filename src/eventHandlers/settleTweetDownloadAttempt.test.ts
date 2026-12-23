@@ -10,7 +10,7 @@ import { DownloadItemState } from '#domain/repositories/download'
 import { TweetDownloadAttempt } from '#domain/valueObjects/tweetDownloadAttempt'
 import { TweetInfo } from '#domain/valueObjects/tweetInfo'
 import { TweetDownloadAttemptRepository } from '#infra/repositories/tweetDownloadAttempt'
-import { makeTweetDownloadSucceededNotice } from '#libs/webExtMessage'
+import { TweetDownloadSucceededMessage } from '#libs/webExtMessage'
 import { MockEventPublisher } from '#mocks/eventPublisher'
 import { MockDownloadRepo } from '#mocks/repositories/download'
 import { InMemoryStorageProxy } from '#mocks/storageProxy'
@@ -79,7 +79,7 @@ describe('trackTweetDownloadAttempt', () => {
 
       expect(broadcast.mock.calls).toEqual(
         'succeeded' in expected
-          ? [[makeTweetDownloadSucceededNotice('123')]]
+          ? [[TweetDownloadSucceededMessage.make({ tweetId: '123' })]]
           : []
       )
       expect(await attemptRepo.findByDownloadId(0)).toEqual(
@@ -108,7 +108,7 @@ describe('settleTweetDownloadAttempt', () => {
 
       expect(broadcast.mock.calls).toEqual(
         'succeeded' in expected
-          ? [[makeTweetDownloadSucceededNotice('123')]]
+          ? [[TweetDownloadSucceededMessage.make({ tweetId: '123' })]]
           : []
       )
       expect(await attemptRepo.findByDownloadId(0)).toEqual(

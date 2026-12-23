@@ -8,7 +8,7 @@ import type {
   TransactionIdKey,
 } from '#domain/repositories/xTransactionId'
 import { XTransactionId } from '#domain/valueObjects/xTransactionId'
-import { RequestTransactionIdMessage } from '#libs/webExtMessage/messages/requestTransactionId'
+import { RequestTransactionIdMessage } from '#libs/webExtMessage'
 import { toErrorResult, toSuccessResult } from '#utils/result'
 import type { Runtime } from 'webextension-polyfill'
 
@@ -83,7 +83,7 @@ export class XTransactionIdCache implements IXTransactionIdCache {
     const port = this.getPort()
     if (!port) return toErrorResult(new Error('No message port available'))
 
-    port.postMessage(new RequestTransactionIdMessage({ path, method }).toJSON())
+    port.postMessage(RequestTransactionIdMessage.make({ path, method }))
 
     try {
       const item = await this.waitForItem(key)

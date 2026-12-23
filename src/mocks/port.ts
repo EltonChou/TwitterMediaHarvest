@@ -8,6 +8,10 @@ import type { Runtime } from 'webextension-polyfill'
 
 export type MockPort = Runtime.Port & {
   postMessage: jest.Mock
+  onMessage: Runtime.Port['onMessage'] & {
+    /** Delivers a message to the listeners, as if the other end posted it. */
+    _trigger: (message: unknown) => Promise<void>
+  }
   onDisconnect: Runtime.Port['onDisconnect'] & { _trigger: () => void }
 }
 
@@ -15,6 +19,7 @@ export const makeMockPort = (
   name: MessagePortName,
   sender: Runtime.MessageSender = {}
 ): MockPort => {
+  const messageListeners: ((message: unknown) => unknown)[] = []
   const disconnectListeners: (() => void)[] = []
   return {
     name,
@@ -22,9 +27,14 @@ export const makeMockPort = (
     disconnect: jest.fn(),
     postMessage: jest.fn(),
     onMessage: {
-      addListener: jest.fn(),
+      addListener: jest.fn((listener: (message: unknown) => unknown) =>
+        messageListeners.push(listener)
+      ),
       removeListener: jest.fn(),
       hasListener: jest.fn(),
+      _trigger: async (message: unknown) => {
+        await Promise.all(messageListeners.map(l => l(message)))
+      },
     },
     onDisconnect: {
       addListener: (listener: () => void) => disconnectListeners.push(listener),

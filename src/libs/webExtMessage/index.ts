@@ -5,8 +5,17 @@
  */
 
 export * from './messages'
-export * from './sendMessage'
+export { defineMessage } from './defineMessage'
+export type {
+  InferMessage,
+  MessageDefinition,
+  WebExtMessage,
+} from './defineMessage'
+export { MessageDispatcher } from './dispatcher'
+export type { MessageHandler } from './dispatcher'
+export { sendExternalMessage } from './external'
+export type { WebExtExternalMessage } from './external'
 export { MessagePortName } from './port'
+export type { BroadcastToContentScripts } from './port'
 export { PortManager, getPortManager } from './portManager'
-export type { IPortManager, PortPayload } from './portManager'
-export * from './utils'
+export type { IPortManager, PostOptions } from './portManager'
