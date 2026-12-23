@@ -48,6 +48,14 @@ $harvest-yellow: rgb(241, 185, 26)
   &.error
     svg
       fill: red !important
+  // The browser took the files but has not saved them all; aria2 rests here.
+  &.accepted
+    svg
+      fill: rgb(0, 186, 124) !important
+  // No reply in time; a late reply still resolves it, so it is not an error.
+  &.timeout
+    svg
+      fill: rgb(255, 122, 0) !important
   &.success
     svg
       fill: rgb(0, 186, 124) !important
