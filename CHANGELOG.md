@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `Report issues` in the popup now opens the list of known bugs, and `Report issues` on the About page opens the bug report form with the extension version, browser and operating system already filled in.
 - Group the `Filename pattern` options into `Tweet info`, `Tweet time` and `Download time`, so they are easier to find.
 
+### Fixed
+
+- Fix importing a download history file exported by the extension failing when some entries have no thumbnail (introduced in v4.4.0).
+
 ## [4.5.15] - 2026-12-18
 
 ### Added
