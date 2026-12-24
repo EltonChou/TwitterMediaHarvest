@@ -105,6 +105,32 @@ describe('unit test for latest fetch tweet command', () => {
     }
   )
 
+  it('should return a successful result when the new-format response is ok', async () => {
+    const v2Body = fs.readFileSync(
+      path.resolve(
+        __dirname,
+        '..',
+        'parsers',
+        'v2',
+        'test-data',
+        'TweetResultByRestId.json'
+      ),
+      { encoding: 'utf-8' }
+    )
+    const command = new RestIdFetchTweetCommand({
+      tweetId: '2118667500439396698',
+      csrfToken: 'token',
+      cacheProvider: mockCache,
+    })
+
+    const result = await command.resolveResponse(
+      new Response(v2Body, { status: 200 })
+    )
+
+    expect(result.tweetResult.error).toBeUndefined()
+    expect(result.tweetResult.value?.id).toBe('2118667500439396698')
+  })
+
   it('should handle a parse error when body is not json', async () => {
     const command = new RestIdFetchTweetCommand({
       tweetId: '1587894226695884800',

@@ -15,6 +15,15 @@ import {
   retrieveTweetFromTweetResult,
   retrieveTweetsFromInstruction,
 } from '../parsers/v1/tweet'
+import {
+  isRestIdTweetBody as isRestIdTweetBodyV2,
+  isTweet as isTweetV2,
+} from '../parsers/v2/refinements'
+import {
+  parseTweet as parseTweetV2,
+  retrieveTweetFromTweetResult as retrieveTweetFromTweetResultV2,
+  tweetNodesFromInstruction,
+} from '../parsers/v2/tweet'
 import { GraphQLCommand, Query } from './graphql'
 import type {
   CacheAble,
@@ -63,6 +72,19 @@ export abstract class FetchTweetCommand
         : toErrorResult(new ParseTweetError('Invalid body'))
     }
 
+    // X may serve the new format for these endpoints (as it does to the
+    // page, whose responses are captured), so try it before the legacy one.
+    if (isRestIdTweetBodyV2(body)) {
+      const tweet = retrieveTweetFromTweetResultV2(
+        body.data.tweet_result_by_rest_id
+      )
+      return tweet.value
+        ? toSuccessResult(parseTweetV2(tweet.value))
+        : toErrorResult(
+            new ParseTweetError('Invalid body', { cause: tweet.error })
+          )
+    }
+
     if (isRestIdTweetBody(body)) {
       const tweet = retrieveTweetFromTweetResult(body.data.tweetResult)
       return tweet.value
@@ -73,6 +95,15 @@ export abstract class FetchTweetCommand
     }
 
     if (isTweetDetailBody(body)) {
+      const v2Instructions = body.data.threaded_conversation_with_injections_v2
+        .instructions as unknown as XApi.V2.Instruction[]
+      const [v2TargetTweet] = v2Instructions
+        .flatMap(tweetNodesFromInstruction)
+        .filter(isTweetV2)
+        .filter(tweet => tweet.rest_id === this.config.tweetId)
+
+      if (v2TargetTweet) return toSuccessResult(parseTweetV2(v2TargetTweet))
+
       const [addEntriesInstruction] =
         body.data.threaded_conversation_with_injections_v2.instructions.filter(
           Instruction.isTimelineAddEntries

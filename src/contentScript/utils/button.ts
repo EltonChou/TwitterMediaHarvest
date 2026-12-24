@@ -57,10 +57,16 @@ const buttonClickHandler = async (e: MouseEvent) => {
   const message = new DownloadTweetMediaMessage(value.mapBy(props => props))
   try {
     const response = await sendMessage(message)
+    if (response?.status !== 'ok') {
+      // eslint-disable-next-line no-console
+      console.error('Failed to download tweet media', response)
+    }
     setButtonStatus(
       response?.status === 'ok' ? ButtonStatus.Success : ButtonStatus.Error
     )(button)
-  } catch {
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.error(error)
     setButtonStatus(ButtonStatus.Error)(button)
   }
 }
