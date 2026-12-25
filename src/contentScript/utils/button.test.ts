@@ -126,6 +126,39 @@ describe('checkButtonStatus', () => {
       { dedupeMs: expect.any(Number) }
     )
   })
+
+  const statuses = [
+    ButtonStatus.Downloading,
+    ButtonStatus.Timeout,
+    ButtonStatus.Accepted,
+    ButtonStatus.Success,
+    ButtonStatus.Error,
+    ButtonStatus.Downloaded,
+  ]
+
+  it.each(statuses)(
+    'resets %s when a reused button moves to another tweet',
+    status => {
+      const button = makeButton(status)
+      registerButton('previous-tweet', button)
+      mockGetTweetInfo.mockReturnValue(toSuccessResult(generateTweetInfo()))
+
+      checkButtonStatus(button)
+
+      expect([...button.classList]).toEqual(['harvester'])
+    }
+  )
+
+  it.each(statuses)('keeps %s when the tweet is unchanged', status => {
+    const tweetInfo = generateTweetInfo()
+    const button = makeButton(status)
+    registerButton(tweetInfo.tweetId, button)
+    mockGetTweetInfo.mockReturnValue(toSuccessResult(tweetInfo))
+
+    checkButtonStatus(button)
+
+    expect([...button.classList]).toEqual(['harvester', status])
+  })
 })
 
 // ─── initButtonListeners ─────────────────────────────────────────────────────

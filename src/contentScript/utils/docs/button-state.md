@@ -76,9 +76,13 @@ Where the events come from ([`downloadStatus.ts`](../../downloadStatus.ts)):
   success or failure resolves them. The 30s timeout only covers the reply, so
   a long download is never timed out once accepted. Clicking either retries,
   which downloads the files again if the first download was only slow.
-- **A result is never overwritten.** `success`, `error` and `downloaded`
-  only change on a new click.
+- **A result is never overwritten by an event.** `success`, `error` and
+  `downloaded` only change on a new click, or when the button moves to another
+  tweet.
 - **A button belongs to one tweet.** Registering it under another tweet (photo
   mode reuses buttons) moves it, so the old tweet's events no longer reach it.
+  `checkButtonStatus` also resets a moved button to Idle, then the history check
+  marks it `downloaded` if needed. Moving between photos of one tweet keeps the
+  status.
 - **Removed buttons are never held.** Events look buttons up in the page, so
   tweets that X removes while scrolling can be garbage collected.

@@ -191,6 +191,11 @@ export const checkButtonStatus = <T extends ButtonElement>(button: T): T => {
     getTweetInfoFromArticleChildElement(button)
   if (error) return button
 
+  // Photo mode reuses the button, so its status may belong to another tweet.
+  const previousTweetId = button.dataset[TWEET_ID_CRITERIA]
+  if (previousTweetId !== undefined && previousTweetId !== tweetInfo.tweetId)
+    cleanButtonStatus(button)
+
   registerButton(tweetInfo.tweetId, button)
   getPortManager().postMessage(
     MessagePortName.ContentScript,
