@@ -19,7 +19,7 @@ import { getTweetInfoFromArticleChildElement } from './article'
 import {
   ButtonStatus,
   checkButtonStatus,
-  getButtonRegistry,
+  getButtons,
   initButtonListeners,
   makeButtonListener,
   registerButton,
@@ -60,24 +60,21 @@ afterEach(() => {
   jest.useRealTimers()
 })
 
-// ─── registry ────────────────────────────────────────────────────────────────
+// ─── registration ────────────────────────────────────────────────────────────
 
-describe('registerButton / getButtonRegistry', () => {
-  it('adds button to the registry under the correct tweetId', () => {
+describe('registerButton / getButtons', () => {
+  it('finds a button by its tweetId', () => {
     const button = makeButton()
     registerButton('tweet-1', button)
-    expect(getButtonRegistry().get('tweet-1')).toContain(button)
+    expect(getButtons('tweet-1')).toEqual([button])
   })
 
-  it('accumulates multiple buttons for the same tweetId', () => {
+  it('finds every button of the same tweetId', () => {
     const b1 = makeButton()
     const b2 = makeButton()
     registerButton('tweet-2', b1)
     registerButton('tweet-2', b2)
-    const set = getButtonRegistry().get('tweet-2')!
-    expect(set.size).toBe(2)
-    expect(set).toContain(b1)
-    expect(set).toContain(b2)
+    expect(getButtons('tweet-2')).toEqual([b1, b2])
   })
 
   it('moves a reused button from its previous tweetId', () => {
@@ -85,15 +82,20 @@ describe('registerButton / getButtonRegistry', () => {
     registerButton('tweet-moved-a', button)
     registerButton('tweet-moved-b', button)
 
-    expect(getButtonRegistry().get('tweet-moved-a')).not.toContain(button)
-    expect(getButtonRegistry().get('tweet-moved-b')).toContain(button)
+    expect(getButtons('tweet-moved-a')).toEqual([])
+    expect(getButtons('tweet-moved-b')).toEqual([button])
   })
 
-  it('returns the live registry map', () => {
+  it('does not find a button whose tweet was removed from the page', () => {
+    const article = document.createElement('article')
+    document.body.appendChild(article)
     const button = makeButton()
-    const registry = getButtonRegistry()
-    registerButton('tweet-3', button)
-    expect(registry.get('tweet-3')).toContain(button)
+    article.appendChild(button)
+    registerButton('tweet-unmounted', button)
+
+    article.remove()
+
+    expect(getButtons('tweet-unmounted')).toEqual([])
   })
 })
 
@@ -117,7 +119,7 @@ describe('checkButtonStatus', () => {
 
     checkButtonStatus(button)
 
-    expect(getButtonRegistry().get(tweetInfo.tweetId)).toContain(button)
+    expect(getButtons(tweetInfo.tweetId)).toEqual([button])
     expect(mockPostMessage).toHaveBeenCalledExactlyOnceWith(
       'content-script',
       CheckDownloadHistoryMessage.make({ tweetId: tweetInfo.tweetId }),
@@ -229,7 +231,7 @@ describe('initButtonListeners', () => {
     ).not.toThrow()
   })
 
-  it('drops buttons that were removed from the page', () => {
+  it('ignores buttons that were removed from the page', () => {
     const tweetId = 'tweet-removed'
     const kept = makeButton()
     const removed = makeButton()
@@ -241,7 +243,6 @@ describe('initButtonListeners', () => {
 
     expect(kept.classList).toContain(ButtonStatus.Downloaded)
     expect(removed.classList).not.toContain(ButtonStatus.Downloaded)
-    expect(getButtonRegistry().get(tweetId)).toEqual(new Set([kept]))
   })
 })
 
@@ -299,7 +300,7 @@ describe('makeButtonListener / buttonClickHandler', () => {
 
     clickButton(button)
 
-    expect(getButtonRegistry().get(tweetInfo.tweetId)).toContain(button)
+    expect(getButtons(tweetInfo.tweetId)).toEqual([button])
   })
 
   it('sets Timeout status when no download result arrives within 30s', () => {

@@ -4,10 +4,11 @@ State changes of the download button in [`button.ts`](../button.ts).
 The status is a CSS class on the button; _Idle_ means none of the
 `ButtonStatus` classes is set.
 
-Buttons are registered by tweet ID (by `checkButtonStatus` and on click).
+Buttons are registered by tweet ID (by `checkButtonStatus` and on click): the ID
+is stored on the button as `data-harvest-tweet-id`.
 Port messages are turned into `contentScriptBus` events by
 [`downloadStatus.ts`](../../downloadStatus.ts), and each event updates every
-registered button of that tweet, in every tab.
+button of that tweet on the page, in every tab.
 
 ```mermaid
 stateDiagram-v2
@@ -79,5 +80,5 @@ Where the events come from ([`downloadStatus.ts`](../../downloadStatus.ts)):
   only change on a new click.
 - **A button belongs to one tweet.** Registering it under another tweet (photo
   mode reuses buttons) moves it, so the old tweet's events no longer reach it.
-- **Removed buttons are dropped** from the registry when their tweet gets an
-  event.
+- **Removed buttons are never held.** Events look buttons up in the page, so
+  tweets that X removes while scrolling can be garbage collected.

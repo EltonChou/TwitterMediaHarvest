@@ -12,6 +12,7 @@ import {
   getPortManager,
 } from '#libs/webExtMessage'
 import { getTweetInfoFromArticleChildElement } from './article'
+import { $$ } from 'select-dom'
 
 type ButtonElement = HTMLElement
 
@@ -86,39 +87,19 @@ const isIdleButton = (button: ButtonElement) =>
   !isDownloadedButton(button) &&
   !isTimeoutButton(button)
 
-export const { registerButton, getButtons, getButtonRegistry } = (() => {
-  const registry = new Map<string, Set<ButtonElement>>()
-  const tweetIdOf = new WeakMap<ButtonElement, string>()
-  return {
-    /** A button belongs to one tweet: re-registering moves it (photo mode reuses buttons). */
-    registerButton(tweetId: string, button: ButtonElement): void {
-      const previousTweetId = tweetIdOf.get(button)
-      if (previousTweetId !== undefined && previousTweetId !== tweetId)
-        registry.get(previousTweetId)?.delete(button)
-      tweetIdOf.set(button, tweetId)
+const TWEET_ID_CRITERIA = 'harvestTweetId'
 
-      let buttons = registry.get(tweetId)
-      if (!buttons) {
-        buttons = new Set()
-        registry.set(tweetId, buttons)
-      }
-      buttons.add(button)
-    },
-    /** Also drops buttons that were removed from the page. */
-    getButtons(tweetId: string): ReadonlySet<ButtonElement> {
-      const buttons = registry.get(tweetId)
-      if (!buttons) return new Set()
-      // ponytail: prunes only on lookup; tweets that never get an event keep their removed buttons
-      for (const button of buttons)
-        if (!button.isConnected) buttons.delete(button)
-      if (buttons.size === 0) registry.delete(tweetId)
-      return buttons
-    },
-    getButtonRegistry(): ReadonlyMap<string, ReadonlySet<ButtonElement>> {
-      return registry
-    },
-  }
-})()
+/** A button belongs to one tweet: re-registering moves it (photo mode reuses buttons). */
+export const registerButton = (tweetId: string, button: ButtonElement) => {
+  button.dataset[TWEET_ID_CRITERIA] = tweetId
+}
+
+/**
+ * Looks buttons up in the page instead of keeping references to them, which
+ * would keep the tweets that X removes while scrolling in memory.
+ */
+export const getButtons = (tweetId: string): ButtonElement[] =>
+  $$<ButtonElement>(`.harvester[data-harvest-tweet-id="${tweetId}"]`)
 
 const DOWNLOAD_TIMEOUT = TimeHelper.second(30)
 
