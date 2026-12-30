@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-21 05:41+0800\n"
+"Project-Id-Version: twitter-media-harvest (4.5.16)\n"
+"POT-Creation-Date: 2026-12-21 05:43+0800\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Translators <noreply@example.com>\n"
 "Language-Team: Italian\n"
@@ -729,22 +729,22 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "Mostra NSFW in automatico"
 
-#: src/pages/app/Popup.tsx:210
+#: src/pages/app/Popup.tsx:211
 msgctxt "popup"
 msgid "Buy me a coffee!"
 msgstr "Offrimi un caffè!"
 
-#: src/pages/app/Popup.tsx:192
+#: src/pages/app/Popup.tsx:193
 msgctxt "popup"
 msgid "Changelog"
 msgstr "Registro delle modifiche"
 
-#: src/pages/app/Popup.tsx:122
+#: src/pages/app/Popup.tsx:119
 msgctxt "popup"
 msgid "Rate it"
 msgstr "Valuta"
 
-#: src/pages/app/Popup.tsx:129
+#: src/pages/app/Popup.tsx:130
 msgctxt "popup"
 msgid "Report issues"
 msgstr "Segnala problemi"
