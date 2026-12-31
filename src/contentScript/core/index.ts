@@ -44,7 +44,8 @@ const makeHarvester = (article: HTMLElement) => {
         parseLinks(getTweetIdFromLink),
         O.toUndefined
       )
-      console.error(getError(result), { tweetId, article })
+      // eslint-disable-next-line no-console
+      console.warn(getError(result), { tweetId, article })
     }
   }
 }
