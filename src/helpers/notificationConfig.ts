@@ -7,6 +7,7 @@ import type { Factory } from '#domain/factories/base'
 import type { PropsOf } from '#domain/valueObjects/base'
 import type { TweetInfo } from '#domain/valueObjects/tweetInfo'
 import { getText } from '#libs/i18n'
+import { explainInterruptReason } from './interruptReason'
 import {
   DownloadNotificationButton,
   FilenameNotificationButton,
@@ -60,17 +61,20 @@ export const enum MediaDownloadNotificationErrorButton {
 export class MediaDownloadNotificationConfig {
   static error(
     tweetInfo: PropsOf<TweetInfo>,
-    eventTime: Date
+    eventTime: Date,
+    reason: Error | string
   ): Notifications.CreateNotificationOptions {
     const info = getText(
       'Media in {{account}}({{tweet-id}}) download failed.',
       'notification:download',
       { account: tweetInfo.screenName, 'tweet-id': tweetInfo.tweetId }
     )
+    const explanation = explainInterruptReason(reason)
 
     return createNotificationOptions({
       title: getText('Download failed', 'notification:download'),
-      message: info,
+      // Reason goes first, so it stays visible when the message is truncated.
+      message: explanation ? `${explanation}\n${info}` : info,
       eventTime: eventTime.getTime(),
       buttons: buildNotificationButtons([
         [

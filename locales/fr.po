@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.16)\n"
-"POT-Creation-Date: 2026-12-22 02:50+0800\n"
+"POT-Creation-Date: 2027-01-01 15:43+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -85,27 +85,92 @@ msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Scan completed."
 msgstr "Analyse terminée."
 
-#: src/helpers/notificationConfig.ts:125
+#: src/helpers/notificationConfig.ts:129
 msgctxt "notification:download"
 msgid "API Rate limit exceeded."
 msgstr "Limite de requêtes API dépassée."
 
-#: src/helpers/notificationConfig.ts:72
+#: src/helpers/interruptReason.ts:71
+msgctxt "notification:download"
+msgid "Could not connect to the server securely."
+msgstr "Impossible de se connecter au serveur de manière sécurisée."
+
+#: src/helpers/notificationConfig.ts:75
 msgctxt "notification:download"
 msgid "Download failed"
 msgstr "Échec du téléchargement"
 
-#: src/helpers/notificationConfig.ts:65
+#: src/helpers/notificationConfig.ts:67
 msgctxt "notification:download"
 msgid "Media in {{account}}({{tweet-id}}) download failed."
 msgstr "Le téléchargement des médias dans {{account}} ({{tweet-id}}) a échoué."
 
-#: src/helpers/notificationConfig.ts:124
+#: src/helpers/interruptReason.ts:24
+msgctxt "notification:download"
+msgid "No permission to save to the download folder."
+msgstr "Aucune autorisation d'enregistrer dans le dossier de téléchargement."
+
+#: src/helpers/interruptReason.ts:29
+msgctxt "notification:download"
+msgid "Not enough disk space."
+msgstr "Espace disque insuffisant."
+
+#: src/helpers/interruptReason.ts:87
+msgctxt "notification:download"
+msgid "The browser was closed before the download finished."
+msgstr "Le navigateur a été fermé avant la fin du téléchargement."
+
+#: src/helpers/interruptReason.ts:55
+msgctxt "notification:download"
+msgid "The download link is invalid or not allowed."
+msgstr "Le lien de téléchargement est invalide ou non autorisé."
+
+#: src/helpers/interruptReason.ts:22
+msgctxt "notification:download"
+msgid "The file could not be saved."
+msgstr "Impossible d'enregistrer le fichier."
+
+#: src/helpers/interruptReason.ts:36
+msgctxt "notification:download"
+msgid "The file is too large for this drive."
+msgstr "Le fichier est trop volumineux pour ce disque."
+
+#: src/helpers/interruptReason.ts:43
+msgctxt "notification:download"
+msgid "The file was blocked by the browser or security software."
+msgstr "Le fichier a été bloqué par le navigateur ou un logiciel de sécurité."
+
+#: src/helpers/interruptReason.ts:31
+msgctxt "notification:download"
+msgid "The filename or folder path is too long."
+msgstr "Le nom du fichier ou le chemin du dossier est trop long."
+
+#: src/helpers/interruptReason.ts:60
+msgctxt "notification:download"
+msgid "The media could not be found on the server."
+msgstr "Le média est introuvable sur le serveur."
+
+#: src/helpers/interruptReason.ts:50
+msgctxt "notification:download"
+msgid "The network connection failed or timed out."
+msgstr "La connexion réseau a échoué ou a expiré."
+
+#: src/helpers/interruptReason.ts:66
+msgctxt "notification:download"
+msgid "The server denied access to the media."
+msgstr "Le serveur a refusé l'accès au média."
+
+#: src/helpers/interruptReason.ts:81
+msgctxt "notification:download"
+msgid "The server is unavailable or returned an error."
+msgstr "Le serveur est indisponible ou a renvoyé une erreur."
+
+#: src/helpers/notificationConfig.ts:128
 msgctxt "notification:download"
 msgid "Too many requests"
 msgstr "Trop de requêtes"
 
-#: src/helpers/notificationConfig.ts:209
+#: src/helpers/notificationConfig.ts:213
 msgctxt "notification:filename"
 msgid ""
 "The filename is modified by other extensions, please check extensions' "
@@ -114,7 +179,7 @@ msgstr ""
 "Le nom de fichier a été modifié par d'autres extensions — vérifiez leurs "
 "paramètres."
 
-#: src/helpers/notificationConfig.ts:208
+#: src/helpers/notificationConfig.ts:212
 msgctxt "notification:filename"
 msgid "WARNING: Filename is modified"
 msgstr "ATTENTION : le nom du fichier a été modifié"
@@ -129,24 +194,24 @@ msgctxt "notification:filename:button"
 msgid "Ignore"
 msgstr "Ignorer"
 
-#: src/helpers/notificationConfig.ts:186
+#: src/helpers/notificationConfig.ts:190
 msgctxt "notification:parseTweetInfo"
 msgid "Failed to parse tweet information"
 msgstr "Échec de l'analyse des informations du tweet"
 
-#: src/helpers/notificationConfig.ts:190
+#: src/helpers/notificationConfig.ts:194
 msgctxt "notification:parseTweetInfo"
 msgid "Failed to parse tweet information. Please report bug to developer."
 msgstr ""
 "Échec de l'analyse des informations du tweet. Veuillez signaler le bug au "
 "développeur."
 
-#: src/helpers/notificationConfig.ts:234
+#: src/helpers/notificationConfig.ts:238
 msgctxt "notification:quota"
 msgid "Download Quota Warning"
 msgstr "Avertissement : quota de téléchargement"
 
-#: src/helpers/notificationConfig.ts:235
+#: src/helpers/notificationConfig.ts:239
 msgctxt "notification:quota"
 msgid "Remaining quota: {{quota}}. Resets at {{time}}"
 msgstr "Quota restant : {{quota}}. Réinitialisation à {{time}}"
@@ -161,42 +226,42 @@ msgctxt "notification:tweet:button"
 msgid "View"
 msgstr "Afficher"
 
-#: src/helpers/notificationConfig.ts:160
+#: src/helpers/notificationConfig.ts:164
 msgctxt "notification:tweetFetch"
 msgid "Forbidden"
 msgstr "Accès refusé"
 
-#: src/helpers/notificationConfig.ts:148
+#: src/helpers/notificationConfig.ts:152
 msgctxt "notification:tweetFetch"
 msgid "Please check your login session and your permission."
 msgstr "Veuillez vérifier votre session et vos autorisations."
 
-#: src/helpers/notificationConfig.ts:176
+#: src/helpers/notificationConfig.ts:180
 msgctxt "notification:tweetFetch"
 msgid "Please contact with developer."
 msgstr "Veuillez contacter le développeur."
 
-#: src/helpers/notificationConfig.ts:134
+#: src/helpers/notificationConfig.ts:138
 msgctxt "notification:tweetFetch"
 msgid "The tweet cannot be found"
 msgstr "Le tweet est introuvable"
 
-#: src/helpers/notificationConfig.ts:135
+#: src/helpers/notificationConfig.ts:139
 msgctxt "notification:tweetFetch"
 msgid "The tweet might be deleted."
 msgstr "Le tweet a peut-être été supprimé."
 
-#: src/helpers/notificationConfig.ts:147
+#: src/helpers/notificationConfig.ts:151
 msgctxt "notification:tweetFetch"
 msgid "Unauthorized"
 msgstr "Non autorisé"
 
-#: src/helpers/notificationConfig.ts:173
+#: src/helpers/notificationConfig.ts:177
 msgctxt "notification:tweetFetch"
 msgid "Unknown Error ({{code}})"
 msgstr "Erreur inconnue ({{code}})"
 
-#: src/helpers/notificationConfig.ts:161
+#: src/helpers/notificationConfig.ts:165
 msgctxt "notification:tweetFetch"
 msgid "Your login session might be expired, please refresh the session."
 msgstr "Votre session a peut-être expiré, veuillez actualiser la session."

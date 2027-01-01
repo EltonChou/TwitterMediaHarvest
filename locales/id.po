@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.16)\n"
-"POT-Creation-Date: 2026-12-22 02:50+0800\n"
+"POT-Creation-Date: 2027-01-01 15:43+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -84,34 +84,99 @@ msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Scan completed."
 msgstr "Pemindaian selesai."
 
-#: src/helpers/notificationConfig.ts:125
+#: src/helpers/notificationConfig.ts:129
 msgctxt "notification:download"
 msgid "API Rate limit exceeded."
 msgstr "Batas permintaan API terlampaui."
 
-#: src/helpers/notificationConfig.ts:72
+#: src/helpers/interruptReason.ts:71
+msgctxt "notification:download"
+msgid "Could not connect to the server securely."
+msgstr "Tidak dapat terhubung ke server dengan aman."
+
+#: src/helpers/notificationConfig.ts:75
 msgctxt "notification:download"
 msgid "Download failed"
 msgstr "Unduhan gagal"
 
-#: src/helpers/notificationConfig.ts:65
+#: src/helpers/notificationConfig.ts:67
 msgctxt "notification:download"
 msgid "Media in {{account}}({{tweet-id}}) download failed."
 msgstr "Gagal mengunduh media di {{account}}({{tweet-id}})."
 
-#: src/helpers/notificationConfig.ts:124
+#: src/helpers/interruptReason.ts:24
+msgctxt "notification:download"
+msgid "No permission to save to the download folder."
+msgstr "Tidak ada izin untuk menyimpan ke folder unduhan."
+
+#: src/helpers/interruptReason.ts:29
+msgctxt "notification:download"
+msgid "Not enough disk space."
+msgstr "Ruang disk tidak cukup."
+
+#: src/helpers/interruptReason.ts:87
+msgctxt "notification:download"
+msgid "The browser was closed before the download finished."
+msgstr "Browser ditutup sebelum unduhan selesai."
+
+#: src/helpers/interruptReason.ts:55
+msgctxt "notification:download"
+msgid "The download link is invalid or not allowed."
+msgstr "Tautan unduhan tidak valid atau tidak diizinkan."
+
+#: src/helpers/interruptReason.ts:22
+msgctxt "notification:download"
+msgid "The file could not be saved."
+msgstr "File tidak dapat disimpan."
+
+#: src/helpers/interruptReason.ts:36
+msgctxt "notification:download"
+msgid "The file is too large for this drive."
+msgstr "File terlalu besar untuk drive ini."
+
+#: src/helpers/interruptReason.ts:43
+msgctxt "notification:download"
+msgid "The file was blocked by the browser or security software."
+msgstr "File diblokir oleh browser atau perangkat lunak keamanan."
+
+#: src/helpers/interruptReason.ts:31
+msgctxt "notification:download"
+msgid "The filename or folder path is too long."
+msgstr "Nama file atau jalur folder terlalu panjang."
+
+#: src/helpers/interruptReason.ts:60
+msgctxt "notification:download"
+msgid "The media could not be found on the server."
+msgstr "Media tidak ditemukan di server."
+
+#: src/helpers/interruptReason.ts:50
+msgctxt "notification:download"
+msgid "The network connection failed or timed out."
+msgstr "Koneksi jaringan gagal atau waktunya habis."
+
+#: src/helpers/interruptReason.ts:66
+msgctxt "notification:download"
+msgid "The server denied access to the media."
+msgstr "Server menolak akses ke media."
+
+#: src/helpers/interruptReason.ts:81
+msgctxt "notification:download"
+msgid "The server is unavailable or returned an error."
+msgstr "Server tidak tersedia atau mengembalikan kesalahan."
+
+#: src/helpers/notificationConfig.ts:128
 msgctxt "notification:download"
 msgid "Too many requests"
 msgstr "Terlalu banyak permintaan"
 
-#: src/helpers/notificationConfig.ts:209
+#: src/helpers/notificationConfig.ts:213
 msgctxt "notification:filename"
 msgid ""
 "The filename is modified by other extensions, please check extensions' "
 "settings."
 msgstr "Nama file diubah oleh ekstensi lain, silakan periksa pengaturan ekstensi."
 
-#: src/helpers/notificationConfig.ts:208
+#: src/helpers/notificationConfig.ts:212
 msgctxt "notification:filename"
 msgid "WARNING: Filename is modified"
 msgstr "PERINGATAN: Nama file diubah"
@@ -126,22 +191,22 @@ msgctxt "notification:filename:button"
 msgid "Ignore"
 msgstr "Abaikan"
 
-#: src/helpers/notificationConfig.ts:186
+#: src/helpers/notificationConfig.ts:190
 msgctxt "notification:parseTweetInfo"
 msgid "Failed to parse tweet information"
 msgstr "Gagal membaca informasi tweet"
 
-#: src/helpers/notificationConfig.ts:190
+#: src/helpers/notificationConfig.ts:194
 msgctxt "notification:parseTweetInfo"
 msgid "Failed to parse tweet information. Please report bug to developer."
 msgstr "Gagal membaca informasi tweet. Silakan laporkan bug ke pengembang."
 
-#: src/helpers/notificationConfig.ts:234
+#: src/helpers/notificationConfig.ts:238
 msgctxt "notification:quota"
 msgid "Download Quota Warning"
 msgstr "Peringatan Kuota Unduhan"
 
-#: src/helpers/notificationConfig.ts:235
+#: src/helpers/notificationConfig.ts:239
 msgctxt "notification:quota"
 msgid "Remaining quota: {{quota}}. Resets at {{time}}"
 msgstr "Sisa kuota: {{quota}}. Diatur ulang pada {{time}}"
@@ -156,42 +221,42 @@ msgctxt "notification:tweet:button"
 msgid "View"
 msgstr "Lihat"
 
-#: src/helpers/notificationConfig.ts:160
+#: src/helpers/notificationConfig.ts:164
 msgctxt "notification:tweetFetch"
 msgid "Forbidden"
 msgstr "Dilarang"
 
-#: src/helpers/notificationConfig.ts:148
+#: src/helpers/notificationConfig.ts:152
 msgctxt "notification:tweetFetch"
 msgid "Please check your login session and your permission."
 msgstr "Silakan periksa sesi login dan izin Anda."
 
-#: src/helpers/notificationConfig.ts:176
+#: src/helpers/notificationConfig.ts:180
 msgctxt "notification:tweetFetch"
 msgid "Please contact with developer."
 msgstr "Silakan hubungi pengembang."
 
-#: src/helpers/notificationConfig.ts:134
+#: src/helpers/notificationConfig.ts:138
 msgctxt "notification:tweetFetch"
 msgid "The tweet cannot be found"
 msgstr "Tweet tidak dapat ditemukan"
 
-#: src/helpers/notificationConfig.ts:135
+#: src/helpers/notificationConfig.ts:139
 msgctxt "notification:tweetFetch"
 msgid "The tweet might be deleted."
 msgstr "Tweet mungkin telah dihapus."
 
-#: src/helpers/notificationConfig.ts:147
+#: src/helpers/notificationConfig.ts:151
 msgctxt "notification:tweetFetch"
 msgid "Unauthorized"
 msgstr "Tidak diizinkan"
 
-#: src/helpers/notificationConfig.ts:173
+#: src/helpers/notificationConfig.ts:177
 msgctxt "notification:tweetFetch"
 msgid "Unknown Error ({{code}})"
 msgstr "Kesalahan Tidak Dikenal ({{code}})"
 
-#: src/helpers/notificationConfig.ts:161
+#: src/helpers/notificationConfig.ts:165
 msgctxt "notification:tweetFetch"
 msgid "Your login session might be expired, please refresh the session."
 msgstr "Sesi login Anda mungkin telah kedaluwarsa, silakan muat ulang sesi."

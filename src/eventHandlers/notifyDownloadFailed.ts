@@ -22,7 +22,8 @@ export const notifyDownloadFailed =
     const tweetInfo = event.tweetInfo.mapBy(props => props)
     const notificationConfig = MediaDownloadNotificationConfig.error(
       tweetInfo,
-      event.occuredAt
+      event.occuredAt,
+      event.reason
     )
 
     await notifier.notify(

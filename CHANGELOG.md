@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - The download button now shows a green arrow once the download starts and the green archive icon only after every file is saved. With aria2 it stays on the green arrow, since aria2 does not report when files are saved.
 - The download button now turns red when a file fails partway, instead of still showing success.
 - The download button now turns orange when the extension does not respond within 30 seconds. It still updates if the response arrives late, and can be clicked to try again.
+- The `Download failed` notification now explains why the download failed, such as not enough disk space, a network problem or media missing from the server.
 
 ### Fixed
 

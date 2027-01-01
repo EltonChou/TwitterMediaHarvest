@@ -4,6 +4,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 import { DomainEventPublisher } from '#domain/eventPublisher'
+import InterruptReason from '#enums/InterruptReason'
 import {
   broadcastBrowserDownloadDispatchFailed,
   broadcastDownloadFailed,
@@ -52,7 +53,7 @@ import { getPortRegistry } from './portRegistry'
 import { metrics } from '@sentry/browser'
 import { runtime } from 'webextension-polyfill'
 
-const INTERRUPT_REASONS_TO_IGNORE = ['USER_CANCELED'] as const
+const INTERRUPT_REASONS_TO_IGNORE = [InterruptReason.UserCanceled] as const
 
 const initEventPublisher = (eventPublisher?: DomainEventPublisher) => {
   const publisher = eventPublisher ?? getEventPublisher()
