@@ -1,19 +1,24 @@
+$scrollbar-track-color: #f1f1f120
+$scrollbar-thumb-color: #888888a1
+$scrollbar-thumb-hover-color: #555
+$scrollbar-corner-color: #1e1e1e00
+
 ::-webkit-scrollbar
   width: 5px
   height: 5px
 
 /* Track */
 ::-webkit-scrollbar-track
-  background: #f1f1f120
+  background: $scrollbar-track-color
 
 /* Handle */
 ::-webkit-scrollbar-thumb
-  background: #888888a1
+  background: $scrollbar-thumb-color
   border-radius: 10px
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover
-  background: #555
+  background: $scrollbar-thumb-hover-color
 
 ::-webkit-scrollbar-corner
-  background: #1e1e1e00
+  background: $scrollbar-corner-color

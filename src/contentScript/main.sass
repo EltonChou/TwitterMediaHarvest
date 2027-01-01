@@ -1,4 +1,21 @@
 $harvest-yellow: rgb(241, 185, 26)
+$white: rgb(255, 255, 255)
+
+// Button status
+$spinner-blue: rgb(29, 161, 242)
+$success-green: rgb(0, 186, 124)
+$timeout-orange: rgb(255, 122, 0)
+$error-red: red
+
+// Icon background on hover and press
+$harvest-yellow-hover-bg: rgba($harvest-yellow, 0.1)
+$harvest-yellow-active-bg: rgba($harvest-yellow, 0.2)
+$white-hover-bg: rgba($white, 0.1)
+$white-active-bg: rgba($white, 0.2)
+
+// TweetDeck icons
+$deck-dark-gray: #8899a6
+$deck-light-gray: #aab8c2
 
 @keyframes spin
   from
@@ -7,7 +24,7 @@ $harvest-yellow: rgb(241, 185, 26)
     transform: rotate(360deg)
 
 =loading-spin
-  fill: rgb(29, 161, 242)
+  fill: $spinner-blue
   animation-name: spin
   animation-duration: 800ms
   animation-iteration-count: infinite
@@ -47,18 +64,18 @@ $harvest-yellow: rgb(241, 185, 26)
 
   &.error
     svg
-      fill: red !important
+      fill: $error-red !important
   // The browser took the files but has not saved them all; aria2 rests here.
   &.accepted
     svg
-      fill: rgb(0, 186, 124) !important
+      fill: $success-green !important
   // No reply in time; a late reply still resolves it, so it is not an error.
   &.timeout
     svg
-      fill: rgb(255, 122, 0) !important
+      fill: $timeout-orange !important
   &.success
     svg
-      fill: rgb(0, 186, 124) !important
+      fill: $success-green !important
     +archived
 
 .harvester
@@ -92,9 +109,9 @@ $harvest-yellow: rgb(241, 185, 26)
     article &
       margin-inline-start: 12px
       &:hover .photoBG
-        background: rgba(241, 185, 26, 0.1)
+        background: $harvest-yellow-hover-bg
       &:hover:active .photoBG
-        background: rgba(241, 185, 26, 0.2)
+        background: $harvest-yellow-active-bg
     // justify-content: flex-end
     // flex-grow: 0.4
     // padding-left: 0.85rem;
@@ -105,7 +122,7 @@ $harvest-yellow: rgb(241, 185, 26)
     inset-block-start: 6px
     inset-inline-end: 6px
     z-index: 1
-    color: rgb(255, 255, 255)
+    color: $white
     // No backdrop, which would stand out; the shadow outlines the icon on bright photos.
     .tileIcon
       filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.9)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6))
@@ -122,14 +139,14 @@ $harvest-yellow: rgb(241, 185, 26)
       fill: $harvest-yellow
   &:hover
     .photoBG
-      background: rgba(255, 255, 255, 0.1)
+      background: $white-hover-bg
     .statusBG, .streamBG
-      background: rgba(241, 185, 26, 0.1)
+      background: $harvest-yellow-hover-bg
   &:hover:active
     .photoBG
-      background: rgba(255, 255, 255, 0.2)
+      background: $white-active-bg
     .statusBG, .streamBG
-      background: rgba(241, 185, 26, 0.2)
+      background: $harvest-yellow-active-bg
 
 [role="listitem"][data-harvest-article]
   position: relative
@@ -141,7 +158,7 @@ $harvest-yellow: rgb(241, 185, 26)
     padding-inline: 4px
 
 .photoColor
-  color: rgb(255, 255, 255) !important
+  color: $white !important
   // color: rgb(241, 185, 26)
 
 .statusColor, .streamColor
@@ -151,11 +168,11 @@ $harvest-yellow: rgb(241, 185, 26)
 // tweetdeck
 =dark-deck-harvester
   svg
-    fill: #8899a6
+    fill: $deck-dark-gray
 
 =light-deck-harvester
   svg
-    fill: #aab8c2
+    fill: $deck-light-gray
 
 =hover-deck-harvester
   svg
