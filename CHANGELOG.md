@@ -10,6 +10,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Add download button to the top-right corner of each image in the profile media grid, so tweets can be downloaded without opening them.
+- Update every download button of the same tweet together, including in other tabs, when it is downloaded.
+
+### Changed
+
+- The download button now shows a green arrow once the download starts and the green archive icon only after every file is saved. With aria2 it stays on the green arrow, since aria2 does not report when files are saved.
+- The download button now turns red when a file fails partway, instead of still showing success.
+- The download button now turns orange when the extension does not respond within 30 seconds. It still updates if the response arrives late, and can be clicked to try again.
+
+### Fixed
+
+- Fix missing notifications when a file fails, or is renamed by another extension, before the tweet's other files have started downloading (introduced in v4.3.0).
 
 ## [4.5.16] - 2026-12-30
 
