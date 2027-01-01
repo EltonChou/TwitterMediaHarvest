@@ -95,3 +95,22 @@ it('should remove the identity and state of the sample button', () => {
   expect(button).toHaveAttribute('tabindex', '-1')
   expect(sample).toHaveAttribute('id', 'base-ui-1')
 })
+
+it('can make harvest button in a media grid tile', () => {
+  document.body.innerHTML = `
+  <div role="list"><div role="listitem" data-testid="tile">
+    <div role="link">
+      <a href="/SpaceX/status/1"></a>
+      <a href="/SpaceX/status/1/photo/1"><img /></a>
+    </div>
+  </div></div>`
+  const tile = screen.getByTestId('tile')
+
+  expect(isSuccessResult(makeHarvestButton(tile)())).toBeTrue()
+
+  const button = screen.getByTestId('harvester-button')
+  // Outside the tile's link, so X does not open the tweet.
+  expect(button.parentElement).toBe(tile)
+  expect(button).toHaveClass('harvester', 'tile')
+  expect(button.querySelectorAll('svg.tileIcon path')).toHaveLength(3)
+})

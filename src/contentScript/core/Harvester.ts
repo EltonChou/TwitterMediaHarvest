@@ -84,12 +84,32 @@ const getSampleButton = (article: HTMLElement) =>
     E.fromNullable('Failed to get sample button')
   )
 
+/** A media tile has no action bar, so there is no button to copy the look from. */
+const makeTileButton = () =>
+  pipe(
+    createElementFromHTML('<div><svg class="tileIcon"></svg></div>'),
+    E.fromPredicate(
+      (el): el is HTMLElement => el instanceof HTMLElement,
+      () => 'Failed to create tile button.'
+    )
+  )
+
+const makeWipButton = (mode: TweetMode) => (article: HTMLElement) =>
+  mode === 'tile'
+    ? makeTileButton()
+    : pipe(article, getSampleButton, E.map(bleachButton))
+
+/**
+ * The tile itself holds the button: inside the tile's link, X would open the
+ * tweet on key presses and middle clicks.
+ */
+const getButtonContainer = (mode: TweetMode) => (article: HTMLElement) =>
+  mode === 'tile' ? E.right(article) : getActionBar(article)
+
 const makeButton = (mode: TweetMode) => (article: HTMLElement) =>
   pipe(
     E.Do,
-    E.bind('wipButton', () =>
-      pipe(article, getSampleButton, E.flatMap(flow(bleachButton, E.of)))
-    ),
+    E.bind('wipButton', () => makeWipButton(mode)(article)),
     E.tap(({ wipButton }) =>
       pipe(wipButton, getIcon, E.flatMap(flow(swapIcon)))
     ),
@@ -105,11 +125,13 @@ export const makeHarvestButton = (article: HTMLElement) =>
   pipe(
     IOE.Do,
     IOE.bind('mode', () => pipe(article, selectArtcleMode, IOE.of)),
-    IOE.bind('actionBar', () => pipe(article, getActionBar, IOE.fromEither)),
+    IOE.bind('container', ({ mode }) =>
+      pipe(article, getButtonContainer(mode), IOE.fromEither)
+    ),
     IOE.bind('button', ctx =>
       pipe(makeButton(ctx.mode)(article), IOE.fromEither)
     ),
-    IOE.tap(ctx => pipe(ctx.actionBar.appendChild(ctx.button), IOE.of)),
+    IOE.tap(ctx => pipe(ctx.container.appendChild(ctx.button), IOE.of)),
     IOE.tap(ctx => pipe(checkButtonStatus(ctx.button), IOE.of)),
     IOE.match(
       e => toErrorResult(new Error(e)),

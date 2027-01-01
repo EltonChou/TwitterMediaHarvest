@@ -99,6 +99,24 @@ $harvest-yellow: rgb(241, 185, 26)
     // flex-grow: 0.4
     // padding-left: 0.85rem;
     // padding-right: 0.85rem;
+  // On top of a media grid tile; X's own marks take the bottom corners.
+  &.tile
+    position: absolute
+    inset-block-start: 6px
+    inset-inline-end: 6px
+    z-index: 1
+    color: rgb(255, 255, 255)
+    // No backdrop, which would stand out; the shadow outlines the icon on bright photos.
+    .tileIcon
+      filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.9)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6))
+      display: block
+      box-sizing: content-box
+      width: 20px
+      height: 20px
+      padding: 6px
+    // The blue spinner fades into the sky.
+    &.downloading svg path
+      fill: currentColor
   &:hover, &:hover:active
     svg
       fill: $harvest-yellow
@@ -112,6 +130,9 @@ $harvest-yellow: rgb(241, 185, 26)
       background: rgba(255, 255, 255, 0.2)
     .statusBG, .streamBG
       background: rgba(241, 185, 26, 0.2)
+
+[role="listitem"][data-harvest-article]
+  position: relative
 
 // Narrow action bars (e.g. the media viewer thread) have no room for one more
 // full pill: the counts touch the next icon. A compact pill gives that room back.

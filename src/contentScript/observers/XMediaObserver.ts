@@ -4,7 +4,12 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 import makeHarvester from '../core'
-import { articleHasMedia, canArticleBeAppended } from '../utils/article'
+import {
+  MEDIA_TILE_QUERY,
+  articleHasMedia,
+  canArticleBeAppended,
+  isMediaTile,
+} from '../utils/article'
 import { revealGridTiles, revealNsfw } from '../utils/helper'
 import observeElement from './observer'
 import type { IHarvestObserver, ObserverOptions } from './types'
@@ -79,6 +84,13 @@ const getTouchedArticles = (mutations: MutationRecord[]) =>
       .filter(canArticleBeAppended)
   )
 
+const canTileBeAppended = (tile: HTMLElement) =>
+  isMediaTile(tile) && canArticleBeAppended(tile)
+
+/** Media grid tiles that changed and have no button yet. */
+const getTouchedTiles = (mutations: MutationRecord[]) =>
+  [...getTouched(mutations, MEDIA_TILE_QUERY)].filter(canTileBeAppended)
+
 /** Failed media unmounts the viewer's action bar; its thread still shows. */
 const getMediaViewer = () =>
   (
@@ -143,6 +155,7 @@ export default class XMediaObserver implements IHarvestObserver {
       if (isOwnMutation(mutations)) return
 
       getTouchedArticles(mutations).forEach(a => this.handleArticle(a))
+      getTouchedTiles(mutations).forEach(makeHarvester)
       if (this.options.autoRevealNsfw)
         getTouched(mutations, Grid).forEach(grid => revealGridTiles(grid))
     }
@@ -162,6 +175,9 @@ export default class XMediaObserver implements IHarvestObserver {
     if (viewerBar) makeHarvester(viewerBar)
 
     $$('article:not(article article)').forEach(a => this.handleArticle(a))
+    $$(`${Query.ContentSection} ${MEDIA_TILE_QUERY}`)
+      .filter(canTileBeAppended)
+      .forEach(makeHarvester)
     if (this.options.autoRevealNsfw) $$(Grid).forEach(revealGridTiles)
   }
 

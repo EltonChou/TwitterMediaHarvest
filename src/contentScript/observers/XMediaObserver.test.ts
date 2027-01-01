@@ -371,3 +371,51 @@ describe('media grid with auto reveal', () => {
     })
   })
 })
+
+describe('download buttons in the media grid', () => {
+  const tile = (id: number) => `
+    <div role="listitem"><div role="link">
+      <a href="/someone/status/${id}"></a>
+      <a href="/someone/status/${id}/photo/1"><img /></a>
+    </div></div>`
+  const grid = `<li><div><div role="list">${tile(1)}</div></div></li>`
+  const tiles = () => [...document.querySelectorAll('[role="listitem"]')]
+  const handled = () => jest.mocked(makeHarvester).mock.calls.map(([t]) => t)
+
+  it.each([
+    { name: 'rendered before observing', initial: grid, grow: () => {} },
+    {
+      name: 'of a grid mounting later',
+      initial: '',
+      grow: () => {
+        document.querySelector('ul')!.innerHTML = grid
+      },
+    },
+    {
+      name: 'appended to a mounted grid',
+      initial: grid,
+      grow: () =>
+        document
+          .querySelector('[role="list"]')!
+          .insertAdjacentHTML('beforeend', tile(2)),
+    },
+  ])('should handle tiles $name', async ({ initial, grow }) => {
+    document.body.innerHTML = `<main><section><ul>${initial}</ul></section></main>`
+    new XMediaObserver().observe()
+    await flush()
+
+    grow()
+
+    await waitFor(() => expect(new Set(handled())).toEqual(new Set(tiles())))
+  })
+
+  it('should skip a tile that has a button', async () => {
+    document.body.innerHTML = `<main><section><ul>${grid}</ul></section></main>`
+    tiles()[0].insertAdjacentHTML('beforeend', '<div class="harvester"></div>')
+    new XMediaObserver().observe()
+
+    // A full scan runs in the next animation frame.
+    await sleep(50)
+    expect(makeHarvester).not.toHaveBeenCalled()
+  })
+})

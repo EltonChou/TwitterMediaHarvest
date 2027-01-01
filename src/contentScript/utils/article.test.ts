@@ -10,6 +10,7 @@ import {
   isArticleInStatus,
   isArticleInStream,
   isArticlePhotoMode,
+  isMediaTile,
   isMediaViewerOpenFor,
   isOwnByEmbedded,
   parseLinks,
@@ -557,5 +558,59 @@ describe('parseTweetInfo cache', () => {
 
     if (!E.isRight(first) || !E.isRight(second)) throw new Error('parse failed')
     expect(second.right.tweetId).toBe('2')
+  })
+})
+
+describe('media grid tile in X', () => {
+  const status = '/SpaceX/status/2138757863585546620'
+  const tile = (links: string) => `
+    <div role="list"><div role="listitem" data-testid="tile">
+      <div role="link">${links}</div>
+    </div></div>`
+  const mediaTile = (kind: string) =>
+    tile(`<a href="${status}"></a><a href="${status}/${kind}/1"><img /></a>`)
+  const getTile = () => getAllByTestId(document.body, 'tile')[0]
+
+  beforeEach(() => setIsX(true))
+
+  afterEach(() => {
+    document.body.innerHTML = ''
+    setIsX(false)
+  })
+
+  it.each([
+    { name: 'a photo tile', kind: 'photo', path: '/SpaceX/media' },
+    { name: 'a video tile', kind: 'video', path: '/SpaceX/media' },
+    {
+      name: 'a tile behind its open media viewer',
+      kind: 'photo',
+      path: `${status}/photo/1`,
+      viewer: `<div data-harvest-observe-id="Media Viewer">
+        <a href="${status}/analytics"></a></div>`,
+    },
+  ])('can parse $name', ({ kind, path, viewer = '' }) => {
+    document.body.innerHTML = mediaTile(kind) + viewer
+    setPath(path)
+
+    expect(selectArtcleMode(getTile())).toBe('tile')
+    expect(isArticlePhotoMode(getTile())).toBeFalse()
+    expect(parseTweetInfo(getTile())).toEqual(
+      E.right(
+        new TweetInfo({ screenName: 'SpaceX', tweetId: '2138757863585546620' })
+      )
+    )
+  })
+
+  it.each([
+    { name: 'without a tweet link', html: tile('<a href="/SpaceX"></a>') },
+    { name: 'without media', html: tile(`<a href="${status}"></a>`) },
+    {
+      name: 'inside an article',
+      html: `<article>${mediaTile('photo')}</article>`,
+    },
+  ])('should not treat a list item $name as a tile', ({ html }) => {
+    document.body.innerHTML = html
+
+    expect(isMediaTile(getTile())).toBeFalse()
   })
 })

@@ -16,7 +16,7 @@ declare module '*.sass' {
   export default content
 }
 
-type TweetMode = 'photo' | 'status' | 'stream'
+type TweetMode = 'photo' | 'status' | 'stream' | 'tile'
 
 interface IHarvester {
   appendButton: () => void

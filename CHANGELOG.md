@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Add download button to the top-right corner of each image in the profile media grid, so tweets can be downloaded without opening them.
 - Add `Known issues` link to the About page, so known bugs can be checked without a GitHub account.
 - Add UTC versions of the date and datetime options to `Filename pattern`, such as `Tweet Date (UTC)` and `Download Datetime (UTC)`, so filenames show the same time regardless of the computer's time zone.
 

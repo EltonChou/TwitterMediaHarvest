@@ -81,8 +81,20 @@ const isViewerUrlFor = (article: HTMLElement, href: string | null) => {
   )
 }
 
+/** A tile of X's media grid. The grid holds no article. */
+export const MEDIA_TILE_QUERY = '[role="list"] > [role="listitem"]'
+
+/** Other lists use the same roles, so the tile must link to a tweet's media. */
+export const isMediaTile = (ele: HTMLElement): boolean =>
+  ele.matches(MEDIA_TILE_QUERY) &&
+  !ele.closest('article') &&
+  $$('a[href*="/status/"]', ele).some(a =>
+    featureRegEx.photoModeUrl.test(a.getAttribute('href') ?? '')
+  )
+
 /**
- * In X, a non-article element is the media viewer action bar container.
+ * In X, a non-article element is the media viewer action bar container,
+ * unless it is a tile of the media grid.
  * In the legacy frontend, it is a div. In both, the viewer's focused tweet in
  * its thread holds no media of its own.
  *
@@ -90,7 +102,8 @@ const isViewerUrlFor = (article: HTMLElement, href: string | null) => {
  */
 export const isArticlePhotoMode = (article: HTMLElement) =>
   isX()
-    ? article.tagName !== 'ARTICLE' || isMediaViewerOpenFor(article)
+    ? !isMediaTile(article) &&
+      (article.tagName !== 'ARTICLE' || isMediaViewerOpenFor(article))
     : article instanceof HTMLDivElement ||
       (Boolean(article.closest(LEGACY_VIEWER_QUERY)) &&
         isMediaViewerOpenFor(article, LEGACY_VIEWER_QUERY))
@@ -99,6 +112,7 @@ export const isArticlePhotoMode = (article: HTMLElement) =>
  * @param {HTMLElement} article
  */
 export const selectArtcleMode = (article: HTMLElement): TweetMode => {
+  if (isMediaTile(article)) return 'tile'
   if (isArticlePhotoMode(article)) return 'photo'
   if (isArticleInStatus(article)) return 'status'
   return 'stream'
@@ -289,6 +303,8 @@ const getLinksFromPhotoMode = (article: HTMLElement): HTMLElement[] =>
   $$('[href*="analytics"]', article)
 
 const getLinksFromXArticle = (article: HTMLElement): HTMLElement[] => {
+  if (isMediaTile(article)) return $$('a[href*="/status/"]', article)
+
   if (isArticleInStatus(article))
     return $$('a[aria-current="page"][href*="/status/"]', article)
 
