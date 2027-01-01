@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Add download button to the top-right corner of each image in the profile media grid, so tweets can be downloaded without opening them.
+
+## [4.5.16] - 2026-12-30
+
+### Added
+
 - Add `Known issues` link to the About page, so known bugs can be checked without a GitHub account.
 - Add UTC versions of the date and datetime options to `Filename pattern`, such as `Tweet Date (UTC)` and `Download Datetime (UTC)`, so filenames show the same time regardless of the computer's time zone.
 
@@ -17,6 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - `Report issues` in the popup now opens the list of known bugs, and `Report issues` on the About page opens the bug report form with the extension version, browser and operating system already filled in.
 - Group the `Filename pattern` options into `Tweet info`, `Tweet time` and `Download time`, so they are easier to find.
+
+### Fixed
+
+- Fix importing a download history file exported by the extension failing when some entries have no thumbnail (introduced in v4.4.0).
 
 ## [4.5.15] - 2026-12-18
 
@@ -492,6 +501,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Fixed download button color in reply-restricted tweet.
 - Fixed media checking in embed tweet.
 
+[4.5.16]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.15...v4.5.16
 [4.5.15]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.14...v4.5.15
 [4.5.14]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.13...v4.5.14
 [4.5.13]: https://github.com/EltonChou/TwitterMediaHarvest/compare/v4.5.12...v4.5.13

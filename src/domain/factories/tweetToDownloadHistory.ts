@@ -14,10 +14,11 @@ export const tweetToDownloadHistory: Factory<
   Tweet,
   DownloadHistory
 > = tweet => {
-  const thumbnail = tweet.images
-    // Use first image as history thumbnail
-    .find(media => media.mapBy(props => props.index) === 0)
-    ?.getVariantUrl('thumb')
+  const thumbnail =
+    tweet.images
+      // Use first image as history thumbnail
+      .find(media => media.mapBy(props => props.index) === 0)
+      ?.getVariantUrl('thumb') ?? ''
 
   const { id, hashtags, createdAt } = tweet.mapBy(props => ({
     id: props.id,

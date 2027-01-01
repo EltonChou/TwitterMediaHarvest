@@ -257,7 +257,7 @@ const portableHistoryItemSchema: Joi.ObjectPropertiesSchema<V5PortableDownloadHi
       MediaType.Image
     ),
     hashtags: Joi.array().items(Joi.string()).default([]),
-    thumbnail: Joi.string(),
+    thumbnail: Joi.string().allow('').default(''),
     tweetTime: Joi.date(),
     downloadTime: Joi.date(),
   })
