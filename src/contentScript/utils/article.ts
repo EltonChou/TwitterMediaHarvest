@@ -30,21 +30,6 @@ export const isArticleInStatus = (article: HTMLElement) => {
   return isInTweetStatus() && isMagicLength
 }
 
-/**
- * !! CAUTION: This function relied on magic number
- * <article role="article" data-focusable="true" tabindex="0" class="css-1dbjc4n r-1loqt21 r-18u37iz r-1ny4l3l r-1udh08x r-1yt7n81 r-ry3cjt r-o7ynqc r-6416eg">
- *
- * @param {HTMLElement} article
- */
-export const isArticleInStream = (article: HTMLElement) => {
-  const articleClassLength = article.classList.length
-  return (
-    articleClassLength === 5 ||
-    articleClassLength === 9 ||
-    articleClassLength === 10
-  )
-}
-
 // Assume that the observer has detected media viewer.
 const X_VIEWER_QUERY = '[data-harvest-observe-id="Media Viewer"]'
 /** The legacy frontend shows the media viewer and its thread in a modal. */
@@ -121,10 +106,6 @@ export const selectArtcleMode = (article: HTMLElement): TweetMode => {
 /** Introduced in 2026-11 */
 export const isOwnByEmbedded = (ele: HTMLElement): boolean =>
   Boolean(ele.closest('[data-slot="embedded-tweet-frame"]'))
-
-export const isArticleHasQuotedContent = (article: HTMLElement): boolean =>
-  $$('time', article).length > 1 ||
-  elementExists('[data-slot="embedded-tweet-frame"]', article)
 
 export const isArticleQuoted = (article: HTMLElement): boolean =>
   Boolean(article?.parentElement?.closest('article')) ||

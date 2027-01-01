@@ -8,7 +8,6 @@ import {
   getScreenNameFromLink,
   getTweetIdFromLink,
   isArticleInStatus,
-  isArticleInStream,
   isArticlePhotoMode,
   isMediaTile,
   isMediaViewerOpenFor,
@@ -30,7 +29,7 @@ const setPath = (path: string) => history.replaceState(null, '', path)
 const setIsX = (value: boolean) =>
   setJSDOMURL(value ? 'https://x.com/' : 'http://localhost/')
 
-/** `isArticleInStream` and `isArticleInStatus` read the class count. */
+/** `isArticleInStatus` reads the class count. */
 const classes = (count: number) =>
   Array.from({ length: count }, (_, i) => `c${i}`).join(' ')
 
@@ -184,7 +183,6 @@ describe.each([
     it('can check article mode', async () => {
       const article = getArticle()
       expect(isArticleInStatus(article)).toBe(mode === 'status')
-      expect(isArticleInStream(article)).toBe(mode === 'stream')
       expect(selectArtcleMode(article)).toBe(mode)
     })
 

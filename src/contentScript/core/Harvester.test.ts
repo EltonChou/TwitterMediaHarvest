@@ -22,7 +22,7 @@ jest.mock(
 `
 )
 
-/** `isArticleInStream` and `isArticleInStatus` read the class count. */
+/** `isArticleInStatus` reads the class count. */
 const classes = (count: number) =>
   Array.from({ length: count }, (_, i) => `c${i}`).join(' ')
 

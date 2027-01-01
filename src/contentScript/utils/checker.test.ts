@@ -6,7 +6,6 @@ import {
   isBetaTweetDeck,
   isBusinessRelatedTweet,
   isComposingTweet,
-  isDefined,
   isFunctionablePath,
   isInTweetStatus,
   isStreamLoaded,
@@ -264,23 +263,5 @@ describe('isAnonymousMode', () => {
   ])('should return $expected when $name', ({ html, expected }) => {
     setBody(html)
     expect(isAnonymousMode()).toBe(expected)
-  })
-})
-
-describe('isDefined', () => {
-  it.each([
-    {
-      name: 'all parameters are defined',
-      params: [1, 'a', {}, []],
-      expected: true,
-    },
-    {
-      name: 'any parameter is undefined',
-      params: [1, undefined, 'a'],
-      expected: false,
-    },
-    { name: 'null is passed', params: [null], expected: true },
-  ])('should return $expected when $name', ({ params, expected }) => {
-    expect(isDefined(...params)).toBe(expected)
   })
 })

@@ -11,11 +11,6 @@ import observeElement from './observer'
 import type { IHarvestObserver, ObserverOptions } from './types'
 import { $, $$, elementExists } from 'select-dom'
 
-const _isColumnLoaded = () =>
-  !elementExists(
-    '[data-testid*="multi-column-layout-column-content"] [role="progressbar"]'
-  )
-
 export default class TweetDeckBetaObserver implements IHarvestObserver {
   constructor(readonly options: ObserverOptions = { autoRevealNsfw: false }) {}
 
