@@ -4603,6 +4603,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@isaacs/nonrecursive-glob-match@npm:^1.1.14":
+  version: 1.1.14
+  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.14"
+  checksum: 10c0/34808cc6563d1768c67ee57347c6dc49cbc62c27d7e436282c33b825ea25e13cccf31eb40b655cae99ed821da43d3d9d05bbb4b247ddeae4ecfb10df73d33aa9
+  languageName: node
+  linkType: hard
+
 "@istanbuljs/load-nyc-config@npm:^1.0.0":
   version: 1.1.0
   resolution: "@istanbuljs/load-nyc-config@npm:1.1.0"
@@ -5412,7 +5419,7 @@ __metadata:
     eslint-config-prettier: "npm:^10.1.8"
     eslint-plugin-prettier: "npm:^5.5.5"
     gettext-parser: "npm:^9.0.2"
-    glob: "npm:^14.0.6"
+    glob: "npm:^15.0.5"
     jest: "npm:^30.5.2"
     memfs: "npm:^4.57.1"
     prettier: "npm:^3.8.1"
@@ -8431,6 +8438,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"brace-expansion@npm:^5.1.6":
+  version: 5.1.6
+  resolution: "brace-expansion@npm:5.1.6"
+  dependencies:
+    balanced-match: "npm:^4.0.2"
+  checksum: 10c0/853d067337ae8a971ef55c0883d7145b3eba1582fb673de8933ba6215868dfb1ba299081549a98e4d80a84efdb81bc5dfd4d6657c26892ffc59f3da8d6969314
+  languageName: node
+  linkType: hard
+
 "braces@npm:^3.0.3":
   version: 3.0.3
   resolution: "braces@npm:3.0.3"
@@ -10694,6 +10710,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"glob@npm:^15.0.5":
+  version: 15.0.5
+  resolution: "glob@npm:15.0.5"
+  dependencies:
+    minimatch: "npm:^11.0.13"
+    path-scurry: "npm:^4.1.2"
+  checksum: 10c0/c9be7e7a5e4eaacd4aad4f7758978b2301e73e0470d6e8a5454cc4b7c9118f7174a7b671aa457d305bf298f9eb91f356b60bbce1ed00efce62bb74e506e9a888
+  languageName: node
+  linkType: hard
+
 "global-directory@npm:^4.0.1":
   version: 4.0.1
   resolution: "global-directory@npm:4.0.1"
@@ -12738,6 +12764,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"minimatch@npm:^11.0.13":
+  version: 11.0.31
+  resolution: "minimatch@npm:11.0.31"
+  dependencies:
+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.14"
+    brace-expansion: "npm:^5.1.6"
+  checksum: 10c0/9117250396cee1f71bb6e191f76193fe0ed802e955913ca6dfe0f4dc7b0858a340f729abb34ca235043edb805e59126a120830d60d3cbbd5a9dfa7ed34dc4a34
+  languageName: node
+  linkType: hard
+
 "minimatch@npm:^11.0.8":
   version: 11.0.12
   resolution: "minimatch@npm:11.0.12"
@@ -13325,6 +13361,13 @@ __metadata:
     lru-cache: "npm:^11.0.0"
     minipass: "npm:^7.1.2"
   checksum: 10c0/3256223b51952732bc5460f574143d7d9904cd6d68fac3072906162c90e9f27fdf6f3fe812287e65a876f92d73c12a58368b28749ed07a58bdb04dc76f60a938
+  languageName: node
+  linkType: hard
+
+"path-scurry@npm:^4.1.2":
+  version: 4.1.8
+  resolution: "path-scurry@npm:4.1.8"
+  checksum: 10c0/58e32b961de73e458a6800828a868f3378c39908e2c697e92c5580b9d55c44b62946e838ba10e48b0aeab2f413ca43cadd5a4f70c7ac9489dc8bf2b7e72a9493
   languageName: node
   linkType: hard
 
@@ -15551,7 +15594,7 @@ __metadata:
     framer-motion: "npm:^12.38.0"
     gettext-extractor: "npm:^4.0.6"
     gettext-parser: "npm:^9.0.2"
-    glob: "npm:^14.0.6"
+    glob: "npm:^15.0.5"
     globals: "npm:^17.4.0"
     husky: "npm:^9.1.7"
     idb: "npm:^8.0.3"
