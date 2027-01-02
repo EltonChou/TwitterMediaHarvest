@@ -90,7 +90,6 @@ bdd-gen/
 .bdd-gen/
 
 # yarn related
-
 .yarn/*
 !.yarn/cache
 !.yarn/patches
@@ -98,3 +97,6 @@ bdd-gen/
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# utility output
+graphify-out/
