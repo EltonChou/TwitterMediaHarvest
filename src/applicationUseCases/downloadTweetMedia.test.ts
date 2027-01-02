@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import BrowserDownloadDispatched from '#domain/events/BrowserDownloadDispatched'
 import TweetApiFailed from '#domain/events/TweetApiFailed'
 import TweetDownloadDispatched from '#domain/events/TweetDownloadDispatched'

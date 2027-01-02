@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { ValueObject } from '../domain/valueObjects/base'
 import { propsExtractor } from './valueObject'
 

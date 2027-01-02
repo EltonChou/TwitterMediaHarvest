@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { type SamplingRule, makeSampler, samplingRules } from './sampler'
 
 const makeEvent = (...values: string[]) => ({

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { AWSCredential } from '#domain/valueObjects/awcCredential'
 
 describe('unit test for AWSCredential value object', () => {

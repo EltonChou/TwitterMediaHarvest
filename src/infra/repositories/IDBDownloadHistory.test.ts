@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { downloadIDB } from '#libs/idb/download/db'
 import { generateDownloadHistory } from '#utils/test/downloadHistory'
 import { IDBDownloadHistoryRepository } from './IDBDownloadHistory'

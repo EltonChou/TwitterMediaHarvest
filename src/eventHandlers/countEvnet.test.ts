@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { DomainEvent } from '#domain/events/base'
 import { MockEventPublisher } from '#mocks/eventPublisher'
 import { countEvent } from './countEvent'

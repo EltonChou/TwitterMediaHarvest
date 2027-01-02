@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import useDrinkIcon from './useDrinkIcon'
 import { renderHook } from '@testing-library/react'
 import { BiCoffee, BiCoffeeTogo, BiWine } from 'react-icons/bi'

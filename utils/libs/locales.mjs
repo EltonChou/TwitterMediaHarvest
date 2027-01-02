@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import PACKAGE from '../../package.json' with { type: 'json' }
 import { glob } from 'glob'
 import path from 'node:path'

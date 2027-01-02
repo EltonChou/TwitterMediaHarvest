@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 export function setFirefox() {
   Object.assign(global, {
     __BROWSER__: 'firefox',

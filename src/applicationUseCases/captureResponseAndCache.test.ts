@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { ResponseType } from '#libs/webExtMessage'
 import { MockTweetResponseCache } from '#mocks/caches/tweetResponseCache'
 import { CaptureResponseAndCache } from './captureResponseAndCache'

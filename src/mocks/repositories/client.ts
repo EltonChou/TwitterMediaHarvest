@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { Client } from '#domain/entities/client'
 import type { IClientRepository } from '#domain/repositories/client'
 

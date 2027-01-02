@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import type { ICache } from '#domain/repositories/cache'
 import type { Tweet } from '#domain/valueObjects/tweet'
 import { toErrorResult } from '#utils/result'

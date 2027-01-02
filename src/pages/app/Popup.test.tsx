@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import { MockFeatureSettingsRepository } from '#mocks/repositories/fetureSettings'
 import { MockUsageStatisticsRepository } from '#mocks/repositories/usageStatistics'
 import Links, { UtmContent, UtmSource, withUtm } from '#pages/links'

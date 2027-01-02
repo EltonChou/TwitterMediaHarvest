@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { extractHashtags } from './hashtag'
 import { isTweet } from './v2/refinements'
 import fs from 'node:fs'

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import type { IStorageProxy } from '#libs/storageProxy'
 import type { SchemaKey } from '#libs/storageProxy'
 import type { LocalStorageSchema } from '#libs/webExtStorage/local/schema'

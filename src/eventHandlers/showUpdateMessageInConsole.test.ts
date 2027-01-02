@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import RuntimeUpdated from '#domain/events/RuntimeUpdated'
 import { MockEventPublisher } from '#mocks/eventPublisher'
 import { showUpdateMessageInConsole } from './showUpdateMessageInConsole'

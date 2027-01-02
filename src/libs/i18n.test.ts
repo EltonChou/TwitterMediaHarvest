@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { getText, getTextPlural } from './i18n'
 import { i18n } from 'webextension-polyfill'
 

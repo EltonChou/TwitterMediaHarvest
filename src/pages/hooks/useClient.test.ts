@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import { Client, ClientUUID } from '#domain/entities/client'
 import { MockClientRepository } from '#mocks/repositories/client'
 import { toSuccessResult } from '#utils/result'

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { getHashStore } from './hashStore'
 import { LoaderOptions } from './options'
 import ts from 'typescript'

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * Stub the global `caches` (CacheStorage), which Jest's node environment
  * lacks. Returns a function that restores the previous value; call it in

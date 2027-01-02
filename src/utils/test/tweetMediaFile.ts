@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { TweetMediaFile } from '#domain/valueObjects/tweetMediaFile'
 import { generateTweetUser } from './tweetUser'
 import { faker } from '@faker-js/faker/locale/en'

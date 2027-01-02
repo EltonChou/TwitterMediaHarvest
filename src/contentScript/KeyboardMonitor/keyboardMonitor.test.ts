@@ -2,6 +2,7 @@
  * @jest-environment jsdom
  * @jest-environment-options {"url": "https://x.com/"}
  */
+// SPDX-License-Identifier: MPL-2.0
 import DownloadKey from './DownloadKey'
 import { TweetDeckBetaKeyboardMonitor } from './tweetDeckKeyboardMonitor'
 import { TwitterKeyboardMonitor } from './twitterKeyboardMonitor'

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { defineConfig } from '@playwright/test'
 import path from 'path'
 import { defineBddConfig } from 'playwright-bdd'

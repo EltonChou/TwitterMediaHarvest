@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /**
  * @param {import('webpack').WebpackOptionsNormalized} argv - Webpack CLI arguments
  * @returns {import('webpack').WebpackOptionsNormalized & { mode: 'production' }}

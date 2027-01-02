@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import MediaType from '#enums/mediaType'
 import { downloadIDB } from '#libs/idb/download/db'
 import type { DownloadHistoryItem } from '#libs/idb/download/schema'

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import Aria2DownloadIsDispatched from '#domain/events/Aria2DownloadIsDispatched'
 import DownloadCompleted from '#domain/events/DownloadCompleted'
 import { MockEventPublisher } from '#mocks/eventPublisher'

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { FilenameSetting } from '#domain/valueObjects/filenameSetting'
 import { InMemoryStorageProxy } from '#mocks/storageProxy'
 import { V4FilenameSettingsRepository } from './filenameSettings'

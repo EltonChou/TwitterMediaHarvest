@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import type { JestConfigWithTsJest } from 'ts-jest'
 import { pathsToModuleNameMapper } from 'ts-jest'
 import ts from 'typescript'

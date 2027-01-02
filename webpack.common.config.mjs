@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { makeReleaseName } from './utils/make-release-name.mjs'
 import { isProduction as isProductionMode } from './webpack/utils.mjs'
 import { transformer as i18nTransformer } from '@media-harvest/webext-i18n-loader'

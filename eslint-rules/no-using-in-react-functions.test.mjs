@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /**
  * Tests for the no-using-in-react-functions ESLint rule
  */

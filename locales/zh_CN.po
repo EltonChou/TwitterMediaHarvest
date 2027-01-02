@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.16)\n"
-"POT-Creation-Date: 2027-01-01 15:43+0800\n"
+"POT-Creation-Date: 2027-01-02 16:34+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -19,71 +19,71 @@ msgctxt "app"
 msgid "appName"
 msgstr "Media Harvest : X（Twitter）多媒体下载器"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:452
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:453
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "{{count}} conflicted extension(s) detected."
 msgstr "检测到 {{count}} 个冲突的扩展。"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:475
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:476
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid ""
 "A conflict was detected, but the extension causing it could not be "
 "identified."
 msgstr "检测到冲突，但无法确定是哪个扩展导致的。"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:524
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:525
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "All conflicted extensions have been disabled."
 msgstr "所有冲突的扩展已被禁用。"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:417
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:418
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Diagnostic is aborted."
 msgstr "诊断已中止。"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:366
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:367
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Diagnostic is running..."
 msgstr "诊断进行中..."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:505
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:506
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Disabling conflicted extensions..."
 msgstr "正在禁用冲突扩展..."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:532
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:533
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Failed to disable conflicted extensions."
 msgstr "无法禁用冲突扩展。"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:351
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:352
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Failed to list installed extensions."
 msgstr "无法获取已安装的扩展列表。"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:384
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:464
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:385
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:465
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "No conflicted extensions found."
 msgstr "未发现冲突扩展。"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:324
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:325
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Requesting management permission..."
 msgstr "正在请求管理权限..."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:335
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:492
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:336
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:493
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Required permission (management) was not granted."
 msgstr "未授予所需权限（管理）。"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:316
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:317
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Scan completed."
 msgstr "扫描已完成。"
 
-#: src/helpers/notificationConfig.ts:129
+#: src/helpers/notificationConfig.ts:125
 msgctxt "notification:download"
 msgid "API Rate limit exceeded."
 msgstr "已超过 Twitter API 速率限制。"
@@ -93,12 +93,12 @@ msgctxt "notification:download"
 msgid "Could not connect to the server securely."
 msgstr "无法安全地连接到服务器。"
 
-#: src/helpers/notificationConfig.ts:75
+#: src/helpers/notificationConfig.ts:71
 msgctxt "notification:download"
 msgid "Download failed"
 msgstr "下载失败"
 
-#: src/helpers/notificationConfig.ts:67
+#: src/helpers/notificationConfig.ts:63
 msgctxt "notification:download"
 msgid "Media in {{account}}({{tweet-id}}) download failed."
 msgstr "在 {{account}}({{tweet-id}}) 的媒体下载失败。"
@@ -163,636 +163,636 @@ msgctxt "notification:download"
 msgid "The server is unavailable or returned an error."
 msgstr "服务器不可用或返回错误。"
 
-#: src/helpers/notificationConfig.ts:128
+#: src/helpers/notificationConfig.ts:124
 msgctxt "notification:download"
 msgid "Too many requests"
 msgstr "请求过于频繁"
 
-#: src/helpers/notificationConfig.ts:213
+#: src/helpers/notificationConfig.ts:209
 msgctxt "notification:filename"
 msgid ""
 "The filename is modified by other extensions, please check extensions' "
 "settings."
 msgstr "文件名可能已被其他扩展修改，请检查扩展设置。"
 
-#: src/helpers/notificationConfig.ts:212
+#: src/helpers/notificationConfig.ts:208
 msgctxt "notification:filename"
 msgid "WARNING: Filename is modified"
 msgstr "警告：文件名已被修改"
 
-#: src/helpers/notificationButton.ts:32
+#: src/helpers/notificationButton.ts:28
 msgctxt "notification:filename:button"
 msgid "Diagnose"
 msgstr "诊断"
 
-#: src/helpers/notificationButton.ts:27
+#: src/helpers/notificationButton.ts:23
 msgctxt "notification:filename:button"
 msgid "Ignore"
 msgstr "忽略"
 
-#: src/helpers/notificationConfig.ts:190
+#: src/helpers/notificationConfig.ts:186
 msgctxt "notification:parseTweetInfo"
 msgid "Failed to parse tweet information"
 msgstr "推文信息解析失败"
 
-#: src/helpers/notificationConfig.ts:194
+#: src/helpers/notificationConfig.ts:190
 msgctxt "notification:parseTweetInfo"
 msgid "Failed to parse tweet information. Please report bug to developer."
 msgstr "推文信息解析失败。请向开发者报告错误。"
 
-#: src/helpers/notificationConfig.ts:238
+#: src/helpers/notificationConfig.ts:234
 msgctxt "notification:quota"
 msgid "Download Quota Warning"
 msgstr "下载额度警告"
 
-#: src/helpers/notificationConfig.ts:239
+#: src/helpers/notificationConfig.ts:235
 msgctxt "notification:quota"
 msgid "Remaining quota: {{quota}}. Resets at {{time}}"
 msgstr "剩余额度：{{quota}}。将于 {{time}} 重置"
 
-#: src/helpers/notificationButton.ts:19
+#: src/helpers/notificationButton.ts:15
 msgctxt "notification:tweet:button"
 msgid "Retry"
 msgstr "重试"
 
-#: src/helpers/notificationButton.ts:11
+#: src/helpers/notificationButton.ts:7
 msgctxt "notification:tweet:button"
 msgid "View"
 msgstr "查看"
 
-#: src/helpers/notificationConfig.ts:164
+#: src/helpers/notificationConfig.ts:160
 msgctxt "notification:tweetFetch"
 msgid "Forbidden"
 msgstr "访问被拒绝"
 
-#: src/helpers/notificationConfig.ts:152
+#: src/helpers/notificationConfig.ts:148
 msgctxt "notification:tweetFetch"
 msgid "Please check your login session and your permission."
 msgstr "请检查你的登录会话和权限。"
 
-#: src/helpers/notificationConfig.ts:180
+#: src/helpers/notificationConfig.ts:176
 msgctxt "notification:tweetFetch"
 msgid "Please contact with developer."
 msgstr "请联系开发者。"
 
-#: src/helpers/notificationConfig.ts:138
+#: src/helpers/notificationConfig.ts:134
 msgctxt "notification:tweetFetch"
 msgid "The tweet cannot be found"
 msgstr "找不到该推文"
 
-#: src/helpers/notificationConfig.ts:139
+#: src/helpers/notificationConfig.ts:135
 msgctxt "notification:tweetFetch"
 msgid "The tweet might be deleted."
 msgstr "推文可能已被删除。"
 
-#: src/helpers/notificationConfig.ts:151
+#: src/helpers/notificationConfig.ts:147
 msgctxt "notification:tweetFetch"
 msgid "Unauthorized"
 msgstr "未授权"
 
-#: src/helpers/notificationConfig.ts:177
+#: src/helpers/notificationConfig.ts:173
 msgctxt "notification:tweetFetch"
 msgid "Unknown Error ({{code}})"
 msgstr "未知错误 ({{code}})"
 
-#: src/helpers/notificationConfig.ts:165
+#: src/helpers/notificationConfig.ts:161
 msgctxt "notification:tweetFetch"
 msgid "Your login session might be expired, please refresh the session."
 msgstr "你的登录会话可能已过期，请刷新页面。"
 
-#: src/pages/components/About.tsx:92
+#: src/pages/components/About.tsx:88
 msgctxt "options:about"
 msgid "Changelog"
 msgstr "更新日志"
 
-#: src/pages/components/About.tsx:145
+#: src/pages/components/About.tsx:141
 msgctxt "options:about"
 msgid "Clean Cache"
 msgstr "清除缓存"
 
-#: src/pages/components/About.tsx:84
+#: src/pages/components/About.tsx:80
 msgctxt "options:about"
 msgid "Known issues"
 msgstr "已知问题"
 
-#: src/pages/components/About.tsx:76
+#: src/pages/components/About.tsx:72
 msgctxt "options:about"
 msgid "Official website"
 msgstr "官方网站"
 
-#: src/pages/components/About.tsx:80
+#: src/pages/components/About.tsx:76
 msgctxt "options:about"
 msgid "Privacy policy"
 msgstr "隐私政策"
 
-#: src/pages/components/About.tsx:88
+#: src/pages/components/About.tsx:84
 msgctxt "options:about"
 msgid "Report issues"
 msgstr "报告问题"
 
-#: src/pages/components/About.tsx:44
+#: src/pages/components/About.tsx:40
 msgctxt "options:about"
 msgid "Version"
 msgstr "版本"
 
-#: src/pages/components/Diagnostics.tsx:24
+#: src/pages/components/Diagnostics.tsx:25
 msgctxt "options:diagnostics"
 msgid "Are you sure to start diagnostics?"
 msgstr "确定要开始诊断吗？"
 
-#: src/pages/components/Diagnostics.tsx:96
+#: src/pages/components/Diagnostics.tsx:97
 msgctxt "options:diagnostics"
 msgid "Conflict Extensions"
 msgstr "扩展冲突"
 
-#: src/pages/components/Diagnostics.tsx:63
+#: src/pages/components/Diagnostics.tsx:64
 msgctxt "options:diagnostics"
 msgid "Diagnostic"
 msgstr "诊断"
 
-#: src/pages/components/Diagnostics.tsx:77
+#: src/pages/components/Diagnostics.tsx:78
 msgctxt "options:diagnostics"
 msgid "Disable"
 msgstr "禁用"
 
-#: src/pages/components/Diagnostics.tsx:26
+#: src/pages/components/Diagnostics.tsx:27
 msgctxt "options:diagnostics"
 msgid ""
 "Other extensions will be temporarily disabled during diagnostic, please "
 "ensure your working sessions have been saved."
 msgstr "检测期间其他扩展会被暂时禁用，请确保已保存工作。"
 
-#: src/pages/components/Diagnostics.tsx:31
+#: src/pages/components/Diagnostics.tsx:32
 msgctxt "options:diagnostics"
 msgid ""
 "This diagnostic might take a few minutes to finish, depending on how many "
 "extensions you have installed."
 msgstr "该检测可能需要几分钟，具体取决于已安装的扩展数量。"
 
-#: src/pages/components/Diagnostics.tsx:48
+#: src/pages/components/Diagnostics.tsx:49
 msgctxt "options:diagnostics"
 msgid ""
 "This diagnostic will check your installed extensions that might conflict "
 "with this extension."
 msgstr "该检测将检查已安装的扩展是否与本扩展冲突。"
 
-#: src/pages/components/FeatureOptions.tsx:43
+#: src/pages/components/FeatureOptions.tsx:39
 msgctxt "options:features"
 msgid "Auto-reveal sensitive content"
 msgstr "自动显示敏感内容"
 
-#: src/pages/components/FeatureOptions.tsx:61
+#: src/pages/components/FeatureOptions.tsx:57
 msgctxt "options:features"
 msgid "Download the thumbnail when the media is video."
 msgstr "媒体为视频时自动下载缩略图。"
 
-#: src/pages/components/FeatureOptions.tsx:60
+#: src/pages/components/FeatureOptions.tsx:56
 msgctxt "options:features"
 msgid "Download video thumbnail"
 msgstr "下载视频缩略图"
 
-#: src/pages/components/FeatureOptions.tsx:53
+#: src/pages/components/FeatureOptions.tsx:49
 msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr "键盘快捷键"
 
-#: src/pages/components/FeatureOptions.tsx:20
+#: src/pages/components/FeatureOptions.tsx:16
 msgctxt "options:features"
 msgid "Use keyboard shortcut to trigger download."
 msgstr "使用键盘快捷键触发下载。"
 
-#: src/pages/components/FeatureOptions.tsx:44
+#: src/pages/components/FeatureOptions.tsx:40
 msgctxt "options:features"
 msgid ""
 "When the tweet was flagged as sensitive content, this feature can show the "
 "blurred content automatically."
 msgstr "当推文被标记为敏感内容时，自动显示内容。"
 
-#: src/pages/components/FootBar.tsx:60
+#: src/pages/components/FootBar.tsx:56
 msgctxt "options:footBar:button"
 msgid "Buy me a coffee"
 msgstr "请开发者喝杯奶茶"
 
-#: src/pages/components/FootBar.tsx:42
+#: src/pages/components/FootBar.tsx:38
 msgctxt "options:footBar:button"
 msgid "Rate it"
 msgstr "评价"
 
-#: src/pages/components/FootBar.tsx:26
+#: src/pages/components/FootBar.tsx:22
 msgctxt "options:footBar:text"
 msgid "Do you like Media Harvest?"
 msgstr "你喜欢 Media Harvest 吗？"
 
-#: src/pages/components/FootBar.tsx:45
+#: src/pages/components/FootBar.tsx:41
 msgctxt "options:footBar:text"
 msgid "or"
 msgstr "或"
 
-#: src/pages/components/GeneralOptions.tsx:349
+#: src/pages/components/GeneralOptions.tsx:345
 msgctxt "options:general"
 msgid "Ask where to save files."
 msgstr "是否在下载时询问保存位置。"
 
-#: src/pages/components/GeneralOptions.tsx:399
+#: src/pages/components/GeneralOptions.tsx:395
 msgctxt "options:general"
 msgid "Create sub-directory"
 msgstr "创建子文件夹"
 
-#: src/pages/components/GeneralOptions.tsx:401
+#: src/pages/components/GeneralOptions.tsx:397
 msgctxt "options:general"
 msgid ""
 "Create sub-directory under the default download directory. Sub-directory "
 "can be separated with \"/\"."
 msgstr "在默认下载目录下创建子文件夹。使用 \"/\" 分隔多个子目录。"
 
-#: src/pages/components/GeneralOptions.tsx:366
+#: src/pages/components/GeneralOptions.tsx:362
 msgctxt "options:general"
 msgid "Filename pattern"
 msgstr "文件名模板"
 
-#: src/pages/components/GeneralOptions.tsx:441
+#: src/pages/components/GeneralOptions.tsx:437
 msgctxt "options:general"
 msgid "Group Files"
 msgstr "分组文件"
 
-#: src/pages/components/GeneralOptions.tsx:442
+#: src/pages/components/GeneralOptions.tsx:438
 msgctxt "options:general"
 msgid "Group files by the selected attribute."
 msgstr "按选定属性分组文件。"
 
-#: src/pages/hooks/useFilenameSettingsForm.ts:261
+#: src/pages/hooks/useFilenameSettingsForm.ts:257
 msgctxt "options:general"
 msgid "Invalid directory name. Cannot contain <>:\"\\|?*"
 msgstr "无效的文件夹名称。不能包含 <>:\"\\|?*"
 
-#: src/pages/hooks/useFilenameSettingsForm.ts:304
+#: src/pages/hooks/useFilenameSettingsForm.ts:300
 msgctxt "options:general"
 msgid "Invalid pattern. The pattern must include `Tweet ID` + `Serial` or `Hash`."
 msgstr "无效的模板。模板必须包含 `推文 ID` + `序列号` 或 `Hash`。"
 
-#: src/pages/components/GeneralOptions.tsx:350
+#: src/pages/components/GeneralOptions.tsx:346
 msgctxt "options:general"
 msgid ""
 "Show the file chooser or not when download is triggered. Recommend to "
 "disable this option."
 msgstr "是否在触发下载时显示文件选择器。建议关闭此选项。"
 
-#: src/pages/components/GeneralOptions.tsx:367
+#: src/pages/components/GeneralOptions.tsx:363
 msgctxt "options:general"
 msgid "You can choose what info to be included in the filename."
 msgstr "选择要包含在文件名中的信息。"
 
-#: src/pages/components/GeneralOptions.tsx:533
+#: src/pages/components/GeneralOptions.tsx:529
 msgctxt "options:general:button"
 msgid "Reset"
 msgstr "重置"
 
-#: src/pages/components/GeneralOptions.tsx:541
+#: src/pages/components/GeneralOptions.tsx:537
 msgctxt "options:general:button"
 msgid "Save"
 msgstr "保存"
 
-#: src/pages/components/GeneralOptions.tsx:454
-#: src/pages/components/GeneralOptions.tsx:72
+#: src/pages/components/GeneralOptions.tsx:450
+#: src/pages/components/GeneralOptions.tsx:68
 msgctxt "options:general:filenameToken"
 msgid "Account"
 msgstr "账户"
 
-#: src/pages/components/GeneralOptions.tsx:457
-#: src/pages/components/GeneralOptions.tsx:78
+#: src/pages/components/GeneralOptions.tsx:453
+#: src/pages/components/GeneralOptions.tsx:74
 msgctxt "options:general:filenameToken"
 msgid "Account ID"
 msgstr "账户 ID"
 
-#: src/pages/components/GeneralOptions.tsx:102
+#: src/pages/components/GeneralOptions.tsx:98
 msgctxt "options:general:filenameToken"
 msgid "Download Date"
 msgstr "下载日期"
 
-#: src/pages/components/GeneralOptions.tsx:150
+#: src/pages/components/GeneralOptions.tsx:146
 msgctxt "options:general:filenameToken"
 msgid "Download Date (UTC)"
 msgstr "下载日期 (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:108
+#: src/pages/components/GeneralOptions.tsx:104
 msgctxt "options:general:filenameToken"
 msgid "Download Datetime"
 msgstr "下载日期时间"
 
-#: src/pages/components/GeneralOptions.tsx:156
+#: src/pages/components/GeneralOptions.tsx:152
 msgctxt "options:general:filenameToken"
 msgid "Download Datetime (UTC)"
 msgstr "下载日期时间 (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:120
+#: src/pages/components/GeneralOptions.tsx:116
 msgctxt "options:general:filenameToken"
 msgid "Download Timestamp"
 msgstr "下载时间戳"
 
-#: src/pages/components/GeneralOptions.tsx:114
+#: src/pages/components/GeneralOptions.tsx:110
 msgctxt "options:general:filenameToken"
 msgid "Download_Datetime"
 msgstr "下载_日期时间"
 
-#: src/pages/components/GeneralOptions.tsx:165
+#: src/pages/components/GeneralOptions.tsx:161
 msgctxt "options:general:filenameToken"
 msgid "Download_Datetime (UTC)"
 msgstr "下载_日期时间 (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:90
+#: src/pages/components/GeneralOptions.tsx:86
 msgctxt "options:general:filenameToken"
 msgid "Hash"
 msgstr "Hash"
 
-#: src/pages/components/GeneralOptions.tsx:96
+#: src/pages/components/GeneralOptions.tsx:92
 msgctxt "options:general:filenameToken"
 msgid "Serial"
 msgstr "序列号"
 
-#: src/pages/components/GeneralOptions.tsx:126
+#: src/pages/components/GeneralOptions.tsx:122
 msgctxt "options:general:filenameToken"
 msgid "Tweet Date"
 msgstr "推文日期"
 
-#: src/pages/components/GeneralOptions.tsx:174
+#: src/pages/components/GeneralOptions.tsx:170
 msgctxt "options:general:filenameToken"
 msgid "Tweet Date (UTC)"
 msgstr "推文日期 (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:132
+#: src/pages/components/GeneralOptions.tsx:128
 msgctxt "options:general:filenameToken"
 msgid "Tweet Datetime"
 msgstr "推文日期时间"
 
-#: src/pages/components/GeneralOptions.tsx:180
+#: src/pages/components/GeneralOptions.tsx:176
 msgctxt "options:general:filenameToken"
 msgid "Tweet Datetime (UTC)"
 msgstr "推文日期时间 (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:84
+#: src/pages/components/GeneralOptions.tsx:80
 msgctxt "options:general:filenameToken"
 msgid "Tweet ID"
 msgstr "推文 ID"
 
-#: src/pages/components/GeneralOptions.tsx:144
+#: src/pages/components/GeneralOptions.tsx:140
 msgctxt "options:general:filenameToken"
 msgid "Tweet Timestamp"
 msgstr "推文时间戳"
 
-#: src/pages/components/GeneralOptions.tsx:138
+#: src/pages/components/GeneralOptions.tsx:134
 msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime"
 msgstr "推文_日期时间"
 
-#: src/pages/components/GeneralOptions.tsx:189
+#: src/pages/components/GeneralOptions.tsx:185
 msgctxt "options:general:filenameToken"
 msgid "Tweet_Datetime (UTC)"
 msgstr "推文_日期时间 (UTC)"
 
-#: src/pages/components/GeneralOptions.tsx:213
+#: src/pages/components/GeneralOptions.tsx:209
 msgctxt "options:general:filenameTokenGroup"
 msgid "Download time"
 msgstr "下载时间"
 
-#: src/pages/components/GeneralOptions.tsx:205
+#: src/pages/components/GeneralOptions.tsx:201
 msgctxt "options:general:filenameTokenGroup"
 msgid "Tweet info"
 msgstr "推文信息"
 
-#: src/pages/components/GeneralOptions.tsx:209
+#: src/pages/components/GeneralOptions.tsx:205
 msgctxt "options:general:filenameTokenGroup"
 msgid "Tweet time"
 msgstr "推文时间"
 
-#: src/pages/components/History.tsx:561
+#: src/pages/components/History.tsx:557
 msgctxt "options:history"
 msgid "Are you sure you want to import this history file?"
 msgstr "确定要导入此历史文件吗？"
 
-#: src/pages/components/History.tsx:543
+#: src/pages/components/History.tsx:539
 msgctxt "options:history"
 msgid ""
 "Cannot access the selected file. Please grant permission to read the file "
 "and try again."
 msgstr "无法读取所选文件。请授权读取权限后重试。"
 
-#: src/pages/components/History.tsx:375
-#: src/pages/components/History.tsx:380
+#: src/pages/components/History.tsx:371
+#: src/pages/components/History.tsx:376
 msgctxt "options:history"
 msgid "Export"
 msgstr "导出"
 
-#: src/pages/components/History.tsx:693
+#: src/pages/components/History.tsx:689
 msgctxt "options:history"
 msgid "Failed to export file."
 msgstr "导出失败。"
 
-#: src/pages/components/History.tsx:574
+#: src/pages/components/History.tsx:570
 msgctxt "options:history"
 msgid "Failed to import file."
 msgstr "导入失败。"
 
-#: src/pages/components/History.tsx:366
-#: src/pages/components/History.tsx:372
+#: src/pages/components/History.tsx:362
+#: src/pages/components/History.tsx:368
 msgctxt "options:history"
 msgid "Import"
 msgstr "导入"
 
-#: src/pages/components/History.tsx:571
+#: src/pages/components/History.tsx:567
 msgctxt "options:history"
 msgid "Invalid format."
 msgstr "格式不正确。"
 
-#: src/pages/components/History.tsx:325
+#: src/pages/components/History.tsx:321
 msgctxt "options:history"
 msgid "Next page"
 msgstr "下一页"
 
-#: src/pages/components/History.tsx:309
+#: src/pages/components/History.tsx:305
 msgctxt "options:history"
 msgid "Previous page"
 msgstr "上一页"
 
-#: src/pages/components/History.tsx:347
+#: src/pages/components/History.tsx:343
 msgctxt "options:history"
 msgid "Refresh"
 msgstr "刷新"
 
-#: src/pages/components/History.tsx:579
+#: src/pages/components/History.tsx:575
 msgctxt "options:history"
 msgid "The history file has been imported successfully."
 msgstr "历史记录导入成功。"
 
-#: src/pages/components/History.tsx:428
+#: src/pages/components/History.tsx:424
 msgctxt "options:history:input:placeholder"
 msgid "Username"
 msgstr "用户名"
 
-#: src/pages/components/History.tsx:160
+#: src/pages/components/History.tsx:156
 msgctxt "options:history:mediaType"
 msgid "Image"
 msgstr "图片"
 
-#: src/pages/components/History.tsx:166
-#: src/pages/components/History.tsx:169
+#: src/pages/components/History.tsx:162
+#: src/pages/components/History.tsx:165
 msgctxt "options:history:mediaType"
 msgid "Mixed"
 msgstr "混合"
 
-#: src/pages/components/History.tsx:163
+#: src/pages/components/History.tsx:159
 msgctxt "options:history:mediaType"
 msgid "Video"
 msgstr "视频"
 
-#: src/pages/components/History.tsx:443
+#: src/pages/components/History.tsx:439
 msgctxt "options:history:mediaType:option"
 msgid "All"
 msgstr "全部"
 
-#: src/pages/components/History.tsx:446
+#: src/pages/components/History.tsx:442
 msgctxt "options:history:mediaType:option"
 msgid "Image"
 msgstr "图片"
 
-#: src/pages/components/History.tsx:452
+#: src/pages/components/History.tsx:448
 msgctxt "options:history:mediaType:option"
 msgid "Mixed"
 msgstr "混合"
 
-#: src/pages/components/History.tsx:449
+#: src/pages/components/History.tsx:445
 msgctxt "options:history:mediaType:option"
 msgid "Video"
 msgstr "视频"
 
-#: src/pages/components/History.tsx:435
+#: src/pages/components/History.tsx:431
 msgctxt "options:history:select"
 msgid "Select media type"
 msgstr "选择媒体类型"
 
-#: src/pages/components/History.tsx:233
+#: src/pages/components/History.tsx:229
 msgctxt "options:history:table:head"
 msgid "actions"
 msgstr "操作"
 
-#: src/pages/components/History.tsx:232
+#: src/pages/components/History.tsx:228
 msgctxt "options:history:table:head"
 msgid "download time"
 msgstr "下载时间"
 
-#: src/pages/components/History.tsx:231
+#: src/pages/components/History.tsx:227
 msgctxt "options:history:table:head"
 msgid "post time"
 msgstr "发布时间"
 
-#: src/pages/components/History.tsx:228
+#: src/pages/components/History.tsx:224
 msgctxt "options:history:table:head"
 msgid "thumbnail"
 msgstr "缩略图"
 
-#: src/pages/components/History.tsx:230
+#: src/pages/components/History.tsx:226
 msgctxt "options:history:table:head"
 msgid "type"
 msgstr "类型"
 
-#: src/pages/components/History.tsx:229
+#: src/pages/components/History.tsx:225
 msgctxt "options:history:table:head"
 msgid "user"
 msgstr "用户"
 
-#: src/pages/components/IntegrationOptions.tsx:20
+#: src/pages/components/IntegrationOptions.tsx:16
 msgctxt "options:integrations"
 msgid "Aria2-Explorer"
 msgstr "Aria2-Explorer"
 
-#: src/pages/components/IntegrationOptions.tsx:91
+#: src/pages/components/IntegrationOptions.tsx:87
 msgctxt "options:integrations"
 msgid "Dispatch download to Aria2"
 msgstr "将下载任务发送到 Aria2"
 
-#: src/pages/components/IntegrationOptions.tsx:79
+#: src/pages/components/IntegrationOptions.tsx:75
 msgctxt "options:integrations"
 msgid "Filename Detector"
 msgstr "文件名检测"
 
-#: src/pages/components/IntegrationOptions.tsx:80
+#: src/pages/components/IntegrationOptions.tsx:76
 msgctxt "options:integrations"
 msgid ""
 "The detector can notify user when the filename is modified by other "
 "extensions."
 msgstr "当文件名可能被其他扩展修改时发出提醒。"
 
-#: src/pages/components/IntegrationOptions.tsx:68
+#: src/pages/components/IntegrationOptions.tsx:64
 msgctxt "options:integrations"
 msgid "This integration is not compatible with {{platform}}"
 msgstr "该功能不兼容 {{platform}}"
 
-#: src/pages/components/IntegrationOptions.tsx:21
+#: src/pages/components/IntegrationOptions.tsx:17
 msgctxt "options:integrations"
 msgid "Transfer the download to Aria2 via {{aria2-extension}}."
 msgstr "通过 {{aria2-extension}} 将下载任务传送到 Aria2。"
 
-#: src/pages/app/Options.tsx:161
-#: src/pages/components/SideMenu.tsx:86
+#: src/pages/app/Options.tsx:157
+#: src/pages/components/SideMenu.tsx:82
 msgctxt "options:sideMenu"
 msgid "About"
 msgstr "关于"
 
-#: src/pages/app/Options.tsx:172
-#: src/pages/components/SideMenu.tsx:80
+#: src/pages/app/Options.tsx:168
+#: src/pages/components/SideMenu.tsx:76
 msgctxt "options:sideMenu"
 msgid "Diagnostics"
 msgstr "诊断"
 
-#: src/pages/app/Options.tsx:119
-#: src/pages/components/SideMenu.tsx:62
+#: src/pages/app/Options.tsx:115
+#: src/pages/components/SideMenu.tsx:58
 msgctxt "options:sideMenu"
 msgid "Features"
 msgstr "功能"
 
-#: src/pages/app/Options.tsx:108
-#: src/pages/components/SideMenu.tsx:56
+#: src/pages/app/Options.tsx:104
+#: src/pages/components/SideMenu.tsx:52
 msgctxt "options:sideMenu"
 msgid "General"
 msgstr "通用"
 
-#: src/pages/app/Options.tsx:139
-#: src/pages/components/SideMenu.tsx:74
+#: src/pages/app/Options.tsx:135
+#: src/pages/components/SideMenu.tsx:70
 msgctxt "options:sideMenu"
 msgid "History"
 msgstr "下载历史"
 
-#: src/pages/app/Options.tsx:127
-#: src/pages/components/SideMenu.tsx:68
+#: src/pages/app/Options.tsx:123
+#: src/pages/components/SideMenu.tsx:64
 msgctxt "options:sideMenu"
 msgid "Integrations"
 msgstr "集成"
 
-#: src/pages/components/PopupFeatureBlock.tsx:40
+#: src/pages/components/PopupFeatureBlock.tsx:36
 msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "自动显示敏感内容"
 
-#: src/pages/app/Popup.tsx:211
+#: src/pages/app/Popup.tsx:207
 msgctxt "popup"
 msgid "Buy me a coffee!"
 msgstr "请开发者喝杯奶茶！"
 
-#: src/pages/app/Popup.tsx:193
+#: src/pages/app/Popup.tsx:189
 msgctxt "popup"
 msgid "Changelog"
 msgstr "更新日志"
 
-#: src/pages/app/Popup.tsx:119
+#: src/pages/app/Popup.tsx:115
 msgctxt "popup"
 msgid "Rate it"
 msgstr "评价"
 
-#: src/pages/app/Popup.tsx:130
+#: src/pages/app/Popup.tsx:126
 msgctxt "popup"
 msgid "Report issues"
 msgstr "报告问题"
 
-#: src/pages/components/PopupFeatureBlock.tsx:45
+#: src/pages/components/PopupFeatureBlock.tsx:41
 msgctxt "popup"
 msgid "Video thumbnail"
 msgstr "视频缩略图"

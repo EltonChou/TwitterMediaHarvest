@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { topicLogger } from '#libs/loggers'
 import {
   CaptureResponseMessage,

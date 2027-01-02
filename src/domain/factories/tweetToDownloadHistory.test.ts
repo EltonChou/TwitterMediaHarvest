@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { DownloadHistoryId } from '#domain/entities/downloadHistory'
 import { Tweet } from '#domain/valueObjects/tweet'
 import { TweetMedia } from '#domain/valueObjects/tweetMedia'

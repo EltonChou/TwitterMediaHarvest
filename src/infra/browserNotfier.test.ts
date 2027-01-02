@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { getNotifier } from './browserNotifier'
 import * as Browser from 'webextension-polyfill'
 

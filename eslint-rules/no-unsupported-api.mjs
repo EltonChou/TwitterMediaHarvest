@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /**
  * ESLint rule to forbid built-in APIs that a browserslist target does not ship natively.
  *

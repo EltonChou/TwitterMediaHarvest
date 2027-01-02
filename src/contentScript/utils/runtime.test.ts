@@ -1,4 +1,5 @@
 /** @jest-environment jsdom */
+// SPDX-License-Identifier: MPL-2.0
 import { setChromium, setFirefox } from '#utils/test/global'
 import { makePageScriptSharedObject } from './runtime'
 

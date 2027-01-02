@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import { MockWarningSettingsRepo } from '#mocks/repositories/warningSettings'
 import { emitStorageChange } from '#mocks/storageOnChanged'
 import { waitFor } from '#utils/test/waitFor'

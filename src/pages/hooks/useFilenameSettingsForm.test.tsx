@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import { FilenameSetting } from '#domain/valueObjects/filenameSetting'
 import AggregationToken from '#enums/AggregationToken'
 import PatternToken from '#enums/patternToken'

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import type { LoaderOptions } from './options.js'
 import { getOptions } from './options.js'
 import { transformer } from './transformer.js'

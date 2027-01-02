@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { DownloadHistory } from '#domain/entities/downloadHistory'
 import type { IPortableDownloadHistoryRepository } from '#domain/repositories/portableDownloadHistory'
 

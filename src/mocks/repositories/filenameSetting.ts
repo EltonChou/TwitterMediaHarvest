@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import type { ISettingsVORepository } from '#domain/repositories/settings'
 import { FilenameSetting } from '#domain/valueObjects/filenameSetting'
 import AggregationToken from '#enums/AggregationToken'

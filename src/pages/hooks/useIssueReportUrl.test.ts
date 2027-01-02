@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import useIssueReportUrl from './useIssueReportUrl'
 import { renderHook, waitFor } from '@testing-library/react'
 import { runtime } from 'webextension-polyfill'

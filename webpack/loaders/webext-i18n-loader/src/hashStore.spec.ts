@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { HashStore, getHashStore } from './hashStore'
 import crypto from 'crypto'
 

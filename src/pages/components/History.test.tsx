@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import { CheckDownloadWasTriggeredBySelf } from '#domain/useCases/checkDownloadWasTriggeredBySelf'
 import { MockDownloadRepo } from '#mocks/repositories/download'
 import { MockDownloadHistoryRepository } from '#mocks/repositories/downloadHistory'

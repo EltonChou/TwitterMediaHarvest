@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import BrowserDownloadDispatchFailed from '#domain/events/BrowserDownloadDispatchFailed'
 import BrowserDownloadDispatched from '#domain/events/BrowserDownloadDispatched'
 import { DownloadConfig } from '#domain/valueObjects/downloadConfig'

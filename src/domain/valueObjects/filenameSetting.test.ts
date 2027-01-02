@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import AggregationToken from '#enums/AggregationToken'
 import PatternToken from '#enums/patternToken'
 import { generateTweetMediaFile } from '#utils/test/tweetMediaFile'

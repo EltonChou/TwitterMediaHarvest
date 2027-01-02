@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import { PatternToken, SortablePatternToken } from './filenameControls'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import React from 'react'

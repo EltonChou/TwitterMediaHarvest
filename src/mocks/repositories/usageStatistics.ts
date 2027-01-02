@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import type { IUsageStatisticsRepository } from '#domain/repositories/usageStatistics'
 import { UsageStatistics } from '#domain/valueObjects/usageStatistics'
 

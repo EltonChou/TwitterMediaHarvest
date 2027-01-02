@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { isErrorResult, isSuccessResult } from '#utils/result'
 import { isMediaGridTweet, isMediaTweet } from './refinements'
 import {

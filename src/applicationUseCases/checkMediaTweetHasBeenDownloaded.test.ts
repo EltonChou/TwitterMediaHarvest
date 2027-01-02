@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { MockDownloadHistoryRepository } from '#mocks/repositories/downloadHistory'
 import { toErrorResult, toSuccessResult } from '#utils/result'
 import { CheckMediaTweetHasBeenDownloaded } from './checkMediaTweetHasBeenDownloaded'

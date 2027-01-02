@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { count } from './decorators'
 import { setChromium } from './test/global'
 

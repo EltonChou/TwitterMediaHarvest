@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import DownloadFailedNotificationRetryButtonClicked from '#domain/events/DownloadFailedNotificationRetryButtonClicked'
 import { getEventPublisher } from '#infra/eventPublisher'
 import { MockDownloadRecordRepo } from '#mocks/repositories/downloadRecord'

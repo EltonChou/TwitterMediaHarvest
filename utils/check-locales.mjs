@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MIT
 // @ts-check
 import { listPoFiles } from './libs/locales.mjs'
 import chalk from 'chalk'

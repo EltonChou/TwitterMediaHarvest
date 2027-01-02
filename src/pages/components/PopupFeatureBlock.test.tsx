@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import { MockFeatureSettingsRepository } from '#mocks/repositories/fetureSettings'
 import PopupFeatureBlock from './PopupFeatureBlock'
 import { render } from '@testing-library/react'

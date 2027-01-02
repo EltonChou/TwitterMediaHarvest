@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { type HashStore, getHashStore } from './hashStore'
 import fs from 'fs/promises'
 import { glob } from 'glob'

@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 
 const TRACKED_URL =
   'https://api.x.com/graphql/aFq0sIZGLPFhDrTzq51DRg/UserOriginalsTimeline?variables=%7B%7D'

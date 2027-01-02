@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import MediaType from '#enums/mediaType'
 import type { DownloadHistoryItem } from '#libs/idb/download/schema'
 import { faker } from '@faker-js/faker/locale/en'

@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import { blobToUrlWithFileReader } from './blob'
 
 const mockReaderEvent = (type: 'error' | 'load') =>

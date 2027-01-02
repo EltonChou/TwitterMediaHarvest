@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import { createElementFromHTML, revealGridTiles } from './helper'
 
 /** A tile of X's media grid (a `role="list"` inside one stream `li`). */

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { V5PortableDownloadHistoryItem } from '#domain/valueObjects/portableDownloadHistoryItem'
 import MediaType from '#enums/mediaType'
 import { faker } from '@faker-js/faker/locale/en'

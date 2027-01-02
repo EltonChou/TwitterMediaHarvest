@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MIT
 // Lists leads for a CSP audit: current policies, origins, env hosts and
 // resource-loading code. It reports evidence only; it does not decide.
 import { existsSync, readFileSync, readdirSync } from 'node:fs'

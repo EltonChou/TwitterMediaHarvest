@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { Given, Then, When, expect } from '../fixtures/chrome-extension'
 
 Given('the Chrome extension is loaded', async () => {

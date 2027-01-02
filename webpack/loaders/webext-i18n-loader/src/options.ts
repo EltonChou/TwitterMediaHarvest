@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import type { LoaderContext } from 'webpack'
 
 export type LoaderOptions = {

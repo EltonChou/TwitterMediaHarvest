@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { ITwitterTokenRepository } from '#domain/repositories/twitterToken'
 import { TwitterToken } from '#domain/valueObjects/twitterToken'
 

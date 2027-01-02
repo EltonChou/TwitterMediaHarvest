@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 type AnyFunction = (...args: never[]) => unknown
 
 const withCount = <F extends AnyFunction>(name: string, fn: F): F =>

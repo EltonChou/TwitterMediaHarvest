@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { DownloadConfig } from '#domain/valueObjects/downloadConfig'
 import ConflictAction from '#enums/ConflictAction'
 import { BrowserDownloadFile } from './browserDownloadFile'

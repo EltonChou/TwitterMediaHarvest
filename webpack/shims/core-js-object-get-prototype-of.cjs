@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 'use strict'
 // Replaces core-js/internals/object-get-prototype-of.js.
 // The original carries an IE-only `IE_PROTO` fallback that pairs with the

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { postJson, validateInputs } from '../src/index.ts'
 import assert from 'node:assert/strict'
 import * as http from 'node:http'

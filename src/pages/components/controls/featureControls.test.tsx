@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import { FeatureSwitch, RichFeatureSwitch } from './featureControls'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import React from 'react'

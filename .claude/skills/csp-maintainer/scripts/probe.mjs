@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MIT
 // Loads build/chrome in Chromium and reports CSP violations.
 // Usage: probe.mjs [allow|block]:[img|connect|style|font|media]:<url> ...
 // DNS is blocked: CSP is checked before the network, and the extension must not

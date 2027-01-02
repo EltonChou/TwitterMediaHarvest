@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { TimeHelper, setDuration, sleep } from '#helpers/time'
 
 describe('TimeHelper unit test', () => {

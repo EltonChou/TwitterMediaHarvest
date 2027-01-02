@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 declare module '#monitor' {
   type Providers = {
     user: () => Promise<MontiorUser | undefined>

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { Tweet } from '#domain/valueObjects/tweet'
 import { isMediaTweetLegacy } from './refinements'
 import {

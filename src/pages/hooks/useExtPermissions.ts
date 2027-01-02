@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { useCallback, useMemo } from 'react'
 import { permissions } from 'webextension-polyfill'
 import type { Permissions } from 'webextension-polyfill'

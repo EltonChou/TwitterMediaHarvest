@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import type { ISettingsRepository } from '#domain/repositories/settings'
 import type { FeatureSettings } from '#schema'
 

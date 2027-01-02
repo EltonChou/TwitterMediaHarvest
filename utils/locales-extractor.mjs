@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MIT
 import { makeProjectIdVersion } from './libs/locales.mjs'
 import { createHash } from 'crypto'
 import dayjs from 'dayjs'

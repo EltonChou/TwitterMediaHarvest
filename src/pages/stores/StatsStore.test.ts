@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { UsageStatistics } from '#domain/valueObjects/usageStatistics'
 import { createStatsStore } from './StatsStore'
 import { storage } from 'webextension-polyfill'

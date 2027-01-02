@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { DownloadRecord } from '#domain/valueObjects/downloadRecord'
 import { generateDownloadConfig } from './downloadConfig'
 import { generateTweetInfo } from './tweetInfo'

@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import FootBar from './FootBar'
 import { queryByTestId, render } from '@testing-library/react'
 import 'core-js/stable/structured-clone'

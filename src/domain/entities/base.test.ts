@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { Entity, EntityId } from '#domain/entities/base'
 
 describe('unit test for value object', () => {

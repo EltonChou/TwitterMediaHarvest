@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import DownloadCompleted from '#domain/events/DownloadCompleted'
 import { DownloadRecordNotFound } from '#domain/repositories/downloadRecord'
 import { DownloadConfig } from '#domain/valueObjects/downloadConfig'

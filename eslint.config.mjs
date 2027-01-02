@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import noUnsupportedApi from './eslint-rules/no-unsupported-api.mjs'
 import noUsingInReactFunctions from './eslint-rules/no-using-in-react-functions.mjs'
 import requireMetricsFlag from './eslint-rules/require-metrics-flag.mjs'

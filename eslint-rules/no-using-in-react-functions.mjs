@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /**
  * ESLint rule: no `using` / `await using` inside React components or hooks.
  *

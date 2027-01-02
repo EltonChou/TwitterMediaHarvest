@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* eslint-disable no-console */
+// SPDX-License-Identifier: MIT
 import fs from 'fs/promises'
 import { parser } from 'keep-a-changelog'
 import process from 'process'

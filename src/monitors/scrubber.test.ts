@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { type ScrubRule, makeScrubber, scrub } from './scrubber'
 
 describe('makeScrubber', () => {

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { type Storage, storage } from 'webextension-polyfill'
 
 type StorageChangedListener = ListenerOf<Storage.Static['onChanged']>

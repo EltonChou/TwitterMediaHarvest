@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { SyncUsageStatisticsWithLocalDownloadHistory } from '#domain/useCases/syncUsageStatisticsWithLocalDownloadHistory'
 import { UsageStatistics } from '#domain/valueObjects/usageStatistics'
 import { MockDownloadRepo } from '#mocks/repositories/download'

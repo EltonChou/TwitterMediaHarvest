@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { isDownloadCompleted, isDownloadInterrupted } from './downloadState'
 
 describe('download state util', () => {

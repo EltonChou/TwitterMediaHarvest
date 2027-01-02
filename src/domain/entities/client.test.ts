@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import ClientWasSynced from '#domain/events/ClientWasSynced'
 import { generateUsageStatistics } from '#utils/test/usageStatistics'
 import { Client, ClientUUID } from './client'

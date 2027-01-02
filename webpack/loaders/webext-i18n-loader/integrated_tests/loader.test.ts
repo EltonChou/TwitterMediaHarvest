@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import type { LoaderOptions } from '../src/options.js'
 import { Volume, createFsFromVolume } from 'memfs'
 import path from 'path'

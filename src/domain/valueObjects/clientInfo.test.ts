@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { ClientInfo } from './clientInfo'
 
 describe('unit test for client info.', () => {

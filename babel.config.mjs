@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 export default function (api) {
   const isDev = api.env('development')
 

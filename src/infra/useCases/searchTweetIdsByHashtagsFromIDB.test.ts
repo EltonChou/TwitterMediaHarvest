@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { downloadIDB } from '#libs/idb/download/db'
 import type { HashtagItem } from '#libs/idb/download/schema'
 import { SearchTweetIdsByHashtagsFromIDB } from './searchTweetIdsByHashtagsFromIDB'

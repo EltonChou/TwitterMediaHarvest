@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { toSuccessResult } from '#utils/result'
 import {
   DownloadHistoryQueryResponse,

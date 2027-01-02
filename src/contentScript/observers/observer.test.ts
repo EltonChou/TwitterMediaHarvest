@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import observeElement from './observer'
 import { screen, waitFor } from '@testing-library/dom'
 

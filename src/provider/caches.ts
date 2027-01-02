@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { TweetResponseCache } from '#infra/caches/tweetResponseCache'
 import { XTransactionIdCache } from '#infra/caches/xApiTransactionId'
 import { MessagePortName } from '#libs/webExtMessage/port'

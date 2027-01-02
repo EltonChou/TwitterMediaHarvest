@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import ClientWasSynced from '#domain/events/ClientWasSynced'
 import { MockEventPublisher } from '#mocks/eventPublisher'
 import { MockClientRepository } from '#mocks/repositories/client'

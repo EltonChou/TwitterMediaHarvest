@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { ensureError } from './error'
 
 describe('error util', () => {

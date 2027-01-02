@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import type { IDownloadRecordRepository } from '#domain/repositories/downloadRecord'
 import { DownloadRecord } from '#domain/valueObjects/downloadRecord'
 

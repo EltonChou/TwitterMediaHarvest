@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { setChromium } from './src/utils/test/global.js'
 import '@testing-library/jest-dom'
 import { TextDecoder, TextEncoder } from 'util'

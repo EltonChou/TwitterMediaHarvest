@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import useExtPermissions from './useExtPermissions'
 import { renderHook } from '@testing-library/react'
 import { permissions } from 'webextension-polyfill'

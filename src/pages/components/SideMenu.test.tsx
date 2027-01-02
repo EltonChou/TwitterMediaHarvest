@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import { Path } from '#pages/routes'
 import theme from '#pages/themes'
 import SideMenu from './SideMenu'

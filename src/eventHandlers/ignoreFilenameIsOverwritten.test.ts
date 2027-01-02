@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { FilenameOverwrittenNotificationIgnoreButtonClicked } from '#domain/events/FilenameOverwrittenNotificationIgnoreButtonClicked'
 import { MockEventPublisher } from '#mocks/eventPublisher'
 import { MockWarningSettingsRepo } from '#mocks/repositories/warningSettings'

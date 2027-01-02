@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { SolutionQuota } from '#domain/entities/solutionQuota'
 import TweetSolutionQuotaChanged from '#domain/events/TweetSolutionQuotaChanged'
 import TweetSolutionQuotaInsufficient from '#domain/events/TweetSolutionQuotaInsufficient'

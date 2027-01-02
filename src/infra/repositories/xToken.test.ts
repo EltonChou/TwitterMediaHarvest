@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { TwitterToken } from '#domain/valueObjects/twitterToken'
 import { setChromium, setFirefox } from '#utils/test/global'
 import { XTokenRepo } from './xToken'

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import TweetFetchErrorNotificationClicked from '#domain/events/TweetFetchErrorNotificationClicked'
 import { MockEventPublisher } from '#mocks/eventPublisher'
 import { openFailedTweetInNewTab } from './openFailedTweetInNewTab'

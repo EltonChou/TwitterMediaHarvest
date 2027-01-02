@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import { MockDownloadSettingsRepository } from '#mocks/repositories/downloadSettings'
 import { emitStorageChange } from '#mocks/storageOnChanged'
 import type { DownloadSettings } from '#schema'

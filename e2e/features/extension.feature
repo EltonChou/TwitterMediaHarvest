@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 Feature: Extension loads in Chrome
 
   @smoke

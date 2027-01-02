@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { makeReleaseName } from './utils/make-release-name.mjs'
 import contentScriptConfig from './webpack.contentScript.config.mjs'
 import injectionConfig from './webpack.injection.config.mjs'

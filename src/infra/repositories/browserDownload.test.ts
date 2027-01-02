@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { BrowserDownloadRepository } from './browserDownload'
 import { downloads } from 'webextension-polyfill'
 

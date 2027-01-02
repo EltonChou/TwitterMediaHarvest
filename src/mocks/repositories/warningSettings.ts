@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import type { IWarningSettingsRepo } from '#domain/repositories/warningSettings'
 import { WarningSettings } from '#schema'
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { parseMedias } from './tweetMedia'
 
 describe('parseMedias alt text parsing', () => {

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { generatePortableDownloadHistoryItem } from '#utils/test/v5ProtableDownloadHistoryItem'
 import { V5PortableHistory } from './portableDownloadHistory'
 import { faker } from '@faker-js/faker/locale/en'

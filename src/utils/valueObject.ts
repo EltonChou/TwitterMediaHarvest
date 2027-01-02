@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 export const propsExtractor = <
   Props extends LiteralObject,
   PropKey extends keyof Props,

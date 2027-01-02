@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /**
  * ESLint rule to enforce that metrics method calls are wrapped in __METRICS__ flag check
  *

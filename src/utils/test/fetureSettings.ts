@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import type { FeatureSettings } from '#schema'
 import { faker } from '@faker-js/faker/locale/en'
 

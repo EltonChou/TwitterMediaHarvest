@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { GraphQLCommand } from './graphql'
 import type { MetadataBearer, RequestContext } from './types'
 

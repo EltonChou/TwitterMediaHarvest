@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MIT
 /*
  * Open the built Chrome extension in a given UI locale for checking
  * localized design, without changing the system/browser language.

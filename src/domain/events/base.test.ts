@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { DomainEvent } from '#domain/events/base'
 
 describe('unit test for domain event', () => {

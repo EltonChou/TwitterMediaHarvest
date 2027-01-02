@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import type { SolutionId, SolutionQuota } from '#domain/entities/solutionQuota'
 import type { ISolutionQuotaRepository } from '#domain/repositories/solutionQuota'
 

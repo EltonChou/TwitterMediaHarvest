@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MIT
 // Fails when built bundles contain code that store reviewers flag as obfuscated.
 // Example: core-js's IE-only `Object.create` fallback ("java" + "script:" iframe,
 // ActiveX "htmlfile"). It is swapped out in webpack.common.config.mjs; this guards

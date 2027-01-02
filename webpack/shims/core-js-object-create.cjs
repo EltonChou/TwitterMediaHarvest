@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 'use strict'
 // Replaces core-js/internals/object-create.js.
 // The original carries an IE-only fallback (ActiveX / `javascript:` iframe) that

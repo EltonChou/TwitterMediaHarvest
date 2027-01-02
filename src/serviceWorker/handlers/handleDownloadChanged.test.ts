@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { CheckDownloadWasTriggeredBySelf } from '#domain/useCases/checkDownloadWasTriggeredBySelf'
 import { getEventPublisher } from '#infra/eventPublisher'
 import { MockDownloadRepo } from '#mocks/repositories/download'

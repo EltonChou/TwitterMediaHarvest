@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import baseConfig from './webpack.common.config.mjs'
 import MiniCssExtractPlugin from 'mini-css-extract-plugin'
 import { resolve } from 'path'

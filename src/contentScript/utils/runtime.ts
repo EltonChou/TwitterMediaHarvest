@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * Firefox-specific function to clone objects between privileged and unprivileged contexts
  *

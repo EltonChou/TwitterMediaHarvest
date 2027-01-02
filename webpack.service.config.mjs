@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import PACKAGE from './package.json' with { type: 'json' }
 import PublicKey from './public_key.json' with { type: 'json' }
 import baseConfig from './webpack.common.config.mjs'

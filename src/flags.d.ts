@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 declare const __BROWSER__: 'chrome' | 'firefox' | 'edge'
 declare const __PROD__: boolean
 declare const __DEV__: boolean

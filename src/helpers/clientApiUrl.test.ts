@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { makeApiUrl } from './clientApiUrl'
 
 describe('unit test for api url helper', () => {

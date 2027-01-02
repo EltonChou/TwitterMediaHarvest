@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { Client, ClientUUID } from '#domain/entities/client'
 import RuntimeInstalled from '#domain/events/RuntimeInstalled'
 import { MockEventPublisher } from '#mocks/eventPublisher'

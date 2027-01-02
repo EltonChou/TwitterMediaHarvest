@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import { isSuccessResult } from '#utils/result'
 import { bleachButton, makeHarvestButton } from './Harvester'
 import { screen } from '@testing-library/dom'

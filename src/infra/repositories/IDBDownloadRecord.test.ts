@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { DownloadRecordNotFound } from '#domain/repositories/downloadRecord'
 import { downloadIDB } from '#libs/idb/download/db'
 import { DownloadDBSchema } from '#libs/idb/download/schema'

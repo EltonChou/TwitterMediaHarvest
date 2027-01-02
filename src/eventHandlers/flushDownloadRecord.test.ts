@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import BrowserDownloadDispatched from '#domain/events/BrowserDownloadDispatched'
 import { MockEventPublisher } from '#mocks/eventPublisher'
 import { generateDownloadConfig } from '#utils/test/downloadConfig'

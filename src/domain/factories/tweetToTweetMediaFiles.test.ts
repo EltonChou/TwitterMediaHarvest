@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { Tweet } from '#domain/valueObjects/tweet'
 import { TweetMedia } from '#domain/valueObjects/tweetMedia'
 import { TweetMediaFile } from '#domain/valueObjects/tweetMediaFile'

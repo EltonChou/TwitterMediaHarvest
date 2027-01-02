@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import type { ITweetDownloadAttemptRepository } from '#domain/repositories/tweetDownloadAttempt'
 import type { TweetDownloadAttempt } from '#domain/valueObjects/tweetDownloadAttempt'
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { transformer } from '../src/transformer'
 import fs from 'node:fs/promises'
 import path from 'node:path'

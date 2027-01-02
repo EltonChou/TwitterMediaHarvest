@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import baseConfig from './webpack.common.config.mjs'
 import { resolve } from 'path'
 import { mergeWithRules } from 'webpack-merge'

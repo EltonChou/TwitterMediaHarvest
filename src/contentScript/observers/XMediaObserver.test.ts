@@ -2,6 +2,7 @@
  * @jest-environment jsdom
  * @jest-environment-options {"url": "https://x.com/"}
  */
+// SPDX-License-Identifier: MPL-2.0
 import { sleep } from '#helpers/time'
 import makeHarvester from '../core'
 import XMediaObserver from './XMediaObserver'

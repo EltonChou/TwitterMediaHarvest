@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { contentScriptBus } from '#libs/contentScriptBus'
 import { topicLogger } from '#libs/loggers'
 import {

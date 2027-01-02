@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { WebextI18nPlugin, type WebextI18nPluginOptions } from './plugin'
 
 type MessageInfo = {

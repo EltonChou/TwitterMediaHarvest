@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { MockDownloadRecordRepo } from '#mocks/repositories/downloadRecord'
 import { toErrorResult, toSuccessResult } from '#utils/result'
 import { generateDownloadRecord } from '#utils/test/downloadRecord'

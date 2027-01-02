@@ -1,6 +1,7 @@
 /**
  * @jest-environment node
  */
+// SPDX-License-Identifier: MIT
 import { spawnSync } from 'child_process'
 import fs from 'fs'
 import os from 'os'

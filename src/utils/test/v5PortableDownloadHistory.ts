@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { V5PortableHistory } from '#domain/valueObjects/portableDownloadHistory'
 import { generatePortableDownloadHistoryItem } from './v5ProtableDownloadHistoryItem'
 

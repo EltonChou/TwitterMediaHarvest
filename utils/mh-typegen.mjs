@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MIT
 import {
   extractEnvFromWebpackConfig,
   parseDevEnv,
@@ -29,7 +30,8 @@ async function main() {
 }
 
 async function generateTypeDefinition(envVars) {
-  const content = `declare namespace MediaHarvest {
+  const content = `// SPDX-License-Identifier: MPL-2.0
+declare namespace MediaHarvest {
   interface Env {
     ${envVars.map(key => `${key}: string`).join('\n    ')}
   }

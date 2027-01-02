@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MIT
 import { readFile } from 'fs/promises'
 import { dirname, resolve } from 'path'
 import ts from 'typescript'

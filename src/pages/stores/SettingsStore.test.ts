@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { emitStorageChange } from '#mocks/storageOnChanged'
 import { createSettingsStore } from './SettingsStore'
 import { storage } from 'webextension-polyfill'

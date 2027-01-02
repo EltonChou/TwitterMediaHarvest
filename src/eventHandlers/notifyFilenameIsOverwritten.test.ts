@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import FilenameIsOverwritten from '#domain/events/FilenameIsOverwritten'
 import { getNotifier } from '#infra/browserNotifier'
 import { MockEventPublisher } from '#mocks/eventPublisher'

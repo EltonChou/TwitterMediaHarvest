@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { FilenameOverwrittenNotificationDiagnoseButtonClicked } from '#domain/events/FilenameOverwrittenNotificationDiagnoseButtonClicked'
 import { MockEventPublisher } from '#mocks/eventPublisher'
 import { openDiagnosticsPageInNewTab } from './openDiagnosticsPageInNewTab'

@@ -1,6 +1,7 @@
 /**
  * @jest-environment <rootDir>/jest.environment.ts
  */
+// SPDX-License-Identifier: MPL-2.0
 import {
   isAnonymousMode,
   isBetaTweetDeck,

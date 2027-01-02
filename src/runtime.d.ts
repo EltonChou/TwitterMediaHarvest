@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 declare namespace MediaHarvest {
   interface Env {
     IDENTITY_POOL_ID: string

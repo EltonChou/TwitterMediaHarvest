@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// SPDX-License-Identifier: MPL-2.0
 import { UsageStatistics } from '#domain/valueObjects/usageStatistics'
 import { createStatsStore } from '#pages/stores/StatsStore'
 import useStatsStore from './useStatsStore'

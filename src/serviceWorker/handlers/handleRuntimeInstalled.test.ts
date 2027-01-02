@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { getEventPublisher } from '#infra/eventPublisher'
 import handleRuntimeInstalled from './handleRuntimeInstalled'
 import Browser from 'webextension-polyfill'

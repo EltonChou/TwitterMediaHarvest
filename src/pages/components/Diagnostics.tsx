@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { getText as i18n } from '#libs/i18n'
 import { Beta } from '#pages/helpers/text'
 import {

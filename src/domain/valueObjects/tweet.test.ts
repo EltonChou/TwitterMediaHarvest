@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { generateTweetUser } from '#utils/test/tweetUser'
 import { Tweet } from './tweet'
 import { TweetMedia } from './tweetMedia'
