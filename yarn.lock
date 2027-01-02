@@ -12515,7 +12515,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash@npm:^4.17.15":
+"lodash@npm:^4.17.15, lodash@npm:^4.17.21":
   version: 4.18.1
   resolution: "lodash@npm:4.18.1"
   checksum: 10c0/757228fc68805c59789e82185135cf85f05d0b2d3d54631d680ca79ec21944ec8314d4533639a14b8bcfbd97a517e78960933041a5af17ecb693ec6eecb99a27
@@ -12965,6 +12965,18 @@ __metadata:
   version: 1.4.0
   resolution: "natural-compare@npm:1.4.0"
   checksum: 10c0/f5f9a7974bfb28a91afafa254b197f0f22c684d4a1731763dda960d2c8e375b36c7d690e0d9dc8fba774c537af14a7e979129bca23d88d052fbeb9466955e447
+  languageName: node
+  linkType: hard
+
+"needle@npm:^3.2.0":
+  version: 3.5.3
+  resolution: "needle@npm:3.5.3"
+  dependencies:
+    iconv-lite: "npm:^0.6.3"
+    sax: "npm:^1.2.4"
+  bin:
+    needle: bin/needle
+  checksum: 10c0/57f2f54535786570aed9bdc6bc6981951622abc6c407dbd46aebe2cc6a4f3bd1d97f565dced6cc6c9b07095aeb12c6f76c8bc41c80313add0841636308075b5a
   languageName: node
   linkType: hard
 
@@ -14491,6 +14503,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"sax@npm:^1.2.4":
+  version: 1.8.1
+  resolution: "sax@npm:1.8.1"
+  checksum: 10c0/9949be09b3b2e497052df2bb182ead713aa6f241d92cf354e2e18c4581d50484c70feb3101074a5eb8476bfa2a9ee6203348b36b33c44e2831d6ae6efaf3867c
+  languageName: node
+  linkType: hard
+
 "saxes@npm:^6.0.0":
   version: 6.0.0
   resolution: "saxes@npm:6.0.0"
@@ -14785,6 +14804,39 @@ __metadata:
   version: 0.7.6
   resolution: "source-map@npm:0.7.6"
   checksum: 10c0/59f6f05538539b274ba771d2e9e32f6c65451982510564438e048bc1352f019c6efcdc6dd07909b1968144941c14015c2c7d4369fb7c4d7d53ae769716dcc16c
+  languageName: node
+  linkType: hard
+
+"spdx-exceptions@npm:^2.1.0":
+  version: 2.5.0
+  resolution: "spdx-exceptions@npm:2.5.0"
+  checksum: 10c0/37217b7762ee0ea0d8b7d0c29fd48b7e4dfb94096b109d6255b589c561f57da93bf4e328c0290046115961b9209a8051ad9f525e48d433082fc79f496a4ea940
+  languageName: node
+  linkType: hard
+
+"spdx-expression-parse@npm:^3.0.0":
+  version: 3.0.1
+  resolution: "spdx-expression-parse@npm:3.0.1"
+  dependencies:
+    spdx-exceptions: "npm:^2.1.0"
+    spdx-license-ids: "npm:^3.0.0"
+  checksum: 10c0/6f8a41c87759fa184a58713b86c6a8b028250f158159f1d03ed9d1b6ee4d9eefdc74181c8ddc581a341aa971c3e7b79e30b59c23b05d2436d5de1c30bdef7171
+  languageName: node
+  linkType: hard
+
+"spdx-expression-validate@npm:^2.0.0":
+  version: 2.0.0
+  resolution: "spdx-expression-validate@npm:2.0.0"
+  dependencies:
+    spdx-expression-parse: "npm:^3.0.0"
+  checksum: 10c0/fd1e8555e034be72c3a52bd306d04e6035e5d257bea6d39a77d391d236700d32a4647bd1391fc1eaa50c22a67aba6d1004a7569af02e499c8a3afda0bcdb6144
+  languageName: node
+  linkType: hard
+
+"spdx-license-ids@npm:^3.0.0":
+  version: 3.0.24
+  resolution: "spdx-license-ids@npm:3.0.24"
+  checksum: 10c0/645db2663d5e8cf6478e1285372df10d915b4a7dd0e61594794e357a02ca39a9bca6b019e712fbd8611515675170d78667a4fd4d8b5e525b91872ef6bb749d0c
   languageName: node
   linkType: hard
 
@@ -15637,6 +15689,7 @@ __metadata:
     webpack: "npm:^5.105.4"
     webpack-bundle-analyzer: "npm:^5.3.0"
     webpack-cli: "npm:^7.0.2"
+    webpack-license-plugin: "npm:^4.5.1"
     webpack-merge: "npm:^6.0.1"
     whatwg-fetch: "npm:^3.6.20"
   languageName: unknown
@@ -16237,6 +16290,21 @@ __metadata:
   languageName: node
   linkType: hard
 
+"webpack-license-plugin@npm:^4.5.1":
+  version: 4.5.1
+  resolution: "webpack-license-plugin@npm:4.5.1"
+  dependencies:
+    chalk: "npm:^5.3.0"
+    lodash: "npm:^4.17.21"
+    needle: "npm:^3.2.0"
+    spdx-expression-validate: "npm:^2.0.0"
+    webpack-sources: "npm:^3.2.3"
+  peerDependencies:
+    webpack: ">=4.0.0 < 6.0.0"
+  checksum: 10c0/eca6ca4bd1c0d9b3ce815ad7abae144eac1e4ccde0c74dc196680f1ca1165c0d191e8d62de78c5883c2c407a106719ea58a57d6cc980effc9fa303ed7d2c9f0f
+  languageName: node
+  linkType: hard
+
 "webpack-merge@npm:^6.0.1":
   version: 6.0.1
   resolution: "webpack-merge@npm:6.0.1"
@@ -16245,6 +16313,13 @@ __metadata:
     flat: "npm:^5.0.2"
     wildcard: "npm:^2.0.1"
   checksum: 10c0/bf1429567858b353641801b8a2696ca0aac270fc8c55d4de8a7b586fe07d27fdcfc83099a98ab47e6162383db8dd63bb8cc25b1beb2ec82150422eec843b0dc0
+  languageName: node
+  linkType: hard
+
+"webpack-sources@npm:^3.2.3":
+  version: 3.8.2
+  resolution: "webpack-sources@npm:3.8.2"
+  checksum: 10c0/05bd6a7d194e16cf9a96735d1a808115a160b454c74257bdc604f11dbde0e37653b5cdcd3363367a327cf22bde7c2e786498ddd0db630fe002d64ee749fede00
   languageName: node
   linkType: hard
 

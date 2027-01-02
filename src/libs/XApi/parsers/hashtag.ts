@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0 AND Apache-2.0
+
 /*
  * Hashtag extraction ported from twitter-text's validHashtag and
  * endHashtagMatch (Copyright 2018 Twitter, Inc., Apache License 2.0):

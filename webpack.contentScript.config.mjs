@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: MIT
 import baseConfig from './webpack.common.config.mjs'
+import {
+  hiddenPackages,
+  makeLicensePlugin,
+} from './webpack/third-party-licenses.mjs'
 import MiniCssExtractPlugin from 'mini-css-extract-plugin'
 import { resolve } from 'path'
 import { merge } from 'webpack-merge'
@@ -16,7 +20,10 @@ export default (env, argv) => {
     entry: {
       main: resolve('./src/contentScript/main.ts'),
     },
-    plugins: [new MiniCssExtractPlugin()],
+    plugins: [
+      new MiniCssExtractPlugin(),
+      makeLicensePlugin({ name: 'content-script', packages: hiddenPackages }),
+    ],
     module: {
       rules: [
         {

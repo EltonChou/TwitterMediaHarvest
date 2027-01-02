@@ -3,6 +3,11 @@ import PACKAGE from './package.json' with { type: 'json' }
 import PublicKey from './public_key.json' with { type: 'json' }
 import baseConfig from './webpack.common.config.mjs'
 import {
+  hiddenPackages,
+  makeLicensePlugin,
+  serviceNotices,
+} from './webpack/third-party-licenses.mjs'
+import {
   getTarget,
   isProduction as isProductionMode,
 } from './webpack/utils.mjs'
@@ -136,6 +141,12 @@ export default (env, argv) => {
       ],
     },
     plugins: [
+      makeLicensePlugin({
+        name: 'service',
+        // react-router-dom only re-exports react-router, so it leaves no module.
+        packages: [...hiddenPackages, 'react-router-dom'],
+        notices: serviceNotices,
+      }),
       new WebextI18nPlugin({
         poDir: resolve(process.cwd(), 'locales'),
       }),
