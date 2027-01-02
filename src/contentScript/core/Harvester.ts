@@ -5,7 +5,7 @@
  */
 import downloadButtonSVG from '#assets/icons/twitter-download.svg'
 import { toErrorResult, toSuccessResult } from '#utils/result'
-import { selectArtcleMode } from '../utils/article'
+import { TweetMode, selectArtcleMode } from '../utils/article'
 import { checkButtonStatus, makeButtonListener } from '../utils/button'
 import { isAnonymousMode, isX } from '../utils/checker'
 import { createElementFromHTML } from '../utils/helper'
@@ -95,7 +95,7 @@ const makeTileButton = () =>
   )
 
 const makeWipButton = (mode: TweetMode) => (article: HTMLElement) =>
-  mode === 'tile'
+  mode === TweetMode.Tile
     ? makeTileButton()
     : pipe(article, getSampleButton, E.map(bleachButton))
 
@@ -104,7 +104,7 @@ const makeWipButton = (mode: TweetMode) => (article: HTMLElement) =>
  * tweet on key presses and middle clicks.
  */
 const getButtonContainer = (mode: TweetMode) => (article: HTMLElement) =>
-  mode === 'tile' ? E.right(article) : getActionBar(article)
+  mode === TweetMode.Tile ? E.right(article) : getActionBar(article)
 
 const makeButton = (mode: TweetMode) => (article: HTMLElement) =>
   pipe(

@@ -13,6 +13,14 @@ import { flow, pipe } from 'fp-ts/lib/function'
 import { isEmpty, isString } from 'fp-ts/lib/string'
 import { $, $$, elementExists } from 'select-dom'
 
+/** Where a tweet is shown. The values are also class names of the button. */
+export const enum TweetMode {
+  Photo = 'photo',
+  Status = 'status',
+  Stream = 'stream',
+  Tile = 'tile',
+}
+
 /**
  * <article role="article" data-focusable="true" tabindex="0" class="css-1dbjc4n r-18u37iz r-1ny4l3l r-1udh08x r-1yt7n81 r-ry3cjt">
  *
@@ -97,10 +105,10 @@ export const isArticlePhotoMode = (article: HTMLElement) =>
  * @param {HTMLElement} article
  */
 export const selectArtcleMode = (article: HTMLElement): TweetMode => {
-  if (isMediaTile(article)) return 'tile'
-  if (isArticlePhotoMode(article)) return 'photo'
-  if (isArticleInStatus(article)) return 'status'
-  return 'stream'
+  if (isMediaTile(article)) return TweetMode.Tile
+  if (isArticlePhotoMode(article)) return TweetMode.Photo
+  if (isArticleInStatus(article)) return TweetMode.Status
+  return TweetMode.Stream
 }
 
 /** Introduced in 2026-11 */
