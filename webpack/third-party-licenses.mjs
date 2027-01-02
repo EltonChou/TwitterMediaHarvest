@@ -137,6 +137,8 @@ const toNotice = ({ name, version, license, licenseText }) => {
  * @param {Notice[]} notices
  */
 const render = notices => {
+  if (notices.length === 0) return ''
+
   /** @type {Map<string, string[]>} */
   const titlesByText = new Map()
   for (const { title, source, text } of notices) {
@@ -156,6 +158,7 @@ const render = notices => {
 /**
  * Ships the licenses of bundled third-party code with the extension.
  * Fails the build when a license is missing or not reviewed.
+ * Emits no file when there is nothing to list.
  *
  * @param {object} options
  * @param {string} options.name - Unique per config: they share one output directory
@@ -165,7 +168,7 @@ const render = notices => {
 export const makeLicensePlugin = ({ name, packages = [], notices = [] }) => {
   const outputFilename = `THIRD_PARTY_LICENSES.${name}.txt`
 
-  return new LicensePlugin({
+  const plugin = new LicensePlugin({
     unacceptableLicenseTest: license => !APPROVED_LICENSES.has(license),
     includePackages: () =>
       packages.map(packageName =>
@@ -181,4 +184,16 @@ export const makeLicensePlugin = ({ name, packages = [], notices = [] }) => {
         ]),
     },
   })
+
+  return {
+    /** @param {import('webpack').Compiler} compiler */
+    apply(compiler) {
+      plugin.apply(compiler)
+      // The plugin always writes its file, even without packages.
+      compiler.hooks.emit.tap('EmptyLicenseFile', compilation => {
+        if (compilation.getAsset(outputFilename)?.source.size() === 0)
+          compilation.deleteAsset(outputFilename)
+      })
+    },
+  }
 }
