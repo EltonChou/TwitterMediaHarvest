@@ -40,8 +40,8 @@
     "webpack-cli": "^7.0.2"
   },
   "scripts": {
-    "test": "yarn build && jest --coverage --testTimeout 20000",
+    "test": "yarn build && NODE_OPTIONS=--experimental-vm-modules jest --coverage --testTimeout 20000",
     "build": "tsc",
-    "ci": "yarn build && jest --coverage --ci --silent --testTimeout 100000"
+    "ci": "yarn build && NODE_OPTIONS=--experimental-vm-modules jest --coverage --ci --silent --testTimeout 100000"
   }
 }

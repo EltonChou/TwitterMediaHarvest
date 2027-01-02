@@ -119,6 +119,12 @@ export class WebextI18nPlugin implements WebpackPluginInstance {
   apply(compiler: Compiler) {
     const pluginName = this.constructor.name
     const hashStore = this.hashStore
+    // Webpack skips writing a file when the same Source instance was already
+    // written there, so reuse the instance while the content is unchanged.
+    const sourceCache = new Map<
+      string,
+      { content: string; source: sources.RawSource }
+    >()
 
     compiler.hooks.thisCompilation.tap({ name: pluginName }, compilation => {
       const logger = compilation.getLogger('webext-i18n-plugin')
@@ -173,17 +179,20 @@ export class WebextI18nPlugin implements WebpackPluginInstance {
               'messages.json'
             )
 
+            const content = JSON.stringify(webextTranslations)
+            let cached = sourceCache.get(outputFile)
+            if (cached?.content !== content) {
+              cached = { content, source: new RawSource(content) }
+              sourceCache.set(outputFile, cached)
+            }
+
             logger.info('emitting', outputFile)
-            compilation.emitAsset(
-              outputFile,
-              new RawSource(JSON.stringify(webextTranslations)),
-              {
-                javascriptModule: false,
-                sourceFilename: isWindows()
-                  ? path.win32.relative(compiler.context, poFile)
-                  : path.posix.relative(compiler.context, poFile),
-              }
-            )
+            compilation.emitAsset(outputFile, cached.source, {
+              javascriptModule: false,
+              sourceFilename: isWindows()
+                ? path.win32.relative(compiler.context, poFile)
+                : path.posix.relative(compiler.context, poFile),
+            })
           }
         }
       )

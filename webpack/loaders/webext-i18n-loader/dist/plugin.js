@@ -81,6 +81,7 @@ class WebextI18nPlugin {
     apply(compiler) {
         const pluginName = this.constructor.name;
         const hashStore = this.hashStore;
+        const sourceCache = new Map();
         compiler.hooks.thisCompilation.tap({ name: pluginName }, compilation => {
             const logger = compilation.getLogger('webext-i18n-plugin');
             compilation.hooks.processAssets.tapPromise({
@@ -109,8 +110,14 @@ class WebextI18nPlugin {
                     ]);
                     const webextTranslations = Object.fromEntries(webextTranslationEntries);
                     const outputFile = path_1.default.posix.join((_a = this.options.outDir) !== null && _a !== void 0 ? _a : '_locales', locale, 'messages.json');
+                    const content = JSON.stringify(webextTranslations);
+                    let cached = sourceCache.get(outputFile);
+                    if ((cached === null || cached === void 0 ? void 0 : cached.content) !== content) {
+                        cached = { content, source: new RawSource(content) };
+                        sourceCache.set(outputFile, cached);
+                    }
                     logger.info('emitting', outputFile);
-                    compilation.emitAsset(outputFile, new RawSource(JSON.stringify(webextTranslations)), {
+                    compilation.emitAsset(outputFile, cached.source, {
                         javascriptModule: false,
                         sourceFilename: isWindows()
                             ? path_1.default.win32.relative(compiler.context, poFile)
